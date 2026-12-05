@@ -26,7 +26,7 @@ The 2015 code (tag `v1`) is kept for reference only. Never copy these patterns:
 | Recovery emailed the password itself; the confirmation link carried a Base64 id that anyone could forge | The framework's password broker (hashed, expiring tokens) and signed verification links |
 | "Keep me signed in" cookie held the email and the Base64 password | The framework's remember-me token, replaced whenever the password changes |
 | Changing the password did not ask for the current one; deactivation and profile edits took the user id from the request | The current password is asked for; every account action works on the session's account only |
-| The basic calculator ran the typed text with JavaScript's `eval` | A parser of our own that accepts only numbers, four operators and brackets ([ADR 0004](/docs/adr/0004-arithmetic-expressions-without-eval.md)); no `eval` anywhere |
+| The basic calculator ran the typed text with JavaScript's `eval` | A parser of our own that accepts only numbers, four operators and brackets ([ADR 0004](/.context/docs/adr/0004-arithmetic-expressions-without-eval.md)); no `eval` anywhere |
 
 ## Rules
 
@@ -40,11 +40,11 @@ The 2015 code (tag `v1`) is kept for reference only. Never copy these patterns:
 - A sign-in answers the same for an unknown email and a wrong password, and spends one hash check
   either way; the recovery form answers the same whether or not the email has an account.
 - Closing an account erases its CPF, email, phone, password and pictures; the name and the activity
-  log stay ([ADR 0005](/docs/adr/0005-accounts.md)).
+  log stay ([ADR 0005](/.context/docs/adr/0005-accounts.md)).
 - Every tool route checks the `use-tool` gate: the person's licence runs and covers the tool. The
-  pages that list tools are not the check ([ADR 0006](/docs/adr/0006-packages-and-licences.md)).
+  pages that list tools are not the check ([ADR 0006](/.context/docs/adr/0006-packages-and-licences.md)).
 - A purchase is confirmed by checking the password's hash on the server; the buyer is the session's.
-- Uploads ([ADR 0007](/docs/adr/0007-events-and-files.md)):
+- Uploads ([ADR 0007](/.context/docs/adr/0007-events-and-files.md)):
   - an allow-list of types, checked on both the extension and the media type libmagic reads from the
     bytes;
   - 10 MiB a file and 100 MiB a person;

@@ -1,4 +1,4 @@
-# Layer rules of docs/adr/0001-layered-architecture.md, amended by 0002-exact-arithmetic-for-quantities.md;
+# Layer rules of .context/docs/adr/0001-layered-architecture.md, amended by 0002-exact-arithmetic-for-quantities.md;
 # checked in CI by the `deptrac` job. Dependencies on PHP's own classes (DateTimeImmutable,
 # RuntimeException...) are not in any layer, so they are allowed everywhere.
 deptrac:

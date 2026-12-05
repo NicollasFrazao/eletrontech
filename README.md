@@ -31,7 +31,7 @@ make gate    # every CI check, one at a time
 - [Context index](.context/docs/README.md): overview, architecture, conventions, glossary, testing,
   security, tooling and technical debt. **Read [development-conventions.md](.context/docs/development-conventions.md)
   before changing anything.**
-- [Architecture decision records](docs/adr/README.md).
+- [Architecture decision records](.context/docs/adr/README.md).
 - [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 - [Technical documentation of 2015](docs/technical-documentation-pt-BR.pdf) (in Portuguese): the
   functional reference for v2.

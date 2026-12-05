@@ -13,7 +13,7 @@ scaffoldVersion: "2.0.0"
 Laravel only at the edges. The calculations, the licence rules and the floor-plan geometry are plain
 PHP objects that a test can build with `new`; the framework delivers requests to them and stores
 what they return. The decision and its alternatives are in
-[ADR 0001](/docs/adr/0001-layered-architecture.md).
+[ADR 0001](/.context/docs/adr/0001-layered-architecture.md).
 
 ## Layers
 
@@ -29,7 +29,7 @@ what they return. The decision and its alternatives are in
 "PHP" means the language and its bundled classes (`DateTimeImmutable`, `RuntimeException`,
 `Stringable`): they belong to no layer, so every layer may use them. `Brick\Math` (exact numbers)
 is the `Math` layer, open to every layer for the same reason
-([ADR 0002](/docs/adr/0002-exact-arithmetic-for-quantities.md)). Everything else outside `App\`
+([ADR 0002](/.context/docs/adr/0002-exact-arithmetic-for-quantities.md)). Everything else outside `App\`
 (Laravel, Symfony, Carbon, any other Composer package) is the `Vendor` layer of `deptrac.yaml`.
 
 The rules are checked by **Deptrac** (`composer deptrac`, CI job `deptrac`). A violation is fixed by
@@ -57,7 +57,7 @@ new ADR.
 ## Physical quantities
 
 `app/Domain/Quantity/` is the kernel every calculator builds on
-([ADR 0002](/docs/adr/0002-exact-arithmetic-for-quantities.md)):
+([ADR 0002](/.context/docs/adr/0002-exact-arithmetic-for-quantities.md)):
 
 - **Value objects**, one final class per quantity, all extending the abstract `Quantity`: `Voltage`,
   `Current`, `Power`, `ApparentPower`, `ReactivePower`, `Resistance`, `Conductance`, `Capacitance`,
@@ -93,7 +93,7 @@ for a client that asks for it).
 ## Calculators
 
 `app/Domain/Calculator/` is the contract every tool implements
-([ADR 0003](/docs/adr/0003-calculators-behind-one-contract.md)):
+([ADR 0003](/.context/docs/adr/0003-calculators-behind-one-contract.md)):
 
 - `Calculator` (Strategy): `id()`, `inputs()` (the input schema, a list of `InputField`: a quantity
   with its default unit, a pure number, a choice among an enum's cases, or a text the calculator reads
@@ -110,7 +110,7 @@ for a client that asks for it).
   classes: `Electrical/Nbr5410/` (`LightingLoad`, `OutletRequirements`, `ConductorTable`,
   `BreakerRatings`) and `LuminaireTables` (lumen-method factors). E3 added `OhmsLaw`,
   `ConductorResistance` and `SeriesParallelResistance` there (the rest of the 2015 resistor tool).
-- E3's general tools ([ADR 0004](/docs/adr/0004-arithmetic-expressions-without-eval.md) for the
+- E3's general tools ([ADR 0004](/.context/docs/adr/0004-arithmetic-expressions-without-eval.md) for the
   expressions): `Geometry/` (`AreaAndPerimeter` and `SurfaceAreaAndVolume`, one small value object per
   shape behind `PlaneFigure` and `SolidFigure`), `Mathematics/` (`BasicCalculator` on `Expression`, a
   recursive-descent parser over exact fractions; `BinaryConverter`; `RuleOfThree`), `Physics/`
@@ -129,7 +129,7 @@ one `fields` vocabulary shared by inputs and result values, and the options of e
 ## Accounts
 
 `app/Domain/Account/` holds the account of E4 (#7), decided in
-[ADR 0005](/docs/adr/0005-accounts.md):
+[ADR 0005](/.context/docs/adr/0005-accounts.md):
 
 - `Account` (an id, then `PersonalDetails`, `Access` and `Profile`, immutable value objects it
   replaces), the value objects of a sign-up (`Cpf`, `PhoneNumber`, `ContactPhone`, `EmailAddress`,
@@ -153,7 +153,7 @@ one `fields` vocabulary shared by inputs and result values, and the options of e
 ## Packages and licences
 
 `app/Domain/Licensing/` holds the packages and licences of E5 (#8), decided in
-[ADR 0006](/docs/adr/0006-packages-and-licences.md):
+[ADR 0006](/.context/docs/adr/0006-packages-and-licences.md):
 
 - `Package` (free, ready-made or custom, with its `ToolId`s), `Licence` (a holder, a package, a
   period: `initial()`, `renewedWith()`, `remainingDaysAt()`, and `allows()`, the one access rule),
@@ -173,7 +173,7 @@ one `fields` vocabulary shared by inputs and result values, and the options of e
 ## Events and files
 
 `app/Domain/Agenda/` and `app/Domain/Files/` hold the events and the file manager of E7 (#10),
-decided in [ADR 0007](/docs/adr/0007-events-and-files.md):
+decided in [ADR 0007](/.context/docs/adr/0007-events-and-files.md):
 
 - Agenda: `Event`, `EventDetails`, the `EventRepository` and `EventDocument` ports. Use cases in
   `app/Application/Agenda/`: `RecordEvent` (add, update, delete), `ShowAgenda` (a month, a search, one
@@ -191,7 +191,7 @@ decided in [ADR 0007](/docs/adr/0007-events-and-files.md):
 ## Admin panel
 
 E8 (#11) starts with the Filament panel at `/admin`, decided in
-[ADR 0008](/docs/adr/0008-admin-panel-and-roles.md):
+[ADR 0008](/.context/docs/adr/0008-admin-panel-and-roles.md):
 
 - `App\Domain\Account\Role` (`Member`, `Administrator`), stored in `users.role` and read with
   `AccountRepository::roleOf()`; `Role::mayAdminister()` allows a confirmed administrator only.
@@ -199,13 +199,13 @@ E8 (#11) starts with the Filament panel at `/admin`, decided in
   implements Filament's `FilamentUser`, and `canAccessPanel()` calls it, so anyone else gets 403.
 - `App\Providers\Filament\AdminPanelProvider` configures the panel (the dashboard and the
   resources) with no sign-in page of its own: a guest is sent to the application's `/login`.
-- User management ([ADR 0009](/docs/adr/0009-admin-user-management.md)): the Filament resource
+- User management ([ADR 0009](/.context/docs/adr/0009-admin-user-management.md)): the Filament resource
   `App\Infrastructure\Filament\Accounts\AccountResource` lists and searches the open accounts (id,
   name, email, CPF) and changes them only through use cases: `Account\UpdateProfile` for the name and
   the phone, and `App\Application\Administration\DeactivateAccount`, `ReactivateAccount` and
   `CloseAccount` (delete = close, as ADR 0005 closes an expired account). An administrator cannot
   deactivate or delete their own account (`OwnAccountRefused`).
-- The catalogue ([ADR 0010](/docs/adr/0010-admin-catalogue.md)): `Infrastructure\Filament\Packages\PackageResource`
+- The catalogue ([ADR 0010](/.context/docs/adr/0010-admin-catalogue.md)): `Infrastructure\Filament\Packages\PackageResource`
   lists the free and ready-made packages and creates and changes them through
   `Administration\CreatePackage` and `ChangePackage` (a `PackageInput` read into the domain's
   `PackageDefinition` and `PackageTerms`: name, tools with the essentials added, price, 7 to 365 days);
