@@ -32,8 +32,8 @@ final readonly class EloquentEventRepository implements EventRepository
 
         try {
             return new EventId($record->id);
-        } catch (EventNotFound $error) {
-            throw new UnexpectedValueException('The database gave an event an id below 1.', 0, $error);
+        } catch (EventNotFound $eventNotFound) {
+            throw new UnexpectedValueException('The database gave an event an id below 1.', 0, $eventNotFound);
         }
     }
 

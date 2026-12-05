@@ -28,8 +28,8 @@ final class ContextCheckCommand extends Command
     {
         try {
             $drifts = $surfaces->drifts();
-        } catch (MissingContextSource $exception) {
-            $this->error($exception->getMessage());
+        } catch (MissingContextSource $missingContextSource) {
+            $this->error($missingContextSource->getMessage());
 
             return self::FAILURE;
         }

@@ -32,6 +32,7 @@ final readonly class UpdatePreferences
     {
         $account = $this->accounts->get($id);
         $account->replaceProfile($account->profile()->withPreferences($preferences));
+
         $this->accounts->save($account);
         $this->activity->record($id, ActivityType::PreferencesUpdated, $this->clock->now());
     }

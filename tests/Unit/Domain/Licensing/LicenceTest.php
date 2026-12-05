@@ -107,7 +107,7 @@ it('allows a tool of its package while it runs, and nothing else', function (): 
 });
 
 it('accepts from 7 to 365 days of use', function (int $days): void {
-    expect((new UsageDays($days))->value)->toBe($days);
+    expect(new UsageDays($days)->value)->toBe($days);
 })->with([7, 30, 365]);
 
 it('refuses fewer than 7 or more than 365 days', function (int $days): void {

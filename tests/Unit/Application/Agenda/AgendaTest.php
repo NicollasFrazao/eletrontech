@@ -31,7 +31,7 @@ function titles(array $events): array
     return array_map(static fn (Event $event): string => $event->details->title, $events);
 }
 
-it('adds, edits and deletes the owner\'s events, and finds no other person\'s', function (): void {
+it("adds, edits and deletes the owner's events, and finds no other person's", function (): void {
     $events = new InMemoryEventRepository;
     $record = new RecordEvent($events);
     $ana = new AccountId(1);
@@ -57,6 +57,7 @@ it('shows a month and a search, by date and time', function (): void {
     $record->add($ana, new EventInput('First', '2026-12-01 00:00', ''));
     $record->add($ana, new EventInput('January', '2027-01-01 00:00', 'Panel'));
     $record->add(new AccountId(2), new EventInput('Bia', '2026-12-10 10:00', 'panel'));
+
     $agenda = new ShowAgenda($events);
 
     expect(titles($agenda->month($ana, '2026-12')))->toBe(['First', 'Second'])

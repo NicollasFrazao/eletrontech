@@ -53,7 +53,7 @@ it('accepts an allowed extension whose content is of its kind', function (string
     ['xlsx', 'application/zip', FileType::Spreadsheet],
 ]);
 
-it('refuses an extension off the list, and content that is not of the extension\'s kind', function (string $extension, string $mime): void {
+it("refuses an extension off the list, and content that is not of the extension's kind", function (string $extension, string $mime): void {
     FileType::forUpload($extension, $mime);
 })->with([
     'php' => ['php', 'text/x-php'],

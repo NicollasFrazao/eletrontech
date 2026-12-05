@@ -25,8 +25,8 @@ final class FixedUnit
     {
         try {
             return Unit::of($base, $prefix);
-        } catch (UnknownUnit $exception) {
-            throw new LogicException($exception->getMessage(), $exception->getCode(), previous: $exception);
+        } catch (UnknownUnit $unknownUnit) {
+            throw new LogicException($unknownUnit->getMessage(), $unknownUnit->getCode(), previous: $unknownUnit);
         }
     }
 }

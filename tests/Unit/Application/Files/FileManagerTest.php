@@ -51,7 +51,7 @@ it('stores an upload under a key, never under its name, and gives it back', func
         ->and(array_keys($store->contents)[0])->not->toContain('notes');
 });
 
-it('finds another person\'s file and folder nowhere', function (): void {
+it("finds another person's file and folder nowhere", function (): void {
     $index = new InMemoryFileIndex;
     $store = new InMemoryFileStore;
     $file = uploadText($index, $store, 1, null, 'notes.txt');

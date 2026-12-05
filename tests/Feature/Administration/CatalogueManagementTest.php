@@ -131,7 +131,7 @@ it('refuses days out of range on an edit and leaves the package as it was', func
     expect(packageNamed('Tester')->days)->toBe(30);
 });
 
-it('edits the free package\'s name and tools, with no price or days since it is not sold', function (): void {
+it("edits the free package's name and tools, with no price or days since it is not sold", function (): void {
     catalogueAdministrator();
     $basic = packageNamed('Basic');
 
@@ -147,7 +147,7 @@ it('edits the free package\'s name and tools, with no price or days since it is 
         ->and($basic->tools->modelKeys())->toEqualCanonicalizing(['basic-calculator', 'unit-converter', 'rule-of-three', 'ohms-law']);
 });
 
-it('does not open a person\'s custom package', function (): void {
+it("does not open a person's custom package", function (): void {
     $administrator = catalogueAdministrator();
     $custom = PackageRecord::query()->create(['name' => 'Custom', 'kind' => 'custom', 'owner_id' => $administrator->id]);
 

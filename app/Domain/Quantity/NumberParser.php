@@ -30,8 +30,8 @@ final class NumberParser
 
         try {
             return BigNumber::parse($trimmed, NumberSyntax::SCIENTIFIC, self::MAX_DIGITS)->toBigRational();
-        } catch (MathException $exception) {
-            throw InvalidNumber::fromText($trimmed, $exception);
+        } catch (MathException $mathException) {
+            throw InvalidNumber::fromText($trimmed, $mathException);
         }
     }
 }

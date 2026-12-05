@@ -60,8 +60,8 @@ final readonly class ProfileController
     {
         try {
             $this->actions->updateProfile->handle(SignedInAccount::id($request), $request->toInput());
-        } catch (InvalidAccountData $error) {
-            throw AccountErrors::toValidation($error);
+        } catch (InvalidAccountData $invalidAccountData) {
+            throw AccountErrors::toValidation($invalidAccountData);
         }
 
         return $this->saved('details');

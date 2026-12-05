@@ -177,7 +177,7 @@ it('shows a problem with the combination of values above the form', function ():
         ->assertSee('<p class="error" role="alert">'.__('calculators.errors.wrong_number_of_values').'</p>', false);
 });
 
-it('opens a calculator\'s form to everyone and invites a visitor to sign in', function (): void {
+it("opens a calculator's form to everyone and invites a visitor to sign in", function (): void {
     $this->get('/tools/calculators/ohms-law')
         ->assertOk()
         ->assertSee('Ohm&#039;s law', false)

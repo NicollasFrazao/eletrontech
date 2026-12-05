@@ -50,7 +50,7 @@ it('refuses an account without a licence, as one from before E5', function (): v
     $this->actingAs($user)->postJson('/tools/calculators/basic-calculator', ['expression' => '1 + 1'])->assertForbidden();
 });
 
-it('opens a bought package\'s tools with the everyday ones, and keeps the rest closed', function (): void {
+it("opens a bought package's tools with the everyday ones, and keeps the rest closed", function (): void {
     $user = SignedUp::verified();
     Licensed::buy($user, Licensed::packageId('Tester'), 7);
 

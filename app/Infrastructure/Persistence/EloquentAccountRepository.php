@@ -192,11 +192,11 @@ final readonly class EloquentAccountRepository implements AccountRepository
                     ], static fn (?string $path): bool => $path !== null),
                 ),
             );
-        } catch (InvalidAccountData $invalid) {
+        } catch (InvalidAccountData $invalidAccountData) {
             throw new UnexpectedValueException(
                 "The account {$user->id} holds a value no sign-up writes.",
-                $invalid->getCode(),
-                previous: $invalid,
+                $invalidAccountData->getCode(),
+                previous: $invalidAccountData,
             );
         }
     }

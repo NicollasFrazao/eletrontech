@@ -43,6 +43,7 @@ it('keeps out an account that is closed or does not exist', function (): void {
     new VerifyEmail($kit->accounts, $kit->activity, $kit->clock)->handle($id);
     $kit->accounts->grant($id, Role::Administrator);
     $kit->accounts->close($id);
+
     $authorise = new AuthoriseAdministration($kit->accounts);
 
     expect($authorise->handle($id))->toBeFalse()

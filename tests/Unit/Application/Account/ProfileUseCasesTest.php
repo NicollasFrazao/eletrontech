@@ -29,6 +29,7 @@ it('confirms the email once and records it once', function (): void {
     $verify = new VerifyEmail($kit->accounts, $kit->activity, $kit->clock);
 
     $verify->handle($id);
+
     $kit->clock->advance('+1 day');
     $verify->handle($id);
 

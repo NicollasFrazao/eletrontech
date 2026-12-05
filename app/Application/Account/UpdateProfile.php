@@ -38,6 +38,7 @@ final readonly class UpdateProfile
 
         $account = $this->accounts->get($id);
         $account->updateDetails($name, $phone);
+
         $this->accounts->save($account);
         $this->activity->record($id, ActivityType::ProfileUpdated, $this->clock->now());
     }

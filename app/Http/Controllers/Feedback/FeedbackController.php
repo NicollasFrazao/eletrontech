@@ -42,8 +42,10 @@ final readonly class FeedbackController
     {
         try {
             $this->send->handle(SignedInAccount::id($request), $request->toInput());
-        } catch (InvalidFeedback $error) {
-            throw ValidationException::withMessages([$error->field->value => __("feedback.errors.{$error->field->value}")]);
+        } catch (InvalidFeedback $invalidFeedback) {
+            $field = $invalidFeedback->field->value;
+
+            throw ValidationException::withMessages([$field => __("feedback.errors.{$field}")]);
         }
 
         return redirect()->route('feedback')->with('status', __('feedback.status.sent'));

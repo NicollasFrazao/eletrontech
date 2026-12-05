@@ -73,8 +73,8 @@ final readonly class PasswordResetController
                 ],
                 fn (Authenticatable $user) => $this->resetFor($user, $password),
             );
-        } catch (InvalidAccountData $error) {
-            throw AccountErrors::toValidation($error);
+        } catch (InvalidAccountData $invalidAccountData) {
+            throw AccountErrors::toValidation($invalidAccountData);
         }
 
         if ($status !== Password::PASSWORD_RESET) {

@@ -96,7 +96,7 @@ it('keeps only the base name of a path sent as the file name', function (): void
     Storage::disk('local')->assertMissing('etc/passwd.txt');
 });
 
-it('finds nothing of another person\'s files and folders', function (string $method, string $uri): void {
+it("finds nothing of another person's files and folders", function (string $method, string $uri): void {
     $ana = SignedUp::verified();
     upload($ana, pdf());
     $this->actingAs($ana)->post('/files/folders', ['name' => 'Plans']);
@@ -116,7 +116,7 @@ it('finds nothing of another person\'s files and folders', function (string $met
     'folder delete' => ['DELETE', '/files/folders/{folder}'],
 ]);
 
-it('does not store into another person\'s folder', function (): void {
+it("does not store into another person's folder", function (): void {
     $ana = SignedUp::verified();
     $this->actingAs($ana)->post('/files/folders', ['name' => 'Plans']);
     $folder = FolderRecord::query()->sole()->id;
@@ -144,6 +144,7 @@ it('creates nested folders, zips one with its contents and deletes it with them'
     file_put_contents($path, $zip->getContent());
     $archive = new ZipArchive;
     $archive->open($path);
+
     $names = [$archive->getNameIndex(0), $archive->getNameIndex(1)];
     $outlets = $archive->getFromName('Kitchen/outlets.csv');
     $archive->close();
@@ -158,7 +159,7 @@ it('creates nested folders, zips one with its contents and deletes it with them'
         ->and(Storage::disk('local')->allFiles())->toBe([]);
 });
 
-it('shows a file\'s properties and deletes it with its content', function (): void {
+it("shows a file's properties and deletes it with its content", function (): void {
     $user = SignedUp::verified();
     upload($user, pdf());
     $file = FileRecord::query()->sole();
@@ -170,7 +171,7 @@ it('shows a file\'s properties and deletes it with its content', function (): vo
     expect(FileRecord::query()->count())->toBe(0);
 });
 
-it('refuses a name taken in the folder and a name that cannot be a folder\'s', function (): void {
+it("refuses a name taken in the folder and a name that cannot be a folder's", function (): void {
     $user = SignedUp::verified();
     upload($user, pdf());
 

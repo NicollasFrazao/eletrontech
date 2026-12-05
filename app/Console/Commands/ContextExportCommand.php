@@ -24,8 +24,8 @@ final class ContextExportCommand extends Command
     {
         try {
             $surfaces->export();
-        } catch (MissingContextSource $exception) {
-            $this->error($exception->getMessage());
+        } catch (MissingContextSource $missingContextSource) {
+            $this->error($missingContextSource->getMessage());
 
             return self::FAILURE;
         }

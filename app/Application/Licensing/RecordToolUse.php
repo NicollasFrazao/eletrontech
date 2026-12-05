@@ -30,8 +30,8 @@ final readonly class RecordToolUse
     {
         try {
             $id = ToolId::from($tool);
-        } catch (UnknownTool $error) {
-            throw new InvalidArgumentException($error->getMessage(), 0, $error);
+        } catch (UnknownTool $unknownTool) {
+            throw new InvalidArgumentException($unknownTool->getMessage(), 0, $unknownTool);
         }
 
         $this->log->record($account, $id, $this->clock->now());

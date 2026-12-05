@@ -73,8 +73,8 @@ final readonly class FileController
     {
         try {
             $properties = $this->download->properties(SignedInAccount::id($request), $file);
-        } catch (FileNotFound $error) {
-            throw new NotFoundHttpException($error->getMessage(), $error);
+        } catch (FileNotFound $fileNotFound) {
+            throw new NotFoundHttpException($fileNotFound->getMessage(), $fileNotFound);
         }
 
         return view('files.properties', ['file' => $properties]);
@@ -90,8 +90,8 @@ final readonly class FileController
     {
         try {
             return Attachment::of($this->download->handle(SignedInAccount::id($request), $file));
-        } catch (FileNotFound $error) {
-            throw new NotFoundHttpException($error->getMessage(), $error);
+        } catch (FileNotFound $fileNotFound) {
+            throw new NotFoundHttpException($fileNotFound->getMessage(), $fileNotFound);
         }
     }
 
@@ -108,8 +108,8 @@ final readonly class FileController
         try {
             $folder = $this->download->properties($owner, $file)->entry->folder;
             $this->delete->file($owner, $file);
-        } catch (FileNotFound $error) {
-            throw new NotFoundHttpException($error->getMessage(), $error);
+        } catch (FileNotFound $fileNotFound) {
+            throw new NotFoundHttpException($fileNotFound->getMessage(), $fileNotFound);
         }
 
         return FolderRedirect::to($folder?->value, __('files.status.deleted'));
