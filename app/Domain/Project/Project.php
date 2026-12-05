@@ -11,7 +11,7 @@ use App\Domain\Account\AccountId;
  * walls and the electrical points inside them.
  *
  * The project is the aggregate: every change goes through it and returns a new project, after checking the
- * geometry rules of ADR 0011. A room lies inside the plan and does not overlap another room (sharing a wall is
+ * geometry rules of ADR 0012. A room lies inside the plan and does not overlap another room (sharing a wall is
  * allowed); a frame fits on a wall of its room; a point lies inside its room. A change that breaks a rule
  * throws a ProjectError and leaves the project as it was.
  *

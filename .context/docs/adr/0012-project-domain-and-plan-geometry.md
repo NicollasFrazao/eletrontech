@@ -1,4 +1,4 @@
-# 0011. The electrical project as one immutable aggregate that checks the floor plan's geometry on every change
+# 0012. The electrical project as one immutable aggregate that checks the floor plan's geometry on every change
 
 - Status: Accepted
 - Date: 2026-12-05
