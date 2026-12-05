@@ -27,6 +27,7 @@ it('keeps the session with "keep me signed in"', function (): void {
     $response = $this->post('/login', ['email' => 'ana@example.com', 'password' => 'correct horse', 'remember' => '1']);
 
     $response->assertRedirect('/profile');
+
     $cookies = collect($response->headers->getCookies());
 
     expect($cookies->contains(fn ($cookie): bool => str_starts_with($cookie->getName(), 'remember_web_')))->toBeTrue();

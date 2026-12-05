@@ -99,7 +99,7 @@ it('closes an account: erased, its pictures deleted, and recorded', function ():
         ->and($kit->activity->typesOf($member))->toBe([ActivityType::Registered, ActivityType::Closed]);
 });
 
-it('refuses to deactivate or close the administrator\'s own account', function (): void {
+it("refuses to deactivate or close the administrator's own account", function (): void {
     $kit = new AccountKit;
     $administrator = $kit->registered();
 

@@ -54,7 +54,7 @@ it('edits, searches and deletes an event', function (): void {
     expect(EventRecord::query()->count())->toBe(0);
 });
 
-it('finds nothing of another person\'s events', function (string $method, string $uri): void {
+it("finds nothing of another person's events", function (string $method, string $uri): void {
     $ana = SignedUp::verified();
     $this->actingAs($ana)->post('/agenda/events', ['title' => 'Visit', 'starts_at' => '2026-12-01T14:30']);
     $id = EventRecord::query()->sole()->id;

@@ -37,8 +37,8 @@ final readonly class EloquentLicenceRepository implements LicenceRepository
 
         try {
             $package = $this->packages->get(new PackageId($record->package_id));
-        } catch (UnknownPackage $error) {
-            throw new UnexpectedValueException("The licence of {$holder->value} is for a missing package.", 0, $error);
+        } catch (UnknownPackage $unknownPackage) {
+            throw new UnexpectedValueException("The licence of {$holder->value} is for a missing package.", 0, $unknownPackage);
         }
 
         return new Licence($holder, $package, $record->starts_at->toDateTimeImmutable(), $record->ends_at->toDateTimeImmutable());

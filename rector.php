@@ -22,6 +22,6 @@ return RectorConfig::configure()
         deadCode: true,
         codeQuality: true,
         typeDeclarations: true,
-        earlyReturn: true,
+        codingStyle: true,
     )
     ->withSets([LaravelLevelSetList::UP_TO_LARAVEL_130]);

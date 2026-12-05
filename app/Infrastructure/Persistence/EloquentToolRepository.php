@@ -84,8 +84,8 @@ final readonly class EloquentToolRepository implements ToolRepository
     {
         try {
             return new Tool(ToolId::from($record->id), $record->name);
-        } catch (UnknownTool $error) {
-            throw new UnexpectedValueException("The tool \"{$record->id}\" has an identifier no migration writes.", 0, $error);
+        } catch (UnknownTool $unknownTool) {
+            throw new UnexpectedValueException("The tool \"{$record->id}\" has an identifier no migration writes.", 0, $unknownTool);
         }
     }
 }

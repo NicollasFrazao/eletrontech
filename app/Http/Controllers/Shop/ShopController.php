@@ -37,8 +37,8 @@ final readonly class ShopController
     {
         try {
             $view = $this->shop->package($package);
-        } catch (UnknownPackage $exception) {
-            throw new NotFoundHttpException($exception->getMessage(), $exception);
+        } catch (UnknownPackage $unknownPackage) {
+            throw new NotFoundHttpException($unknownPackage->getMessage(), $unknownPackage);
         }
 
         return view('shop.package', ['package' => $view, 'minDays' => UsageDays::MIN, 'maxDays' => UsageDays::MAX]);

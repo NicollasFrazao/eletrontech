@@ -55,8 +55,8 @@ final readonly class BasicCalculator implements Calculator
     {
         try {
             $value = Expression::evaluate($inputs->text(self::EXPRESSION));
-        } catch (InvalidExpression $exception) {
-            throw InvalidInput::of(self::EXPRESSION, $exception->problem);
+        } catch (InvalidExpression $invalidExpression) {
+            throw InvalidInput::of(self::EXPRESSION, $invalidExpression->problem);
         }
 
         return new Result([ResultValue::number('result', $value)]);

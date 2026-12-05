@@ -24,8 +24,8 @@ it('refuses each value it cannot accept, naming the field', function (
 ): void {
     try {
         EventDetails::from($title, $moment, $description);
-    } catch (InvalidEvent $error) {
-        expect($error->field)->toBe($field);
+    } catch (InvalidEvent $invalidEvent) {
+        expect($invalidEvent->field)->toBe($field);
 
         return;
     }

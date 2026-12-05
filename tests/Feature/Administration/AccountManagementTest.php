@@ -171,7 +171,7 @@ it('deactivates and deletes from the edit page too', function (): void {
     expect($member->refresh()->closed_at)->not->toBeNull();
 });
 
-it('offers no deactivate or delete on the administrator\'s own account', function (): void {
+it("offers no deactivate or delete on the administrator's own account", function (): void {
     $administrator = signedInAdministrator();
 
     Livewire::test(ListAccounts::class)

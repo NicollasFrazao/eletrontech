@@ -46,8 +46,8 @@ final readonly class FolderController
     {
         try {
             $view = $this->show->handle(SignedInAccount::id($request), $folder);
-        } catch (FolderNotFound $error) {
-            throw new NotFoundHttpException($error->getMessage(), $error);
+        } catch (FolderNotFound $folderNotFound) {
+            throw new NotFoundHttpException($folderNotFound->getMessage(), $folderNotFound);
         }
 
         return view('files.folder', ['folder' => $folder, 'view' => $view, 'quota' => StorageLimit::QUOTA_BYTES]);
@@ -102,8 +102,8 @@ final readonly class FolderController
         try {
             $path = $this->show->handle($owner, $folder)->path;
             $this->delete->folder($owner, $folder);
-        } catch (FolderNotFound $error) {
-            throw new NotFoundHttpException($error->getMessage(), $error);
+        } catch (FolderNotFound $folderNotFound) {
+            throw new NotFoundHttpException($folderNotFound->getMessage(), $folderNotFound);
         }
 
         $deleted = $path === [] ? null : $path[array_key_last($path)];

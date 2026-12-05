@@ -32,8 +32,8 @@ final class CreatePackage extends CreateRecord
     {
         try {
             $id = App::make(CreatePackageUseCase::class)->handle(PackageForm::input($data));
-        } catch (LicensingError $refused) {
-            throw PackageForm::refused($refused);
+        } catch (LicensingError $licensingError) {
+            throw PackageForm::refused($licensingError);
         }
 
         return PackageRecord::query()->findOrFail($id->value);

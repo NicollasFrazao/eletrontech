@@ -32,8 +32,8 @@ final readonly class GrantInitialLicence
     {
         try {
             $licence = Licence::initial($account, $this->packages->free(), $this->clock->now());
-        } catch (PackageNotForSale $error) {
-            throw new UnexpectedValueException('The free package of the storage is not free.', 0, $error);
+        } catch (PackageNotForSale $packageNotForSale) {
+            throw new UnexpectedValueException('The free package of the storage is not free.', 0, $packageNotForSale);
         }
 
         $this->licences->save($licence);

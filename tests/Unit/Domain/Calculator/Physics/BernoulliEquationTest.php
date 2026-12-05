@@ -68,7 +68,7 @@ it('finds a height (2015: the height branch tested a property of a string and ne
     expect(Results::shown($result, 'height_2'))->toBe('5.09858106489');
 });
 
-it('gives Torricelli\'s law for a tank draining from 5 m', function (): void {
+it("gives Torricelli's law for a tank draining from 5 m", function (): void {
     $result = (new BernoulliEquation)->calculate(new Inputs([
         'density' => Density::fromKilogramsPerCubicMetre(1000),
         'pressure_1' => Pressure::zero(),

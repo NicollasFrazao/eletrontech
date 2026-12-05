@@ -110,7 +110,7 @@ it('puts each refused purchase on its field and keeps the licence', function (ar
     'no tool' => [['tools' => []], 'tools', 'The tools field is required when package id is not present.'],
 ]);
 
-it('refuses another person\'s custom package by its id', function (): void {
+it("refuses another person's custom package by its id", function (): void {
     $ana = SignedUp::verified();
     $bia = SignedUp::verified('bia@example.com', '123.456.789-09');
     $this->actingAs($bia)->post('/shop/purchases', ['tools' => ['ohms-law'], 'days' => 7, 'purchase_password' => 'correct horse']);

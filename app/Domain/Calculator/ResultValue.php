@@ -33,10 +33,10 @@ final readonly class ResultValue
     {
         try {
             return new self($name, $quantity->in($unit), $unit);
-        } catch (IncompatibleUnit $exception) {
+        } catch (IncompatibleUnit $incompatibleUnit) {
             $message = "The result \"{$name}\" is shown in a unit of another dimension.";
 
-            throw new LogicException($message, $exception->getCode(), previous: $exception);
+            throw new LogicException($message, $incompatibleUnit->getCode(), previous: $incompatibleUnit);
         }
     }
 

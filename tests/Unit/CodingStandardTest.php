@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Symfony\Component\Process\Process;
+use Illuminate\Process\Factory;
 
 /**
  * Runs the local PHP_CodeSniffer standard on a fixture and returns "line:code" for each error.
@@ -11,18 +11,20 @@ use Symfony\Component\Process\Process;
  */
 function sniffErrors(string $fixture): array
 {
-    $process = new Process([
+    // Laravel's process factory rather than Symfony's Process: since symfony/process 8.2 its class
+    // doc comment declares a @psalm-type alias, which the phpdoc parser bundled in rector/rector 2.9
+    // cannot read, so Rector failed to process this file (#93).
+    $result = new Factory()->path(dirname(__DIR__, 2))->run([
         PHP_BINARY,
         'vendor/bin/phpcs',
         '--standard=phpcs/EletronTech',
         '--report=json',
         '--no-cache',
         "phpcs/tests/fixtures/{$fixture}",
-    ], dirname(__DIR__, 2));
-    $process->run();
+    ]);
 
     /** @var array{files: array<string, array{messages: list<array{line: int, source: string}>}>} $report */
-    $report = json_decode($process->getOutput(), true, flags: JSON_THROW_ON_ERROR);
+    $report = json_decode($result->output(), true, flags: JSON_THROW_ON_ERROR);
     $messages = array_merge(...array_column(array_values($report['files']), 'messages'));
 
     return array_map(

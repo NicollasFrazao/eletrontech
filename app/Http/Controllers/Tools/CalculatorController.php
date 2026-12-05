@@ -104,8 +104,8 @@ final readonly class CalculatorController
     {
         try {
             $calculator = $this->describe->handle($input->calculator);
-        } catch (UnknownCalculator $exception) {
-            throw new NotFoundHttpException($exception->getMessage(), $exception);
+        } catch (UnknownCalculator $unknownCalculator) {
+            throw new NotFoundHttpException($unknownCalculator->getMessage(), $unknownCalculator);
         }
 
         return view('tools.calculators.show', [

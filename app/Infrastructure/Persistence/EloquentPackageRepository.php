@@ -123,8 +123,8 @@ final readonly class EloquentPackageRepository implements PackageRepository
 
         try {
             return new PackageId($record->id);
-        } catch (UnknownPackage $error) {
-            throw new UnexpectedValueException("The new package got the id {$record->id}, which no package can have.", 0, $error);
+        } catch (UnknownPackage $unknownPackage) {
+            throw new UnexpectedValueException("The new package got the id {$record->id}, which no package can have.", 0, $unknownPackage);
         }
     }
 

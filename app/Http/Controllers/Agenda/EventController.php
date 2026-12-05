@@ -51,8 +51,8 @@ final readonly class EventController
 
         try {
             $events = trim($search) === '' ? $this->agenda->month($owner, $month) : $this->agenda->search($owner, $search);
-        } catch (InvalidArgumentException $error) {
-            throw new NotFoundHttpException($error->getMessage(), $error);
+        } catch (InvalidArgumentException $invalidArgumentException) {
+            throw new NotFoundHttpException($invalidArgumentException->getMessage(), $invalidArgumentException);
         }
 
         $first = new DateTimeImmutable($month.'-01');
@@ -76,8 +76,8 @@ final readonly class EventController
     {
         try {
             $this->record->add(SignedInAccount::id($request), $request->toInput());
-        } catch (InvalidEvent $error) {
-            throw ValidationException::withMessages([$error->field->value => __("agenda.errors.{$error->field->value}")]);
+        } catch (InvalidEvent $invalidEvent) {
+            throw ValidationException::withMessages([$invalidEvent->field->value => __("agenda.errors.{$invalidEvent->field->value}")]);
         }
 
         return back()->with('status', __('agenda.status.added'));
@@ -93,8 +93,8 @@ final readonly class EventController
     {
         try {
             return view('agenda.edit', ['event' => $this->agenda->event(SignedInAccount::id($request), $event)]);
-        } catch (EventNotFound $error) {
-            throw new NotFoundHttpException($error->getMessage(), $error);
+        } catch (EventNotFound $eventNotFound) {
+            throw new NotFoundHttpException($eventNotFound->getMessage(), $eventNotFound);
         }
     }
 
@@ -128,8 +128,8 @@ final readonly class EventController
     {
         try {
             $this->record->delete(SignedInAccount::id($request), $event);
-        } catch (EventNotFound $error) {
-            throw new NotFoundHttpException($error->getMessage(), $error);
+        } catch (EventNotFound $eventNotFound) {
+            throw new NotFoundHttpException($eventNotFound->getMessage(), $eventNotFound);
         }
 
         return redirect()->route('agenda')->with('status', __('agenda.status.deleted'));

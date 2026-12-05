@@ -78,6 +78,7 @@ it('deactivates for 30 days and comes back when signed in before the deadline', 
 it('expires a deactivated account signed in to after its deadline, and keeps it deactivated', function (): void {
     $account = anAccount();
     $account->deactivate(new DateTimeImmutable('2026-11-01 12:00'));
+
     $after = new DateTimeImmutable('2026-12-01 12:00:01');
 
     expect($account->hasExpired($after))->toBeTrue()

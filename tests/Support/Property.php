@@ -27,10 +27,10 @@ final class Property extends Facade
 
         try {
             $property->forAll(...$generators)->then($assertion);
-        } catch (AssertionFailedError $failure) {
-            $message = $failure->getMessage()."\nReproduce with ERIS_SEED={$property->seed}.";
+        } catch (AssertionFailedError $assertionFailedError) {
+            $message = $assertionFailedError->getMessage()."\nReproduce with ERIS_SEED={$property->seed}.";
 
-            throw new AssertionFailedError($message, $failure->getCode(), $failure);
+            throw new AssertionFailedError($message, $assertionFailedError->getCode(), $assertionFailedError);
         }
     }
 }
