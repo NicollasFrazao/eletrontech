@@ -26,8 +26,8 @@ use App\Infrastructure\Files\DiskFileStore;
 use App\Infrastructure\Files\ZipArchiver;
 use App\Infrastructure\Persistence\EloquentEventRepository;
 use App\Infrastructure\Persistence\EloquentFileIndex;
+use App\Infrastructure\Reports\PdfRenderer;
 use Illuminate\Contracts\Foundation\Application;
-use Illuminate\Contracts\View\Factory;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\ServiceProvider;
@@ -53,7 +53,7 @@ final class FilesServiceProvider extends ServiceProvider
         $this->app->bind(FileStore::class, static fn (): FileStore => new DiskFileStore(Storage::disk('local')));
         $this->app->bind(
             EventDocument::class,
-            static fn (Application $app): EventDocument => new DompdfEventDocument($app->make(Factory::class)),
+            static fn (Application $app): EventDocument => new DompdfEventDocument($app->make(PdfRenderer::class)),
         );
 
         $this->app->bind(FileWriter::class, static fn (Application $app): FileWriter => new FileWriter(

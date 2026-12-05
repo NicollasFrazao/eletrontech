@@ -165,7 +165,13 @@ a service. Unit tests never touch the database.
   packages listed without custom ones, a package created and edited with its tools, price and days,
   each refused value (6 and 366 days, a negative price, no tool, a long name) on its field with nothing
   stored, the free package edited without price or days, a custom package not found, a tool renamed,
-  a taken or blank name refused, and no page to create a tool. `DashboardTest.php` (#60): the
+  a taken or blank name refused, and no page to create a tool. `ReportsTest.php` (#59): the activity
+  log refused to a member and a guest, listed newest first with the person and the type, closed
+  accounts' entries kept, no create page, the filters by person, type and date (each end of the period
+  included, either end left open); the PDF exports of the activity log (with its filters) and of the
+  account list (with its search, closed accounts left out), each checked on the file name, the
+  `%PDF-` bytes and the rows handed to the Blade page; the account list's role, status and no CPF; the
+  2,000-row limit and the note the PDF prints when it applies. `DashboardTest.php` (#60): the
   dashboard's figures on MySQL at a fixed date: the accounts online (a session in the last five
   minutes, each account once, guests left out), the sign-ins, tool uses and downloads of each of the
   last 30 days with their edges, the downloads recorded by the file manager over HTTP, the actions by

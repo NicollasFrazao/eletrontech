@@ -184,7 +184,7 @@ decided in [ADR 0007](/.context/docs/adr/0007-events-and-files.md):
   which every stored file goes through.
 - Infrastructure: `EloquentEventRepository`, `EloquentFileIndex` (`events`, `folders`, `files`),
   `Files/DiskFileStore` (private disk, random keys), `Files/ZipArchiver`,
-  `Agenda/DompdfEventDocument`. `FilesServiceProvider` binds them.
+  `Agenda/DompdfEventDocument`, which renders its PDF with `Reports/PdfRenderer`. `FilesServiceProvider` binds them.
 - Http: `Controllers/Agenda/EventController`, `Controllers/Files/FolderController` and
   `FileController`. Every download goes out through `Attachment`.
 
@@ -213,6 +213,14 @@ E8 (#11) starts with the Filament panel at `/admin`, decided in
 - Feedback (E9, #63): `Infrastructure\Filament\Feedback\FeedbackResource` lists the messages of the
   feedback form, newest first, with their author, date and subject, searched by author or text and
   filtered by subject; it only reads them (see "Feedback" below).
+- Reports (#59): `Infrastructure\Filament\Activity\ActivityResource` lists the activity log (the
+  `activities` rows, with the account each belongs to, closed accounts included) newest first, filtered
+  by person, type and a period of days (`ActivityPeriod`); it only reads it. The activity log and the
+  account list each have an "Export PDF" header action (`Infrastructure\Filament\Reports\PdfExport`)
+  that downloads the rows the table shows, with its filters, search and order, at most
+  `PdfExport::ROW_LIMIT` (2,000) of them, rendered from `resources/views/exports/activity-log` and
+  `accounts` by `Infrastructure\Reports\PdfRenderer`, the one place Dompdf's options are set, shared
+  with the agenda export.
 - The dashboard (#60): the widgets of `Infrastructure\Filament\Dashboard\`, all on Filament's own chart
   and stats widgets (the 2015 RGraph licence forbids commercial use). `UsageOverview` shows the
   accounts online now and today's accesses, calculations and downloads; `AccessesChart`,
