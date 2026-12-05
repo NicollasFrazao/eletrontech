@@ -262,6 +262,21 @@ domain is not involved, and calculations stay on the server.
 - `Http/Middleware/MarkOfflineCacheable`, first in the `web` group (`bootstrap/app.php`), adds
   `X-Offline-Cache: store` to the public pages a guest reads; the worker keeps nothing else.
 
+## Projects
+
+`app/Domain/Project/` is the model of the floor-plan editor of E6 (#9), decided in
+[ADR 0012](/.context/docs/adr/0012-project-domain-and-plan-geometry.md):
+
+- `Project`, the aggregate: a name, the owner's `AccountId`, a `PlanSize` and its `Room`s. Every change
+  (`withRoom`, `withRoomPlacedOn`, `withRoomRenamed`, `withoutRoom`, `withFrame`, `withPoint`,
+  `resized`, `renamed`) returns a new project after checking the geometry.
+- `Room` (a name, a `Footprint`, its `Frame`s and `ElectricalPoint`s), `Frame` (a `FrameKind` on a
+  `Wall`, an offset and a width), `ElectricalPoint` (an `ElectricalPointKind` measured from its room's
+  corner). Every measure is a `Length`.
+- Refusals are `ProjectError`s: `RoomOutsidePlan`, `RoomsOverlap`, `FrameDoesNotFit`,
+  `PointOutsideRoom`, `RoomNameTaken`, `RoomNotFound` and `InvalidProjectData` with its `ProjectField`.
+- No use case, storage or page yet: the next issues of E6 add them.
+
 ## Errors
 
 Domain and Application code throws its own exception classes, one per failure the caller can act
@@ -280,6 +295,6 @@ the same contract, so every 2015 calculation tool, web or mobile, is in the cata
 spirit level reads a sensor and is not a calculation; see [tech-debt.md](tech-debt.md)). E4 (#7) added
 the accounts (see "Accounts" above), the first repository and the first pages behind sign-in. E5 (#8)
 added the packages, the licences and the shop (see "Packages and licences" above): every tool is now
-behind the `use-tool` gate. E8 (#11) started with the admin panel, its user management, the catalogue of tools and packages and the dashboard (see "Admin panel" above). E9 (#12) added the calculator pages, the accessibility pass, the feedback form (see "Feedback" above) and the installable app (see "Installable app" above). The rest
+behind the `use-tool` gate. E8 (#11) started with the admin panel, its user management, the catalogue of tools and packages and the dashboard (see "Admin panel" above). E9 (#12) added the calculator pages, the accessibility pass, the feedback form (see "Feedback" above) and the installable app (see "Installable app" above). E6 (#9) started with the project domain and its geometry rules (see "Projects" above). The rest
 is the context-base tooling in `app/Console/` (`context:export`, `context:check`) and the framework
 defaults.

@@ -25,6 +25,10 @@ from one to the other. Add a term here before using it in code.
 | Project diagramming | Diagramação de projetos | The floor-plan editor (screen F17) |
 | Room | Cômodo (`tb_comodo`) | A rectangle of the plan, with length, width, wall thickness, area and perimeter |
 | Door or window frame | Esquadria (`tb_esquadria`) | A door or window on a room's wall: type, orientation, width, height |
+| Frame | Esquadria | The code's name for a door or window frame (`Frame`, `FrameKind`) |
+| Plan size | Dimensões da planta | The width and depth of the floor plan (`PlanSize`) |
+| Footprint | Posição e dimensões do cômodo | The rectangle a room covers in the plan: its top-left corner, width and depth |
+| Wall | Parede | One of a room's four walls as the plan is drawn: top, right, bottom, left |
 | Electrical point | Ponto elétrico (`tb_ponto_eletrico`) | A place in a room where something electrical is installed |
 | Outlet | Tomada (`tb_tomada`) | A socket outlet at an electrical point |
 | General-purpose outlet | Tomada de uso geral (TUG, `tb_tug`) | An outlet for any appliance; NBR 5410 sets a minimum count and power per room |

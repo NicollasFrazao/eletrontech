@@ -192,6 +192,11 @@ a service. Unit tests never touch the database.
   signed-in person, a page behind `auth`, a form post, a redirect, a page not found, the sign-in page
   and a page that sets a cookie of its own. The pages load no Vite asset,
   so they render without a build, as on a fresh clone.
+- `tests/Unit/Domain/Project/ProjectTest.php` — the project aggregate (E6, #102): a small house of five
+  rooms sharing walls, with doors, windows and every kind of point, accepted; each geometry rule at its
+  edges (a room filling the plan, rooms sharing a wall or a corner, a frame from end to end of its wall
+  and a point on a wall or in a corner accepted; 1 cm beyond refused), moving, resizing, renaming and
+  removing a room, a smaller plan, and each value refused on its field.
 - `tests/Support/Results.php` reads a calculator's result by name: `exact()` (the fraction),
   `shown()` (12 significant digits), `unit()`.
 
