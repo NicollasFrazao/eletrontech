@@ -275,7 +275,17 @@ domain is not involved, and calculations stay on the server.
   corner). Every measure is a `Length`.
 - Refusals are `ProjectError`s: `RoomOutsidePlan`, `RoomsOverlap`, `FrameDoesNotFit`,
   `PointOutsideRoom`, `RoomNameTaken`, `RoomNotFound` and `InvalidProjectData` with its `ProjectField`.
-- No use case, storage or page yet: the next issues of E6 add them.
+- Each frame and point is addressed by its position in its room: `withFrameMoved`, `withoutFrame`,
+  `withPointMoved` and `withoutPoint` refuse an empty position with `FrameNotFound` or `PointNotFound`.
+- `app/Application/Project/` holds the use cases of [ADR 0013](/.context/docs/adr/0013-project-persistence.md):
+  `ManageProjects` (create, rename, delete), `ShowProjects` (list, open), and `EditRooms`, `EditFrames` and
+  `EditPoints` (add, move, remove). Measures arrive in centimetres as text and `Centimetres` reads them
+  exactly. Each change loads the owner's project, applies one change of the aggregate and stores it.
+- The port `ProjectRepository` (with `ProjectId`, `ProjectSummary` and `ProjectNotFound`) is implemented by
+  `Infrastructure/Persistence/EloquentProjectRepository` over `projects`, `project_rooms`, `project_frames` and
+  `project_points`; lengths are stored as exact fractions of metres, and a project is read back through the
+  aggregate. Another person's project is not found. `ProjectServiceProvider` binds it.
+- No page yet: the floor-plan editor of E6 adds it.
 
 ## Errors
 
@@ -295,6 +305,6 @@ the same contract, so every 2015 calculation tool, web or mobile, is in the cata
 spirit level reads a sensor and is not a calculation; see [tech-debt.md](tech-debt.md)). E4 (#7) added
 the accounts (see "Accounts" above), the first repository and the first pages behind sign-in. E5 (#8)
 added the packages, the licences and the shop (see "Packages and licences" above): every tool is now
-behind the `use-tool` gate. E8 (#11) started with the admin panel, its user management, the catalogue of tools and packages and the dashboard (see "Admin panel" above). E9 (#12) added the calculator pages, the accessibility pass, the feedback form (see "Feedback" above) and the installable app (see "Installable app" above). E6 (#9) started with the project domain and its geometry rules (see "Projects" above). The rest
+behind the `use-tool` gate. E8 (#11) started with the admin panel, its user management, the catalogue of tools and packages and the dashboard (see "Admin panel" above). E9 (#12) added the calculator pages, the accessibility pass, the feedback form (see "Feedback" above) and the installable app (see "Installable app" above). E6 (#9) started with the project domain and its geometry rules, then its use cases and storage (see "Projects" above). The rest
 is the context-base tooling in `app/Console/` (`context:export`, `context:check`) and the framework
 defaults.

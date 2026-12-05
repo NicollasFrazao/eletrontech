@@ -51,6 +51,9 @@ The 2015 code (tag `v1`) is kept for reference only. Never copy these patterns:
   - stored on the private disk under random keys, so a name never reaches a path;
   - sent back as attachments with `nosniff`;
   - another person's event, folder or file is not found.
+- Projects ([ADR 0013](/.context/docs/adr/0013-project-persistence.md)): every use case reads the project
+  through `ProjectRepository::get(owner, id)`, limited to the owner's rows, and stores it only over a row of
+  the same owner; another person's project is not found, so no one learns which ids exist.
 - PDFs are made by `Infrastructure\Reports\PdfRenderer` only, with Dompdf's remote files and inline
   PHP turned off, so a name or a title typed by a person cannot make it fetch a URL or run code.
 - The admin panel's PDF reports (#59) leave out the CPF and the phone: a file that leaves the panel

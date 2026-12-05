@@ -197,6 +197,19 @@ a service. Unit tests never touch the database.
   edges (a room filling the plan, rooms sharing a wall or a corner, a frame from end to end of its wall
   and a point on a wall or in a corner accepted; 1 cm beyond refused), moving, resizing, renaming and
   removing a room, a smaller plan, and each value refused on its field.
+  Moving a frame to another wall and a point inside its room, keeping their kind; removing either, the
+  later ones moving up; a move out of the room and a position nothing is at refused (#103).
+- `tests/Unit/Application/Project/ProjectUseCasesTest.php` — the project use cases (E6, #103) on
+  `tests/Support/Project/InMemoryProjectRepository.php`: a house created in centimetres and opened with what
+  was added; the list by name; renaming and deleting; adding, moving and removing rooms, frames and points;
+  each refusal storing nothing; a measure that is not a number refused on its field; and every use case
+  refusing another person's project with `ProjectNotFound`, the project left as it was.
+  `tests/Support/Project/ProjectKit.php` builds the house through the use cases and describes a project as
+  plain values, so two projects compare element by element.
+- `tests/Feature/Project/ProjectRepositoryTest.php` — `EloquentProjectRepository` on MySQL (#103): a project
+  with a length of a third of a metre saved and reopened element by element unchanged; every change of the use
+  cases saved and reopened; the list by name; another person's project neither read, updated nor deleted;
+  deletion taking the rooms, frames and points with it; rows the rules refuse not read back.
 - `tests/Support/Results.php` reads a calculator's result by name: `exact()` (the fraction),
   `shown()` (12 significant digits), `unit()`.
 

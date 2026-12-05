@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Project;
 
 use App\Domain\Account\AccountId;
+use App\Domain\Quantity\Length;
 
 /**
  * An electrical project (projeto elétrico): a person's floor plan with its rooms, the doors and windows on their
@@ -174,6 +175,60 @@ final readonly class Project
         $index = $this->indexOf($room);
 
         return $this->replacing($index, $this->rooms[$index]->withPoint($point));
+    }
+
+    /**
+     * The project with a door or window of a room moved to another place on the room's walls.
+     *
+     * @throws RoomNotFound
+     * @throws FrameNotFound When the room has no frame at the position.
+     * @throws FrameDoesNotFit When the frame would start before its new wall or end beyond it.
+     */
+    public function withFrameMoved(string $room, int $position, Wall $wall, Length $offset): self
+    {
+        $index = $this->indexOf($room);
+
+        return $this->replacing($index, $this->rooms[$index]->withFrameMoved($position, $wall, $offset));
+    }
+
+    /**
+     * The project without a door or window of a room.
+     *
+     * @throws RoomNotFound
+     * @throws FrameNotFound When the room has no frame at the position.
+     */
+    public function withoutFrame(string $room, int $position): self
+    {
+        $index = $this->indexOf($room);
+
+        return $this->replacing($index, $this->rooms[$index]->withoutFrame($position));
+    }
+
+    /**
+     * The project with an electrical point of a room moved to another place inside it.
+     *
+     * @throws RoomNotFound
+     * @throws PointNotFound When the room has no point at the position.
+     * @throws PointOutsideRoom When the point would lie outside the room.
+     */
+    public function withPointMoved(string $room, int $position, Length $fromLeft, Length $fromTop): self
+    {
+        $index = $this->indexOf($room);
+
+        return $this->replacing($index, $this->rooms[$index]->withPointMoved($position, $fromLeft, $fromTop));
+    }
+
+    /**
+     * The project without an electrical point of a room.
+     *
+     * @throws RoomNotFound
+     * @throws PointNotFound When the room has no point at the position.
+     */
+    public function withoutPoint(string $room, int $position): self
+    {
+        $index = $this->indexOf($room);
+
+        return $this->replacing($index, $this->rooms[$index]->withoutPoint($position));
     }
 
     /**
