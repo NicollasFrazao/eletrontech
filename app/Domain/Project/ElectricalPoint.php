@@ -21,6 +21,14 @@ final readonly class ElectricalPoint
     ) {}
 
     /**
+     * The same kind of point at another place, measured from its room's top-left corner.
+     */
+    public function movedTo(Length $fromLeft, Length $fromTop): self
+    {
+        return new self($this->kind, $fromLeft, $fromTop);
+    }
+
+    /**
      * Whether the point lies inside a room of this footprint; on a wall is inside, as outlets and switches are.
      */
     public function liesIn(Footprint $footprint): bool

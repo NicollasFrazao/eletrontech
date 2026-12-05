@@ -38,6 +38,14 @@ final readonly class Frame
     }
 
     /**
+     * The same door or window, of the same width, at another place: on a wall, starting at an offset along it.
+     */
+    public function movedTo(Wall $wall, Length $offset): self
+    {
+        return new self($this->kind, $wall, $offset, $this->width);
+    }
+
+    /**
      * Whether the frame starts on its wall and ends before the wall does, in a room of this footprint.
      */
     public function fitsIn(Footprint $footprint): bool

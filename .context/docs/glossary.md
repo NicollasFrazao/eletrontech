@@ -29,6 +29,8 @@ from one to the other. Add a term here before using it in code.
 | Plan size | Dimensões da planta | The width and depth of the floor plan (`PlanSize`) |
 | Footprint | Posição e dimensões do cômodo | The rectangle a room covers in the plan: its top-left corner, width and depth |
 | Wall | Parede | One of a room's four walls as the plan is drawn: top, right, bottom, left |
+| Position | — | Where a frame or an electrical point sits in its room's list, from 0 in the order added; the editor addresses an element by it |
+| Project summary | — | A line of the list of projects: its id and name, without its rooms (`ProjectSummary`) |
 | Electrical point | Ponto elétrico (`tb_ponto_eletrico`) | A place in a room where something electrical is installed |
 | Outlet | Tomada (`tb_tomada`) | A socket outlet at an electrical point |
 | General-purpose outlet | Tomada de uso geral (TUG, `tb_tug`) | An outlet for any appliance; NBR 5410 sets a minimum count and power per room |
