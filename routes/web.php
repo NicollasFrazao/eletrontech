@@ -12,6 +12,7 @@ use App\Http\Controllers\Agenda\EventController;
 use App\Http\Controllers\Feedback\FeedbackController;
 use App\Http\Controllers\Files\FileController;
 use App\Http\Controllers\Files\FolderController;
+use App\Http\Controllers\InstallableApp\ManifestController;
 use App\Http\Controllers\Shop\LicenceController;
 use App\Http\Controllers\Shop\PurchaseController;
 use App\Http\Controllers\Shop\ShopController;
@@ -21,6 +22,11 @@ use App\Providers\LicensingServiceProvider;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
+
+// The installable app (E9, #101): the manifest a phone reads to install it, and the page the service worker shows
+// when there is no network. The worker itself is the static `public/sw.js`, so that its scope is the whole site.
+Route::get('/manifest.webmanifest', [ManifestController::class, 'show'])->name('manifest');
+Route::view('/offline', 'offline')->name('offline');
 
 // Tools (E1 to E3). The forms and the list are open; using a tool needs a licence that covers it (E5).
 Route::get('/tools/unit-converter', [UnitConverterController::class, 'show'])->name('tools.unit-converter');

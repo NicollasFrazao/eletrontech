@@ -55,6 +55,10 @@ They are tested by `tests/Unit/CodingStandardTest.php` against `phpcs/tests/fixt
 | `commitlint` | — | commitlint, every commit of a pull request | `commitlint.config.js` |
 | `CodeQL` | — | CodeQL `javascript-typescript`, `security-and-quality` | `.github/workflows/codeql.yml` |
 
+The service worker `public/sw.js` and the script that registers it, `public/register-sw.js`, are not
+imported by anything, so `knip.json` names them as entries; `eslint.config.js` lints the first with the
+service-worker globals and the second with the browser ones.
+
 ## Git hooks
 
 Installed by `make setup` (`npm run hooks`, which runs husky; `.npmrc` disables install scripts, so

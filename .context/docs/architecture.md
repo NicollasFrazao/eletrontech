@@ -248,6 +248,20 @@ keeps each message in the application, with its author and the moment it was sen
   `POST /feedback` (signed in, email confirmed, six a minute), linked from the profile. The
   administrators read the messages in the admin panel (see "Admin panel" above).
 
+## Installable app
+
+E9 (#101) makes the site an app a phone can install, with the pages it opened before available offline
+([ADR 0011](/.context/docs/adr/0011-installable-app-and-offline.md)). It is all at the edge; the
+domain is not involved, and calculations stay on the server.
+
+- `Http/Controllers/InstallableApp/ManifestController` serves `GET /manifest.webmanifest`;
+  `GET /offline` is a route view (`resources/views/offline.blade.php`).
+- `resources/views/components/app-head.blade.php` links the manifest and the icons (`public/icons/`) and
+  loads the static `public/register-sw.js`, which registers the service worker `public/sw.js`; neither
+  goes through Vite, so a page renders without a build of the assets.
+- `Http/Middleware/MarkOfflineCacheable`, first in the `web` group (`bootstrap/app.php`), adds
+  `X-Offline-Cache: store` to the public pages a guest reads; the worker keeps nothing else.
+
 ## Errors
 
 Domain and Application code throws its own exception classes, one per failure the caller can act
@@ -266,6 +280,6 @@ the same contract, so every 2015 calculation tool, web or mobile, is in the cata
 spirit level reads a sensor and is not a calculation; see [tech-debt.md](tech-debt.md)). E4 (#7) added
 the accounts (see "Accounts" above), the first repository and the first pages behind sign-in. E5 (#8)
 added the packages, the licences and the shop (see "Packages and licences" above): every tool is now
-behind the `use-tool` gate. E8 (#11) started with the admin panel, its user management, the catalogue of tools and packages and the dashboard (see "Admin panel" above). E9 (#12) added the calculator pages, the accessibility pass and the feedback form (see "Feedback" above). The rest
+behind the `use-tool` gate. E8 (#11) started with the admin panel, its user management, the catalogue of tools and packages and the dashboard (see "Admin panel" above). E9 (#12) added the calculator pages, the accessibility pass, the feedback form (see "Feedback" above) and the installable app (see "Installable app" above). The rest
 is the context-base tooling in `app/Console/` (`context:export`, `context:check`) and the framework
 defaults.

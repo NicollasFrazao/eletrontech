@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <x-app-head />
     <title>{{ config('app.name') }}</title>
     <style>
         body { margin: 0; font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }

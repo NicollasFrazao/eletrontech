@@ -185,6 +185,13 @@ a service. Unit tests never touch the database.
   refused value on its field with nothing kept; and the panel's list: newest first with author, date and
   subject, searched by text and filtered by subject over Livewire, refused to a member, a guest sent to
   sign in, and no page to write a message.
+- `tests/Feature/InstallableApp/InstallableAppTest.php` — the installable app (E9, #101): the manifest
+  (its fields, `application/manifest+json`, each icon a PNG of the size it states), the manifest, icons
+  and service-worker script linked from the home page, the converter and the account layout, the
+  offline page, and the `X-Offline-Cache` mark: present on each public page a guest reads, absent for a
+  signed-in person, a page behind `auth`, a form post, a redirect, a page not found, the sign-in page
+  and a page that sets a cookie of its own. The pages load no Vite asset,
+  so they render without a build, as on a fresh clone.
 - `tests/Support/Results.php` reads a calculator's result by name: `exact()` (the fraction),
   `shown()` (12 significant digits), `unit()`.
 
