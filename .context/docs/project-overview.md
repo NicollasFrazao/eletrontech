@@ -40,7 +40,7 @@ calculations that follow the standard.
 | Floor-plan editor | Rooms, door and window frames, electrical points and outlets on a canvas, saved per project | E6 #9 |
 | Events and files | Personal events with PDF/TXT export; a personal file manager with folders, upload and download | E7 #10 |
 | Admin panel | Users, activity log, statistics and reports, with Filament | E8 #11 |
-| Responsive UI | One responsive interface instead of the separate mobile site | E9 #12 |
+| Responsive UI | One responsive interface instead of the separate mobile site, installable on a phone, with the pages opened before available offline | E9 #12 |
 | Release | Documentation, records and `v2.0.0` | E10 #13 |
 
 Out of scope, because the 2015 documentation planned them but the code never had them (issue #14

@@ -55,6 +55,12 @@ The 2015 code (tag `v1`) is kept for reference only. Never copy these patterns:
   PHP turned off, so a name or a title typed by a person cannot make it fetch a URL or run code.
 - The admin panel's PDF reports (#59) leave out the CPF and the phone: a file that leaves the panel
   carries only the name, the email, the role and the status, or the activity entries.
+- The service worker keeps only what the server marks with `X-Offline-Cache: store`: a GET of a public
+  page read by a guest, answered 200, setting no cookie but the session and XSRF ones. A page for a
+  signed-in person, a page behind `auth`, a form post, a redirect and a response with a cookie of its
+  own are never kept, so one account's data is never served from the cache; a new public page joins
+  `MarkOfflineCacheable::PAGES` only if it shows nothing of an account
+  ([ADR 0011](/.context/docs/adr/0011-installable-app-and-offline.md)).
 - Personal data (CPF, birth date, phone in the original data dictionary) is collected only when a
   feature needs it. The sign-up (E4) takes the CPF and one phone; it does not take the sex or the
   birth date the original asked for.
