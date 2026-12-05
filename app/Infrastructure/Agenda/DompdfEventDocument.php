@@ -7,8 +7,7 @@ namespace App\Infrastructure\Agenda;
 use App\Domain\Agenda\Event;
 use App\Domain\Agenda\EventDocument;
 use App\Domain\Agenda\ExportFormat;
-use Dompdf\Dompdf;
-use Illuminate\Contracts\View\Factory;
+use App\Infrastructure\Reports\PdfRenderer;
 
 /**
  * The events as a PDF made with Dompdf from a Blade page (`exports/events`), or as plain text. Dompdf
@@ -17,7 +16,7 @@ use Illuminate\Contracts\View\Factory;
 final readonly class DompdfEventDocument implements EventDocument
 {
     public function __construct(
-        private Factory $views,
+        private PdfRenderer $renderer,
     ) {}
 
     /**
@@ -37,11 +36,7 @@ final readonly class DompdfEventDocument implements EventDocument
      */
     private function pdf(array $events): string
     {
-        $pdf = new Dompdf(['isRemoteEnabled' => false, 'isPhpEnabled' => false]);
-        $pdf->loadHtml($this->views->make('exports.events', ['events' => $events])->render());
-        $pdf->render();
-
-        return $pdf->output();
+        return $this->renderer->render('exports.events', ['events' => $events]);
     }
 
     /**
