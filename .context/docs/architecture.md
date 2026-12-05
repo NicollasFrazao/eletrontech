@@ -213,6 +213,15 @@ E8 (#11) starts with the Filament panel at `/admin`, decided in
 - Feedback (E9, #63): `Infrastructure\Filament\Feedback\FeedbackResource` lists the messages of the
   feedback form, newest first, with their author, date and subject, searched by author or text and
   filtered by subject; it only reads them (see "Feedback" below).
+- The dashboard (#60): the widgets of `Infrastructure\Filament\Dashboard\`, all on Filament's own chart
+  and stats widgets (the 2015 RGraph licence forbids commercial use). `UsageOverview` shows the
+  accounts online now and today's accesses, calculations and downloads; `AccessesChart`,
+  `CalculationsChart` and `DownloadsChart` (on the abstract `DailyChart`) draw each day of the last 30;
+  `ActivityChart` counts the actions of the period by type. `UsageFigures` counts them all from what
+  the application records: an access is a `SignedIn` activity, a calculation a row of `tool_uses`, a
+  download a `FileDownloaded` or `FolderDownloaded` activity (written by `Files\DownloadFile` and
+  `DownloadFolder`), and an account is online when one of its database sessions made a request in the
+  last five minutes.
 - Filament resources live in `app/Infrastructure/Filament/`, since they are built on the Eloquent
   models; they read rows directly and write through Application use cases.
 
@@ -249,6 +258,6 @@ the same contract, so every 2015 calculation tool, web or mobile, is in the cata
 spirit level reads a sensor and is not a calculation; see [tech-debt.md](tech-debt.md)). E4 (#7) added
 the accounts (see "Accounts" above), the first repository and the first pages behind sign-in. E5 (#8)
 added the packages, the licences and the shop (see "Packages and licences" above): every tool is now
-behind the `use-tool` gate. E8 (#11) started with the admin panel, its user management and the catalogue of tools and packages (see "Admin panel" above). E9 (#12) added the calculator pages, the accessibility pass and the feedback form (see "Feedback" above). The rest
+behind the `use-tool` gate. E8 (#11) started with the admin panel, its user management, the catalogue of tools and packages and the dashboard (see "Admin panel" above). E9 (#12) added the calculator pages, the accessibility pass and the feedback form (see "Feedback" above). The rest
 is the context-base tooling in `app/Console/` (`context:export`, `context:check`) and the framework
 defaults.

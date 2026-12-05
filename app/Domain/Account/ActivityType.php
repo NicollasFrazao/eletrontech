@@ -23,6 +23,8 @@ enum ActivityType: string
     case Reactivated = 'reactivated';
     case Closed = 'closed';
     case PackageBought = 'package_bought';
+    case FileDownloaded = 'file_downloaded';
+    case FolderDownloaded = 'folder_downloaded';
 
     /**
      * The action of replacing one of the two pictures.

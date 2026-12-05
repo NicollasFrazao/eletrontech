@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Application\Account\ActivityRecorder;
 use App\Application\Agenda\ExportEvents;
 use App\Application\Agenda\RecordEvent;
 use App\Application\Agenda\ShowAgenda;
@@ -65,11 +66,13 @@ final class FilesServiceProvider extends ServiceProvider
         $this->app->bind(DownloadFile::class, static fn (Application $app): DownloadFile => new DownloadFile(
             $app->make(FileIndex::class),
             $app->make(FileStore::class),
+            $app->make(ActivityRecorder::class),
         ));
         $this->app->bind(DownloadFolder::class, static fn (Application $app): DownloadFolder => new DownloadFolder(
             $app->make(FileIndex::class),
             $app->make(FileStore::class),
             $app->make(Archiver::class),
+            $app->make(ActivityRecorder::class),
         ));
         $this->app->bind(DeleteEntry::class, static fn (Application $app): DeleteEntry => new DeleteEntry(
             $app->make(FileIndex::class),
