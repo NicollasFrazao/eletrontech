@@ -64,7 +64,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-php
-      - name: Layer rules (docs/adr/0001-layered-architecture.md)
+      - name: Layer rules (.context/docs/adr/0001-layered-architecture.md)
         run: composer deptrac
 
   rector:
