@@ -6,6 +6,11 @@ namespace App\Providers\Filament;
 
 use App\Infrastructure\Filament\Accounts\AccountResource;
 use App\Infrastructure\Filament\Activity\ActivityResource;
+use App\Infrastructure\Filament\Dashboard\AccessesChart;
+use App\Infrastructure\Filament\Dashboard\ActivityChart;
+use App\Infrastructure\Filament\Dashboard\CalculationsChart;
+use App\Infrastructure\Filament\Dashboard\DownloadsChart;
+use App\Infrastructure\Filament\Dashboard\UsageOverview;
 use App\Infrastructure\Filament\Feedback\FeedbackResource;
 use App\Infrastructure\Filament\Packages\PackageResource;
 use App\Infrastructure\Filament\Tools\ToolResource;
@@ -33,7 +38,8 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 final class AdminPanelProvider extends PanelProvider
 {
     /**
-     * The panel's identity, path, pages, resources and the middleware every one of its requests goes through.
+     * The panel's identity, path, pages, dashboard widgets, resources and the middleware every one of its
+     * requests goes through.
      */
     public function panel(Panel $panel): Panel
     {
@@ -47,6 +53,13 @@ final class AdminPanelProvider extends PanelProvider
             ])
             ->pages([
                 Dashboard::class,
+            ])
+            ->widgets([
+                UsageOverview::class,
+                AccessesChart::class,
+                ActivityChart::class,
+                CalculationsChart::class,
+                DownloadsChart::class,
             ])
             ->resources([
                 AccountResource::class,

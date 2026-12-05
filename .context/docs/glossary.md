@@ -187,6 +187,9 @@ The classes of `app/Domain/Quantity/`. Each stores its value in the coherent uni
 | Activity | Atividade (`tb_atividade`) | A logged user action, shown in the admin activity log |
 | Visit | Visita (`tb_visita`) | A page access by a user, for statistics |
 | Access | Acesso (`tb_acesso`) | A login attempt with IP, browser and error count |
+| Download | Download | A file or a folder (as a zip) taken from the file manager, recorded in the activity log (`FileDownloaded`, `FolderDownloaded`) and counted on the admin dashboard |
+| User online | Usuário online | An account with a database session that made a request in the last five minutes (`UsageFigures::ONLINE_MINUTES`) |
+| Dashboard | Painel / dashboard (`et-admin/`, RGraph) | The admin panel's first page: users online, accesses (sign-ins), activity, downloads and calculations (tool uses), with Filament's widgets |
 | Admin panel | Painel administrativo (`et-admin/`) | User management, logs, statistics, reports; Filament at `/admin` |
 | Delete an account (admin) | Excluir usuário (`Excluir.php`) | In v2, closing it: what identifies the person is erased, the name and the activity log kept (`CloseAccount`) |
 | Role | — (`ic_admin`) | What an account may do beyond the tools: `Member` or `Administrator` (`Role`, `users.role`) |

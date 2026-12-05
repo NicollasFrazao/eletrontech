@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Application\Account\ActivityRecorder;
 use App\Application\Files\CreateFolder;
 use App\Application\Files\DeleteEntry;
 use App\Application\Files\Download;
@@ -15,6 +16,7 @@ use App\Application\Files\UploadedContent;
 use App\Application\Files\UploadFile;
 use App\Application\Files\UploadInput;
 use App\Domain\Account\AccountId;
+use App\Domain\Account\ActivityType;
 use App\Domain\Files\EntryName;
 use App\Domain\Files\FileId;
 use App\Domain\Files\FileNotFound;
@@ -24,6 +26,8 @@ use App\Domain\Files\FolderNotFound;
 use App\Domain\Files\NameTaken;
 use App\Domain\Files\QuotaExceeded;
 use App\Domain\Files\StorageLimit;
+use Tests\Support\Account\FixedClock;
+use Tests\Support\Account\InMemoryActivityLog;
 use Tests\Support\Files\InMemoryFileIndex;
 use Tests\Support\Files\InMemoryFileStore;
 use Tests\Support\Files\JsonArchiver;
@@ -38,14 +42,25 @@ function uploadText(InMemoryFileIndex $index, InMemoryFileStore $store, int $own
         ->value;
 }
 
+/**
+ * A recorder that writes into the given log, at a fixed time.
+ */
+function downloadRecorder(InMemoryActivityLog $log = new InMemoryActivityLog): ActivityRecorder
+{
+    return new ActivityRecorder($log, new FixedClock);
+}
+
 it('stores an upload under a key, never under its name, and gives it back', function (): void {
     $index = new InMemoryFileIndex;
     $store = new InMemoryFileStore;
 
     $id = uploadText($index, $store, 1, null, 'notes.txt', 'wire gauge');
 
-    $download = new DownloadFile($index, $store)->handle(new AccountId(1), $id);
-    expect($download->name)->toBe('notes.txt')
+    $log = new InMemoryActivityLog;
+
+    $download = new DownloadFile($index, $store, downloadRecorder($log))->handle(new AccountId(1), $id);
+    expect($log->typesOf(new AccountId(1)))->toBe([ActivityType::FileDownloaded])
+        ->and($download->name)->toBe('notes.txt')
         ->and($download->mediaType)->toBe('text/plain')
         ->and($download->content)->toBe('wire gauge')
         ->and(array_keys($store->contents)[0])->not->toContain('notes');
@@ -58,10 +73,11 @@ it("finds another person's file and folder nowhere", function (): void {
     $folder = new CreateFolder($index)->handle(new AccountId(1), null, 'Plans')->value;
     $bia = new AccountId(2);
 
-    expect(static fn (): Download => new DownloadFile($index, $store)->handle($bia, $file))->toThrow(FileNotFound::class)
+    expect(static fn (): Download => new DownloadFile($index, $store, downloadRecorder())->handle($bia, $file))
+        ->toThrow(FileNotFound::class)
         ->and(static fn () => new DeleteEntry($index, $store)->file($bia, $file))->toThrow(FileNotFound::class)
         ->and(static fn (): FolderView => new ShowFolder($index)->handle($bia, $folder))->toThrow(FolderNotFound::class)
-        ->and(static fn (): Download => new DownloadFolder($index, $store, new JsonArchiver)->handle($bia, $folder))
+        ->and(static fn (): Download => new DownloadFolder($index, $store, new JsonArchiver, downloadRecorder())->handle($bia, $folder))
         ->toThrow(FolderNotFound::class)
         ->and(static fn (): int => uploadText($index, $store, 2, $folder, 'x.txt'))->toThrow(FolderNotFound::class)
         ->and($store->contents)->toHaveCount(1);
@@ -104,12 +120,14 @@ it('shows a folder with its path, and zips and deletes it with everything in it'
     uploadText($index, $store, 1, null, 'keep.txt', 'keep');
 
     $view = new ShowFolder($index)->handle($ana, $kitchen);
-    $zip = new DownloadFolder($index, $store, new JsonArchiver)->handle($ana, $plans);
+    $log = new InMemoryActivityLog;
+    $zip = new DownloadFolder($index, $store, new JsonArchiver, downloadRecorder($log))->handle($ana, $plans);
     new DeleteEntry($index, $store)->folder($ana, $plans);
 
     expect(array_map(static fn (Folder $folder): string => $folder->name->value, $view->path))->toBe(['Plans', 'Kitchen'])
         ->and($view->usage)->toBe(11)
         ->and($zip->name)->toBe('Plans.zip')
+        ->and($log->typesOf($ana))->toBe([ActivityType::FolderDownloaded])
         ->and(json_decode($zip->content, true))->toBe(['list.txt' => 'list', 'Kitchen/outlets.txt' => 'six'])
         ->and(array_values($store->contents))->toBe(['keep'])
         ->and(new ShowFolder($index)->handle($ana, null)->contents->folders)->toBe([]);

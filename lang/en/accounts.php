@@ -107,5 +107,7 @@ return [
         'reactivated' => 'Account reactivated',
         'closed' => 'Account closed',
         'package_bought' => 'Package bought',
+        'file_downloaded' => 'File downloaded',
+        'folder_downloaded' => 'Folder downloaded',
     ],
 ];

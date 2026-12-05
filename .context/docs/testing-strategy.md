@@ -142,7 +142,8 @@ a service. Unit tests never touch the database.
   every refused type (including a script named `.pdf` and a page named `.txt`), the limits, the event's
   fields. `tests/Unit/Application/Files/` and `Agenda/` — the use cases on the in-memory adapters of
   `tests/Support/Files/` and `Agenda/`: another person's file or folder is not found, a refused file
-  leaves no content behind, a zip holds the tree, an export lands in "Events".
+  leaves no content behind, a zip holds the tree, an export lands in "Events", a file or folder
+  download is recorded in the activity log.
 - `tests/Feature/Files/`, `tests/Feature/Agenda/` — over HTTP on MySQL with a fake disk: uploads under
   random keys, downloads as attachments with `nosniff`, every refused type, a path sent as a file name,
   every route on another person's file, folder or event answering 404, nested folders zipped and
@@ -170,7 +171,11 @@ a service. Unit tests never touch the database.
   included, either end left open); the PDF exports of the activity log (with its filters) and of the
   account list (with its search, closed accounts left out), each checked on the file name, the
   `%PDF-` bytes and the rows handed to the Blade page; the account list's role, status and no CPF; the
-  2,000-row limit and the note the PDF prints when it applies.
+  2,000-row limit and the note the PDF prints when it applies. `DashboardTest.php` (#60): the
+  dashboard's figures on MySQL at a fixed date: the accounts online (a session in the last five
+  minutes, each account once, guests left out), the sign-ins, tool uses and downloads of each of the
+  last 30 days with their edges, the downloads recorded by the file manager over HTTP, the actions by
+  type, and what each widget shows over Livewire.
 - `tests/Unit/Domain/Feedback/`, `tests/Unit/Application/Feedback/` — the feedback message (the seven
   subjects, 1 and 500 characters accepted, an unknown subject and an empty, blank or 501-character
   message refused on their field) and `SendFeedback` on `tests/Support/Feedback/InMemoryFeedbackBox.php`
