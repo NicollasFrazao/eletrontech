@@ -31,10 +31,38 @@ where a test writes. MySQL creates that database when its volume is new (`docker
 volume from before E4 needs `docker compose down -v` once. In CI the `test` job runs the same image as
 a service. Unit tests never touch the database.
 
-## Writing tests
+## Conventions
 
-- One behaviour per test, named as a sentence: `it('rejects a room with a negative width')`.
-- Arrange, act, assert, separated by blank lines.
+- **Files mirror the code**: the tests of `app/<Layer>/<Area>/` sit in `tests/Unit/<Layer>/<Area>/`
+  (`app/Domain/Quantity/` → `tests/Unit/Domain/Quantity/`, `app/Application/Feedback/SendFeedback.php`
+  → `tests/Unit/Application/Feedback/SendFeedbackTest.php`), with the `Test.php` suffix; feature tests
+  sit in `tests/Feature/<Area>/` by the flow they cover (`Accounts/`, `Licensing/`, `Files/`).
+- One behaviour per test, named as a sentence about the behaviour, not the method:
+  `it('rejects a room with a negative width')`.
+- **Arrange, act, assert**: three blocks separated by a blank line, one act per test, and one reason
+  to fail.
+- **Fakes over mocks.** An in-memory adapter of a domain port is a class in `tests/Support/<Area>/`
+  (`InMemoryAccountRepository`, `InMemoryLicenceRepository`, `InMemoryFileStore`,
+  `InMemoryFeedbackBox`...), reused by every unit test of that port; its Eloquent or disk adapter is
+  exercised by the feature tests of the same area on MySQL. Laravel's own fakes stand in for the
+  edges a feature test does not own: `Storage::fake('local')` for the disk, `Notification::fake()` for
+  the confirmation and recovery emails. A mock is for an interaction the test is about (a message
+  sent, a call not made), not for supplying data; the suite has none today.
+- **A catalogue of builders.** Test data comes from named builders in `tests/Support/`, each with valid
+  defaults, so a test states only what it is about: `AccountKit` and `LicensingKit` wire the in-memory
+  adapters and give an account to start from (`AccountKit::input()` and `registered()`,
+  `LicensingKit::signUp()` and `buy()`); `SignedUp::verified()`, `SignedUp::unverified()` and
+  `Licensed::golden()` make accounts through the real use cases for feature tests; `Results` reads a calculator's result. There are no Eloquent factories: an account is made the
+  way the application makes one.
+- **Time is injected**: the domain and the use cases read the `App\Domain\Account\Clock` port, never
+  `now()` or Carbon. Tests use `Tests\Support\Account\FixedClock` (2026-11-25 10:00 by default) and
+  move it with `advance('+31 days')`; they never sleep.
+- **Limits that keep the suite fast and deterministic**: a unit test boots no Laravel and has no
+  network, database or storage it does not control (the in-memory adapters stand in; the sniff tests
+  read only their fixtures); a feature test reaches only the test
+  database `eletrontech_testing` and fake disks, with mail and queues on the `array` and `sync` drivers
+  (`phpunit.xml`); a property-based test sets its number of runs (`Property::check(300, ...)`) and
+  prints the seed of a failure, so `ERIS_SEED=<seed> composer test` reproduces it.
 - Calculators: test the values of the technical documentation's examples and the NBR 5410 tables
   they rely on, including the boundaries (the smallest and largest valid input, the first invalid one).
 - Use Pest datasets for tables of inputs and expected outputs.

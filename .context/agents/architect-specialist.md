@@ -13,7 +13,7 @@ scaffoldVersion: "2.0.0"
 
 ## Read first
 
-[architecture.md](../docs/architecture.md), [ADR 0001](/docs/adr/0001-layered-architecture.md),
+[architecture.md](../docs/architecture.md), [ADR 0001](/.context/docs/adr/0001-layered-architecture.md),
 `deptrac.yaml`, and the [glossary](../docs/glossary.md) for names.
 
 ## Decisions this role makes

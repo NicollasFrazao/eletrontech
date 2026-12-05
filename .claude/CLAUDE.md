@@ -13,7 +13,7 @@ everything is written in. Its rules are commands, not background reading.
 Three more readings, each with the moment it applies:
 
 - **before adding a class to `app/`** — [`architecture.md`](/.context/docs/architecture.md), section
-  "Layers", and [ADR 0001](/docs/adr/0001-layered-architecture.md);
+  "Layers", and [ADR 0001](/.context/docs/adr/0001-layered-architecture.md);
 - **before porting a feature from the 2015 version** — [`project-overview.md`](/.context/docs/project-overview.md),
   section "The original as the functional reference", and the [glossary](/.context/docs/glossary.md)
   for the English name of each Portuguese term;
@@ -38,14 +38,14 @@ Three more readings, each with the moment it applies:
 | [Security](/.context/docs/security.md) | What the original got wrong, the rules for v2, how to report a vulnerability |
 | [Tooling](/.context/docs/tooling.md) | Every composer and npm script, hook and CI job, and what each one catches |
 | [Technical debt](/.context/docs/tech-debt.md) | Known gaps, each with its issue |
-| [Decision records](/docs/adr/README.md) | Why the code is organised the way it is |
+| [Decision records](/.context/docs/adr/README.md) | Why the code is organised the way it is |
 
 ## Agents and skills
 
 Playbooks tailored to this repository, for agents that support them:
 
 - [`agents/architect-specialist.md`](/.context/agents/architect-specialist.md), [`agents/code-reviewer.md`](/.context/agents/code-reviewer.md), [`agents/test-writer.md`](/.context/agents/test-writer.md)
-- [`skills/code-review`](/.context/skills/code-review/SKILL.md), [`skills/commit-message`](/.context/skills/commit-message/SKILL.md), [`skills/test-generation`](/.context/skills/test-generation/SKILL.md)
+- [`skills/code-review`](/.context/skills/code-review/SKILL.md), [`skills/context-refresh`](/.context/skills/context-refresh/SKILL.md), [`skills/commit-message`](/.context/skills/commit-message/SKILL.md), [`skills/test-generation`](/.context/skills/test-generation/SKILL.md)
 
 ## Repository map
 
@@ -60,5 +60,5 @@ Playbooks tailored to this repository, for agents that support them:
 - `phpcs/EletronTech/` — local PHP_CodeSniffer sniffs (doc comments, `TODO` with an issue)
 - `docker/`, `docker-compose.yml`, `Makefile` — the local environment and the gate
 - `docs/technical-documentation-pt-BR.pdf` — the 2015 technical documentation, the functional reference
-- `docs/adr/` — architecture decision records
+- `.context/` — this knowledge base: guides in `docs/`, decision records in `docs/adr/`, `agents/`, `skills/`
 - `.github/` — CI, CodeQL, Dependabot, PR and issue templates, CODEOWNERS

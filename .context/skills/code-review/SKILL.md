@@ -17,7 +17,7 @@ scaffoldVersion: "2.0.0"
    [agents/code-reviewer.md](../../agents/code-reviewer.md): layer, units, ported formulas,
    ownership, doc comments, glossary names.
 3. Check the docs moved with the code: doc comments on new public API, the glossary for new terms,
-   `.context/docs/` and `docs/adr/` when a rule or a decision changed, and that the surfaces were
-   re-exported (`composer context:check`).
+   `.context/docs/` when a rule changed, a record in `.context/docs/adr/` when a decision changed, and
+   that the surfaces were re-exported (`composer context:check`).
 4. Ask for the missing test rather than describing the bug.
 5. One comment per finding, with the file and line, what goes wrong, and the smallest fix.

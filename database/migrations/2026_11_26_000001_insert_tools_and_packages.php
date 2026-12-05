@@ -11,8 +11,8 @@ use Illuminate\Support\Facades\DB;
  * The tools of E1 to E3 and the 2015 packages. Reference data, not demo data: a sign-up needs the free
  * package, so every database has it from its migrations (the admin panel, E8, edits them later). The
  * 2015 database is not in the repository; the tools of each package follow its names, grouped by what
- * an electrician does with them, as docs/adr/0006-packages-and-licences.md explains. The floor-plan editor and the Draw package arrive
- * with the editor (E6).
+ * an electrician does with them, as .context/docs/adr/0006-packages-and-licences.md explains. The
+ * floor-plan editor and the Draw package arrive with the editor (E6).
  */
 return new class extends Migration
 {

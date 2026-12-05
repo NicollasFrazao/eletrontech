@@ -127,7 +127,7 @@
         "phpstan": "Larastan at max level, strict rules, cognitive complexity, dead code",
         "phpmd": "Unused code and size/complexity limits",
         "phpmnd": "Magic numbers",
-        "deptrac": "Layer rules of docs/adr/0001-layered-architecture.md",
+        "deptrac": "Layer rules of .context/docs/adr/0001-layered-architecture.md",
         "rector": "Pending upgrades and dead code, dry run",
         "unused": "Composer dependencies nothing uses",
         "context:check": "Agent surfaces are copies of .context/docs/README.md",
