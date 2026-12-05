@@ -28,7 +28,7 @@ export default [
         },
     },
     {
-        files: ['resources/js/**/*.js'],
+        files: ['resources/js/**/*.js', 'public/register-sw.js'],
         languageOptions: {
             globals: globals.browser,
         },

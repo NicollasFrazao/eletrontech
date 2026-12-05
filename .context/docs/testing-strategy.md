@@ -190,8 +190,8 @@ a service. Unit tests never touch the database.
   and service-worker script linked from the home page, the converter and the account layout, the
   offline page, and the `X-Offline-Cache` mark: present on each public page a guest reads, absent for a
   signed-in person, a page behind `auth`, a form post, a redirect, a page not found, the sign-in page
-  and a page that sets a cookie of its own. `tests/TestCase.php` calls `withoutVite()`, since the tests
-  read the pages, not the build.
+  and a page that sets a cookie of its own. The pages load no Vite asset,
+  so they render without a build, as on a fresh clone.
 - `tests/Support/Results.php` reads a calculator's result by name: `exact()` (the fraction),
   `shown()` (12 significant digits), `unit()`.
 

@@ -47,17 +47,18 @@ it('links the manifest, the icons and the script that registers the service work
         ->assertOk()
         ->assertSee('<link rel="manifest" href="'.route('manifest').'">', false)
         ->assertSee('<meta name="theme-color" content="#0f172a">', false)
-        ->assertSee('<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">', false);
+        ->assertSee('<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">', false)
+        ->assertSee('<script src="/register-sw.js" defer></script>', false);
 })->with([
     'the home page' => '/',
     'the unit converter' => '/tools/unit-converter',
     'the account layout' => '/tools/calculators',
 ]);
 
-it('ships the service worker at the root of the site, registered by the app script', function (): void {
+it('ships the service worker at the root of the site, registered by a static script', function (): void {
     expect(file_get_contents(public_path('sw.js')))
         ->toContain("'/build/manifest.json'", "'/offline'", "'X-Offline-Cache'")
-        ->and(file_get_contents(resource_path('js/app.js')))
+        ->and(file_get_contents(public_path('register-sw.js')))
         ->toContain("navigator.serviceWorker.register('/sw.js'");
 });
 

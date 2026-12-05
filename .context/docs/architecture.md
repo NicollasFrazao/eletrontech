@@ -257,7 +257,8 @@ domain is not involved, and calculations stay on the server.
 - `Http/Controllers/InstallableApp/ManifestController` serves `GET /manifest.webmanifest`;
   `GET /offline` is a route view (`resources/views/offline.blade.php`).
 - `resources/views/components/app-head.blade.php` links the manifest and the icons (`public/icons/`) and
-  loads `resources/js/app.js`, which registers the service worker `public/sw.js`.
+  loads the static `public/register-sw.js`, which registers the service worker `public/sw.js`; neither
+  goes through Vite, so a page renders without a build of the assets.
 - `Http/Middleware/MarkOfflineCacheable`, first in the `web` group (`bootstrap/app.php`), adds
   `X-Offline-Cache: store` to the public pages a guest reads; the worker keeps nothing else.
 

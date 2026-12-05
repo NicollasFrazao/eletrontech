@@ -25,10 +25,10 @@ response belongs to someone has to be decided on the server.
   answers `application/manifest+json`: the name from `lang/en/installable-app.php`, `display:
   standalone`, start URL and scope `/`, the theme and background colour `#0f172a`, and three PNG icons
   in `public/icons/` (192 and 512 pixels, and a 512-pixel maskable one), plus an Apple touch icon.
-  `resources/views/components/app-head.blade.php` links them, and loads `resources/js/app.js` with
-  `@vite`, from the head of the home page, the unit converter and the account layout.
+  `resources/views/components/app-head.blade.php` links them, and loads the static `public/register-sw.js` with a plain
+  `<script defer>`, from the head of the home page, the unit converter and the account layout.
 - **The service worker** is the static `public/sw.js`, outside Vite's build so its scope is the whole
-  site, registered by `resources/js/app.js` on load:
+  site, registered by `public/register-sw.js` on load:
   - at install it keeps the offline page, fetched without cookies, and every file Vite's
     `/build/manifest.json` lists; built assets are then read cache-first, since their names carry a hash;
   - pages (navigations) are read network-first; offline, the page kept before is shown, or the offline
@@ -64,6 +64,11 @@ response belongs to someone has to be decided on the server.
   for a worker of some 150 lines; a built file would also sit under `/build/`, outside the root scope
   without a `Service-Worker-Allowed` header.
 
+- **Registering the worker from `resources/js/app.js` with `@vite`.** Every page that loads it would
+  need `public/build/manifest.json` or a running `npm run dev`; nothing in `make setup` or `docker
+  compose up` builds the assets, so a fresh clone would answer every page with a 500 while `/up` still
+  reports healthy. A static script of ten lines needs no build.
+
 ## Consequences
 
 - A guest's public pages open offline once opened. A signed-in person gets the offline page for a page
@@ -72,5 +77,11 @@ response belongs to someone has to be decided on the server.
   shows anything of an account must never be.
 - A change to `public/sw.js` that changes what is cached raises `VERSION`, so the old caches are
   dropped.
+- The pages need no build of the assets. Without one, `/build/manifest.json` is missing and the worker
+  keeps only the pages and the offline page; once the assets are built (`npm run build`, which a
+  production release must run when the pages load Vite assets), it keeps them too.
+- A page kept offline carries the CSRF token of the guest session that was active when it was kept. If
+  the person later signs in or that session expires, opens the page offline and submits its form once
+  the network is back, the post fails with 419 (Page Expired); reloading the page fixes it.
 - The service worker has no automated browser test; CI does not run a browser
   ([tech-debt.md](../tech-debt.md)).
