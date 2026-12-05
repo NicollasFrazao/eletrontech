@@ -75,6 +75,26 @@ return [
             'author' => 'From',
         ],
     ],
+    'activity' => [
+        'label' => 'Activity',
+        'plural_label' => 'Activity log',
+        'columns' => [
+            'occurred_at' => 'When',
+            'person' => 'Person',
+            'type' => 'Type',
+        ],
+        'filters' => [
+            'from' => 'From',
+            'until' => 'Until',
+        ],
+    ],
+    'reports' => [
+        'export_pdf' => 'Export PDF',
+        'exported_at' => 'Exported on :date',
+        'rows' => '{0} No rows|{1} 1 row|[2,*] :count rows',
+        'truncated' => 'only the first :limit are listed; narrow the filters to see the rest',
+        'empty' => 'Nothing matches the filters.',
+    ],
     'roles' => [
         'member' => 'Member',
         'administrator' => 'Administrator',

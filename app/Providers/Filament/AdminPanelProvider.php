@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers\Filament;
 
 use App\Infrastructure\Filament\Accounts\AccountResource;
+use App\Infrastructure\Filament\Activity\ActivityResource;
 use App\Infrastructure\Filament\Feedback\FeedbackResource;
 use App\Infrastructure\Filament\Packages\PackageResource;
 use App\Infrastructure\Filament\Tools\ToolResource;
@@ -52,6 +53,7 @@ final class AdminPanelProvider extends PanelProvider
                 PackageResource::class,
                 ToolResource::class,
                 FeedbackResource::class,
+                ActivityResource::class,
             ])
             ->middleware([
                 EncryptCookies::class,

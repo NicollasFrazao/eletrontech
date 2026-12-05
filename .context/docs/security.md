@@ -51,6 +51,10 @@ The 2015 code (tag `v1`) is kept for reference only. Never copy these patterns:
   - stored on the private disk under random keys, so a name never reaches a path;
   - sent back as attachments with `nosniff`;
   - another person's event, folder or file is not found.
+- PDFs are made by `Infrastructure\Reports\PdfRenderer` only, with Dompdf's remote files and inline
+  PHP turned off, so a name or a title typed by a person cannot make it fetch a URL or run code.
+- The admin panel's PDF reports (#59) leave out the CPF and the phone: a file that leaves the panel
+  carries only the name, the email, the role and the status, or the activity entries.
 - Personal data (CPF, birth date, phone in the original data dictionary) is collected only when a
   feature needs it. The sign-up (E4) takes the CPF and one phone; it does not take the sex or the
   birth date the original asked for.

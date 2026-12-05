@@ -36,7 +36,9 @@ use App\Domain\Calculator\Mathematics\BinaryConverter;
 use App\Domain\Calculator\Mathematics\RuleOfThree;
 use App\Domain\Calculator\Physics\BernoulliEquation;
 use App\Domain\Quantity\UnitCatalogue;
+use App\Infrastructure\Reports\PdfRenderer;
 use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Contracts\View\Factory;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -50,6 +52,8 @@ final class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(AgentSurfaces::class, fn (): AgentSurfaces => new AgentSurfaces(base_path()));
+        // The agenda export and the admin panel's reports make their PDFs with the same renderer.
+        $this->app->bind(PdfRenderer::class, fn (Application $app): PdfRenderer => new PdfRenderer($app->make(Factory::class)));
 
         // The catalogue is immutable and the same for every request: build it once per process.
         $this->app->singleton(UnitCatalogue::class, fn (): UnitCatalogue => new UnitCatalogue);
