@@ -1,0 +1,265 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Domain\Project;
+
+use App\Domain\Account\AccountId;
+
+/**
+ * An electrical project (projeto elétrico): a person's floor plan with its rooms, the doors and windows on their
+ * walls and the electrical points inside them.
+ *
+ * The project is the aggregate: every change goes through it and returns a new project, after checking the
+ * geometry rules of ADR 0011. A room lies inside the plan and does not overlap another room (sharing a wall is
+ * allowed); a frame fits on a wall of its room; a point lies inside its room. A change that breaks a rule
+ * throws a ProjectError and leaves the project as it was.
+ *
+ * @api The project use cases and the floor-plan editor of E6 (#9) are built on it.
+ */
+final readonly class Project
+{
+    /**
+     * The longest name, in characters.
+     */
+    private const int NAME_LENGTH = 100;
+
+    /**
+     * @param  list<Room>  $rooms
+     */
+    private function __construct(
+        public string $name,
+        public AccountId $owner,
+        public PlanSize $plan,
+        public array $rooms,
+    ) {}
+
+    /**
+     * A new project with an empty plan.
+     *
+     * @throws InvalidProjectData When the name is empty or longer than 100 characters.
+     */
+    public static function start(string $name, AccountId $owner, PlanSize $plan): self
+    {
+        return new self(self::validName($name), $owner, $plan, []);
+    }
+
+    /**
+     * The project under another name.
+     *
+     * @throws InvalidProjectData When the name is empty or longer than 100 characters.
+     */
+    public function renamed(string $name): self
+    {
+        return new self(self::validName($name), $this->owner, $this->plan, $this->rooms);
+    }
+
+    /**
+     * The project on a plan of another size, its rooms where they were.
+     *
+     * @throws RoomOutsidePlan When a room would no longer lie inside the plan.
+     */
+    public function resized(PlanSize $plan): self
+    {
+        foreach ($this->rooms as $room) {
+            if (! $plan->holds($room->footprint)) {
+                throw RoomOutsidePlan::named($room->name);
+            }
+        }
+
+        return new self($this->name, $this->owner, $plan, $this->rooms);
+    }
+
+    /**
+     * The room with a name.
+     *
+     * @throws RoomNotFound
+     */
+    public function room(string $name): Room
+    {
+        return $this->rooms[$this->indexOf($name)];
+    }
+
+    /**
+     * The project with one more room, with whatever frames and points it already has.
+     *
+     * @throws RoomNameTaken When another room has the name.
+     * @throws RoomOutsidePlan When the room reaches beyond the plan.
+     * @throws RoomsOverlap When the room overlaps another room.
+     */
+    public function withRoom(Room $room): self
+    {
+        foreach ($this->rooms as $other) {
+            if ($other->isNamed($room->name)) {
+                throw RoomNameTaken::named($room->name);
+            }
+        }
+
+        $this->assertPlaceable($room, $this->rooms);
+
+        return $this->withRooms([...$this->rooms, $room]);
+    }
+
+    /**
+     * The project with a room moved or resized to another footprint, its frames and points along with it.
+     *
+     * @throws RoomNotFound
+     * @throws RoomOutsidePlan When the room would reach beyond the plan.
+     * @throws RoomsOverlap When the room would overlap another room.
+     * @throws FrameDoesNotFit When a frame of the room would no longer fit on its wall.
+     * @throws PointOutsideRoom When a point of the room would no longer lie inside it.
+     */
+    public function withRoomPlacedOn(string $name, Footprint $footprint): self
+    {
+        $index = $this->indexOf($name);
+        $others = $this->roomsBut($index);
+        $placed = $this->rooms[$index]->placedOn($footprint);
+        $this->assertPlaceable($placed, $others);
+
+        return $this->replacing($index, $placed);
+    }
+
+    /**
+     * The project with a room under another name.
+     *
+     * @throws RoomNotFound
+     * @throws InvalidProjectData When the new name is empty or longer than 50 characters.
+     * @throws RoomNameTaken When another room has the new name.
+     */
+    public function withRoomRenamed(string $name, string $newName): self
+    {
+        $index = $this->indexOf($name);
+        $renamed = $this->rooms[$index]->renamed($newName);
+
+        foreach ($this->roomsBut($index) as $other) {
+            if ($other->isNamed($renamed->name)) {
+                throw RoomNameTaken::named($renamed->name);
+            }
+        }
+
+        return $this->replacing($index, $renamed);
+    }
+
+    /**
+     * The project without a room, its frames and points removed with it.
+     *
+     * @throws RoomNotFound
+     */
+    public function withoutRoom(string $name): self
+    {
+        return $this->withRooms($this->roomsBut($this->indexOf($name)));
+    }
+
+    /**
+     * The project with a door or window on a wall of one of its rooms.
+     *
+     * @throws RoomNotFound
+     * @throws FrameDoesNotFit When the frame starts before its wall or ends beyond it.
+     */
+    public function withFrame(string $room, Frame $frame): self
+    {
+        $index = $this->indexOf($room);
+
+        return $this->replacing($index, $this->rooms[$index]->withFrame($frame));
+    }
+
+    /**
+     * The project with an electrical point inside one of its rooms.
+     *
+     * @throws RoomNotFound
+     * @throws PointOutsideRoom When the point lies outside the room.
+     */
+    public function withPoint(string $room, ElectricalPoint $point): self
+    {
+        $index = $this->indexOf($room);
+
+        return $this->replacing($index, $this->rooms[$index]->withPoint($point));
+    }
+
+    /**
+     * The name without outer spaces, refused when empty or too long.
+     *
+     * @throws InvalidProjectData
+     */
+    private static function validName(string $name): string
+    {
+        $name = trim($name);
+
+        if ($name === '' || mb_strlen($name) > self::NAME_LENGTH) {
+            throw InvalidProjectData::of(ProjectField::Name, 'from 1 to 100 characters');
+        }
+
+        return $name;
+    }
+
+    /**
+     * Refuses a room that reaches beyond the plan or overlaps one of the other rooms.
+     *
+     * @param  list<Room>  $others
+     *
+     * @throws RoomOutsidePlan
+     * @throws RoomsOverlap
+     */
+    private function assertPlaceable(Room $room, array $others): void
+    {
+        if (! $this->plan->holds($room->footprint)) {
+            throw RoomOutsidePlan::named($room->name);
+        }
+
+        foreach ($others as $other) {
+            if ($room->footprint->overlaps($other->footprint)) {
+                throw RoomsOverlap::between($room->name, $other->name);
+            }
+        }
+    }
+
+    /**
+     * The position of the room with a name in the list.
+     *
+     * @throws RoomNotFound
+     */
+    private function indexOf(string $name): int
+    {
+        foreach ($this->rooms as $index => $room) {
+            if ($room->isNamed($name)) {
+                return $index;
+            }
+        }
+
+        throw RoomNotFound::named($name);
+    }
+
+    /**
+     * Every room except the one at a position.
+     *
+     * @return list<Room>
+     */
+    private function roomsBut(int $index): array
+    {
+        $others = $this->rooms;
+        unset($others[$index]);
+
+        return array_values($others);
+    }
+
+    /**
+     * The project with the room at a position replaced.
+     */
+    private function replacing(int $index, Room $room): self
+    {
+        $rooms = $this->rooms;
+        $rooms[$index] = $room;
+
+        return $this->withRooms(array_values($rooms));
+    }
+
+    /**
+     * The project with another list of rooms.
+     *
+     * @param  list<Room>  $rooms
+     */
+    private function withRooms(array $rooms): self
+    {
+        return new self($this->name, $this->owner, $this->plan, $rooms);
+    }
+}

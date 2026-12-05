@@ -185,6 +185,11 @@ a service. Unit tests never touch the database.
   refused value on its field with nothing kept; and the panel's list: newest first with author, date and
   subject, searched by text and filtered by subject over Livewire, refused to a member, a guest sent to
   sign in, and no page to write a message.
+- `tests/Unit/Domain/Project/ProjectTest.php` — the project aggregate (E6, #102): a small house of five
+  rooms sharing walls, with doors, windows and every kind of point, accepted; each geometry rule at its
+  edges (a room filling the plan, rooms sharing a wall or a corner, a frame from end to end of its wall
+  and a point on a wall or in a corner accepted; 1 cm beyond refused), moving, resizing, renaming and
+  removing a room, a smaller plan, and each value refused on its field.
 - `tests/Support/Results.php` reads a calculator's result by name: `exact()` (the fraction),
   `shown()` (12 significant digits), `unit()`.
 
