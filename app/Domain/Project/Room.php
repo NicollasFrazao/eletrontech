@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Domain\Project;
 
+use App\Domain\Quantity\Length;
+
 /**
  * A room (cômodo) of the floor plan: a named rectangle with the doors and windows on its walls and the
  * electrical points inside it.
@@ -106,6 +108,96 @@ final readonly class Room
         }
 
         return new self($this->name, $this->footprint, $this->frames, [...$this->points, $point]);
+    }
+
+    /**
+     * The room with the door or window at a position (from 0, in the order they were added) moved to another
+     * place on its walls.
+     *
+     * @throws FrameNotFound When no frame is at the position.
+     * @throws FrameDoesNotFit When the frame would start before its new wall or end beyond it.
+     */
+    public function withFrameMoved(int $position, Wall $wall, Length $offset): self
+    {
+        $moved = $this->frameAt($position)->movedTo($wall, $offset);
+
+        if (! $moved->fitsIn($this->footprint)) {
+            throw FrameDoesNotFit::on($this->name, $wall);
+        }
+
+        $frames = $this->frames;
+        $frames[$position] = $moved;
+
+        return new self($this->name, $this->footprint, array_values($frames), $this->points);
+    }
+
+    /**
+     * The room without the door or window at a position; the frames after it move one position up.
+     *
+     * @throws FrameNotFound When no frame is at the position.
+     */
+    public function withoutFrame(int $position): self
+    {
+        $this->frameAt($position);
+        $frames = $this->frames;
+        unset($frames[$position]);
+
+        return new self($this->name, $this->footprint, array_values($frames), $this->points);
+    }
+
+    /**
+     * The room with the electrical point at a position (from 0, in the order they were added) moved to another
+     * place inside it.
+     *
+     * @throws PointNotFound When no point is at the position.
+     * @throws PointOutsideRoom When the point would lie outside the room.
+     */
+    public function withPointMoved(int $position, Length $fromLeft, Length $fromTop): self
+    {
+        $moved = $this->pointAt($position)->movedTo($fromLeft, $fromTop);
+
+        if (! $moved->liesIn($this->footprint)) {
+            throw PointOutsideRoom::in($this->name);
+        }
+
+        $points = $this->points;
+        $points[$position] = $moved;
+
+        return new self($this->name, $this->footprint, $this->frames, array_values($points));
+    }
+
+    /**
+     * The room without the electrical point at a position; the points after it move one position up.
+     *
+     * @throws PointNotFound When no point is at the position.
+     */
+    public function withoutPoint(int $position): self
+    {
+        $this->pointAt($position);
+        $points = $this->points;
+        unset($points[$position]);
+
+        return new self($this->name, $this->footprint, $this->frames, array_values($points));
+    }
+
+    /**
+     * The door or window at a position.
+     *
+     * @throws FrameNotFound
+     */
+    private function frameAt(int $position): Frame
+    {
+        return $this->frames[$position] ?? throw FrameNotFound::at($this->name, $position);
+    }
+
+    /**
+     * The electrical point at a position.
+     *
+     * @throws PointNotFound
+     */
+    private function pointAt(int $position): ElectricalPoint
+    {
+        return $this->points[$position] ?? throw PointNotFound::at($this->name, $position);
     }
 
     /**

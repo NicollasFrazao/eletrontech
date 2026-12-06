@@ -8,6 +8,7 @@ use App\Providers\FeedbackServiceProvider;
 use App\Providers\Filament\AdminPanelProvider;
 use App\Providers\FilesServiceProvider;
 use App\Providers\LicensingServiceProvider;
+use App\Providers\ProjectServiceProvider;
 
 return [
     AppServiceProvider::class,
@@ -15,5 +16,6 @@ return [
     LicensingServiceProvider::class,
     FilesServiceProvider::class,
     FeedbackServiceProvider::class,
+    ProjectServiceProvider::class,
     AdminPanelProvider::class,
 ];

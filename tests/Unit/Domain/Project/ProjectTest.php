@@ -9,8 +9,10 @@ use App\Domain\Project\Footprint;
 use App\Domain\Project\Frame;
 use App\Domain\Project\FrameDoesNotFit;
 use App\Domain\Project\FrameKind;
+use App\Domain\Project\FrameNotFound;
 use App\Domain\Project\InvalidProjectData;
 use App\Domain\Project\PlanSize;
+use App\Domain\Project\PointNotFound;
 use App\Domain\Project\PointOutsideRoom;
 use App\Domain\Project\Project;
 use App\Domain\Project\ProjectField;
@@ -360,5 +362,84 @@ describe('a point lies inside its room', function (): void {
         'above the room' => [250, -1],
         'right of the room' => [501, 200],
         'below the room' => [250, 401],
+    ]);
+});
+
+describe('moving and removing frames and points', function (): void {
+    /**
+     * The living room with a door on its top wall and a window on its left wall, a light point and a switch.
+     */
+    function furnishedLivingRoom(): Project
+    {
+        return planWithLivingRoom()
+            ->withFrame('Living room', Frame::of(FrameKind::Door, Wall::Top, cm(200), cm(90)))
+            ->withFrame('Living room', Frame::of(FrameKind::Window, Wall::Left, cm(100), cm(150)))
+            ->withPoint('Living room', new ElectricalPoint(ElectricalPointKind::LightPoint, cm(250), cm(200)))
+            ->withPoint('Living room', new ElectricalPoint(ElectricalPointKind::Switch, cm(300), cm(0)));
+    }
+
+    it('moves a frame to another wall, keeping its kind, its width and its position', function (): void {
+        $frames = furnishedLivingRoom()->withFrameMoved('Living room', 0, Wall::Bottom, cm(410))->room('Living room')->frames;
+
+        expect($frames)->toHaveCount(2)
+            ->and([$frames[0]->kind, $frames[0]->wall])->toBe([FrameKind::Door, Wall::Bottom])
+            ->and($frames[0]->offset->isEqualTo(cm(410)))->toBeTrue()
+            ->and($frames[0]->width->isEqualTo(cm(90)))->toBeTrue()
+            ->and($frames[1]->kind)->toBe(FrameKind::Window);
+    });
+
+    it('removes a frame, the ones after it moving one position up', function (): void {
+        $frames = furnishedLivingRoom()->withoutFrame('Living room', 0)->room('Living room')->frames;
+
+        expect($frames)->toHaveCount(1)->and($frames[0]->kind)->toBe(FrameKind::Window);
+    });
+
+    it('moves a point, keeping its kind, and removes one', function (): void {
+        $points = furnishedLivingRoom()
+            ->withPointMoved('Living room', 1, cm(500), cm(400))
+            ->withoutPoint('Living room', 0)
+            ->room('Living room')->points;
+
+        expect($points)->toHaveCount(1)
+            ->and($points[0]->kind)->toBe(ElectricalPointKind::Switch)
+            ->and($points[0]->fromLeft->isEqualTo(cm(500)))->toBeTrue()
+            ->and($points[0]->fromTop->isEqualTo(cm(400)))->toBeTrue();
+    });
+
+    it('refuses a move that leaves the room and a position nothing is at', function (Closure $change, string $error): void {
+        expectChangeRefused(static fn (): Project => $change(furnishedLivingRoom()), $error);
+    })->with([
+        'frame beyond its new wall' => [
+            static fn (Project $p): Project => $p->withFrameMoved('Living room', 0, Wall::Left, cm(350)),
+            FrameDoesNotFit::class,
+        ],
+        'frame before its wall' => [
+            static fn (Project $p): Project => $p->withFrameMoved('Living room', 1, Wall::Top, cm(-1)),
+            FrameDoesNotFit::class,
+        ],
+        'no frame to move' => [
+            static fn (Project $p): Project => $p->withFrameMoved('Living room', 2, Wall::Top, cm(0)),
+            FrameNotFound::class,
+        ],
+        'no frame to remove' => [
+            static fn (Project $p): Project => $p->withoutFrame('Living room', -1),
+            FrameNotFound::class,
+        ],
+        'point out of the room' => [
+            static fn (Project $p): Project => $p->withPointMoved('Living room', 0, cm(501), cm(0)),
+            PointOutsideRoom::class,
+        ],
+        'no point to move' => [
+            static fn (Project $p): Project => $p->withPointMoved('Living room', 2, cm(0), cm(0)),
+            PointNotFound::class,
+        ],
+        'no point to remove' => [
+            static fn (Project $p): Project => $p->withoutPoint('Living room', 5),
+            PointNotFound::class,
+        ],
+        'no such room' => [
+            static fn (Project $p): Project => $p->withoutPoint('Kitchen', 0),
+            RoomNotFound::class,
+        ],
     ]);
 });
