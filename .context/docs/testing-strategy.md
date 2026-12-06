@@ -210,6 +210,12 @@ a service. Unit tests never touch the database.
   with a length of a third of a metre saved and reopened element by element unchanged; every change of the use
   cases saved and reopened; the list by name; another person's project neither read, updated nor deleted;
   deletion taking the rooms, frames and points with it; rows the rules refuse not read back.
+- `tests/Feature/Project/ProjectApiTest.php` — the floor-plan editor's JSON API (#104) on MySQL: the house
+  opened with every element in centimetres, a third of a metre rounded to four places; each of the nine change
+  routes accepted and seen in the project; a change the domain refuses on each route that can refuse one
+  answering 422 with the rule on its field and changing nothing; a change of the wrong shape refused by its
+  request; a room, frame or point the project lacks, and the id 0, answering 404; another account's project
+  answering 404 on every route and left as it was; a guest sent to the login on every route.
 - `tests/Support/Results.php` reads a calculator's result by name: `exact()` (the fraction),
   `shown()` (12 significant digits), `unit()`.
 

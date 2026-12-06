@@ -13,6 +13,10 @@ use App\Http\Controllers\Feedback\FeedbackController;
 use App\Http\Controllers\Files\FileController;
 use App\Http\Controllers\Files\FolderController;
 use App\Http\Controllers\InstallableApp\ManifestController;
+use App\Http\Controllers\Project\FrameController;
+use App\Http\Controllers\Project\PointController;
+use App\Http\Controllers\Project\ProjectController;
+use App\Http\Controllers\Project\RoomController;
 use App\Http\Controllers\Shop\LicenceController;
 use App\Http\Controllers\Shop\PurchaseController;
 use App\Http\Controllers\Shop\ShopController;
@@ -120,3 +124,31 @@ Route::middleware(['auth', 'verified'])->group(function (): void {
     Route::get('/feedback', [FeedbackController::class, 'create'])->name('feedback');
     Route::post('/feedback', [FeedbackController::class, 'store'])->middleware('throttle:6,1')->name('feedback.store');
 });
+
+// The floor-plan editor's JSON API (E6, #104): a project with every element, and one route per change. A change
+// the project refuses answers 422 with the rule; another person's project is not found. A room is named by its
+// name, a door, window or point by its position in the room, from 0.
+Route::middleware(['auth', 'verified'])
+    ->prefix('/projects/{project}')
+    ->whereNumber('project')
+    ->name('projects.')
+    ->group(function (): void {
+        Route::get('/', [ProjectController::class, 'show'])->name('show');
+        Route::post('/rooms', [RoomController::class, 'store'])->name('rooms.store');
+        Route::put('/rooms/{room}', [RoomController::class, 'update'])->name('rooms.update');
+        Route::delete('/rooms/{room}', [RoomController::class, 'destroy'])->name('rooms.destroy');
+        Route::post('/rooms/{room}/frames', [FrameController::class, 'store'])->name('frames.store');
+        Route::put('/rooms/{room}/frames/{position}', [FrameController::class, 'update'])
+            ->whereNumber('position')
+            ->name('frames.update');
+        Route::delete('/rooms/{room}/frames/{position}', [FrameController::class, 'destroy'])
+            ->whereNumber('position')
+            ->name('frames.destroy');
+        Route::post('/rooms/{room}/points', [PointController::class, 'store'])->name('points.store');
+        Route::put('/rooms/{room}/points/{position}', [PointController::class, 'update'])
+            ->whereNumber('position')
+            ->name('points.update');
+        Route::delete('/rooms/{room}/points/{position}', [PointController::class, 'destroy'])
+            ->whereNumber('position')
+            ->name('points.destroy');
+    });
