@@ -142,6 +142,7 @@ it('labels every field, ties every error to its field and keeps every action on 
     'forgot password' => [fn (): string => '/forgot-password', false],
     'reset password' => [fn (): string => '/reset-password/token?email=ana@example.com', false],
     'home' => [fn (): string => '/', false],
+    'about' => [fn (): string => '/about', false],
     'unit converter' => [fn (): string => '/tools/unit-converter', false],
     'calculators' => [fn (): string => '/tools/calculators', false],
     'one calculator' => [fn (): string => '/tools/calculators/lighting-power', false],
@@ -210,7 +211,11 @@ it('meets WCAG AA contrast and shows a focus ring on every page shell', function
     ],
     'unit converter' => [
         '/tools/unit-converter',
-        [['.error { color: #fca5a5; }', '#fca5a5', '#0f172a'], ['color: #e2e8f0', '#e2e8f0', '#0f172a']],
+        [
+            ['.error { color: #fca5a5; }', '#fca5a5', '#0f172a'],
+            ['color: #e2e8f0', '#e2e8f0', '#0f172a'],
+            ['a { color: #38bdf8; }', '#38bdf8', '#0f172a'],
+        ],
         [[':focus-visible { outline: 3px solid #38bdf8;', '#38bdf8', '#0f172a']],
     ],
 ]);

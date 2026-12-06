@@ -19,6 +19,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Application Version and Authorship
+    |--------------------------------------------------------------------------
+    |
+    | The version the About page shows, and the first year of the copyright
+    | span (the 2015 original); the span ends at the current year.
+    |
+    */
+
+    'version' => env('APP_VERSION', '2.0.0'),
+
+    'first_year' => 2015,
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------
     |

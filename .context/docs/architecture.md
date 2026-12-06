@@ -262,6 +262,16 @@ domain is not involved, and calculations stay on the server.
 - `Http/Middleware/MarkOfflineCacheable`, first in the `web` group (`bootstrap/app.php`), adds
   `X-Offline-Cache: store` to the public pages a guest reads; the worker keeps nothing else.
 
+## About page
+
+E9 (#113) ports the 2015 mobile site's `Sobre.html`. `GET /about` (`about`) is a route view,
+`resources/views/about.blade.php` in the account layout, with no domain code: its text is in
+`lang/en/about.php`, the version is `config('app.version')` (`APP_VERSION`, default `2.0.0`) and the
+copyright span runs from `config('app.first_year')` to the current year. Every page shell (the home
+page, the unit converter and the account layout) ends with `<x-site-footer />`
+(`resources/views/components/site-footer.blade.php`), which links to it. It is one of the public pages
+`MarkOfflineCacheable` lets the service worker keep for a guest.
+
 ## Projects
 
 `app/Domain/Project/` is the model of the floor-plan editor of E6 (#9), decided in
@@ -305,6 +315,6 @@ the same contract, so every 2015 calculation tool, web or mobile, is in the cata
 spirit level reads a sensor and is not a calculation; see [tech-debt.md](tech-debt.md)). E4 (#7) added
 the accounts (see "Accounts" above), the first repository and the first pages behind sign-in. E5 (#8)
 added the packages, the licences and the shop (see "Packages and licences" above): every tool is now
-behind the `use-tool` gate. E8 (#11) started with the admin panel, its user management, the catalogue of tools and packages and the dashboard (see "Admin panel" above). E9 (#12) added the calculator pages, the accessibility pass, the feedback form (see "Feedback" above) and the installable app (see "Installable app" above). E6 (#9) started with the project domain and its geometry rules, then its use cases and storage (see "Projects" above). The rest
+behind the `use-tool` gate. E8 (#11) started with the admin panel, its user management, the catalogue of tools and packages and the dashboard (see "Admin panel" above). E9 (#12) added the calculator pages, the accessibility pass, the feedback form (see "Feedback" above), the installable app (see "Installable app" above) and the About page (see "About page" above). E6 (#9) started with the project domain and its geometry rules, then its use cases and storage (see "Projects" above). The rest
 is the context-base tooling in `app/Console/` (`context:export`, `context:check`) and the framework
 defaults.

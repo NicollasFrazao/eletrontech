@@ -23,6 +23,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
 
+// About (E9, #113): what EletronTech is, its version (from `config('app.version')`) and its authorship.
+Route::view('/about', 'about')->name('about');
+
 // The installable app (E9, #101): the manifest a phone reads to install it, and the page the service worker shows
 // when there is no network. The worker itself is the static `public/sw.js`, so that its scope is the whole site.
 Route::get('/manifest.webmanifest', [ManifestController::class, 'show'])->name('manifest');
