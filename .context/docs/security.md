@@ -54,8 +54,10 @@ The 2015 code (tag `v1`) is kept for reference only. Never copy these patterns:
 - Projects ([ADR 0013](/.context/docs/adr/0013-project-persistence.md)): every use case reads the project
   through `ProjectRepository::get(owner, id)`, limited to the owner's rows, and stores it only over a row of
   the same owner; another person's project is not found, so no one learns which ids exist.
-  The editor's JSON API (#104) is behind `auth` and `verified`: a guest is sent to the sign-in page, and
-  another person's project answers 404, as a missing one does.
+  The editor's JSON API (#104) and its pages (#119, the project list and the editor) are behind `auth` and
+  `verified`: a guest is sent to the sign-in page, and another person's project answers 404, as a missing one
+  does. The list shows only the person's own projects, and the editor's script reads the project only through
+  the API, with the session's cookie, so it sees nothing the API would refuse.
 - PDFs are made by `Infrastructure\Reports\PdfRenderer` only, with Dompdf's remote files and inline
   PHP turned off, so a name or a title typed by a person cannot make it fetch a URL or run code.
 - The admin panel's PDF reports (#59) leave out the CPF and the phone: a file that leaves the panel

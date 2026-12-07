@@ -37,7 +37,7 @@ calculations that follow the standard.
 | General calculators | Area and perimeter of nine plane shapes, surface area and volume of five solids, a basic calculator (exact, without `eval`), binary converter, rule of three, Bernoulli's equation, BTU sizing, floor and wall tiles, block count; and the rest of the mobile resistor tool: Ohm's law, conductor resistance, series and parallel resistance | E3 #6 |
 | Accounts | Registration, email confirmation, password recovery, profile and cover photos, night mode, deactivation with a reactivation date | E4 #7 |
 | Packages and licences | Tool packages (ready-made and custom), the initial seven-day licence with a free package, the shop | E5 #8 |
-| Floor-plan editor | Rooms, door and window frames, electrical points and outlets on a canvas, saved per project | E6 #9 |
+| Floor-plan editor | Rooms, door and window frames, electrical points and outlets on a canvas, saved per project. Started: the project model, its storage and JSON API, the project list and an editor page that draws a saved plan with Konva.js (ADR 0014); editing on the page is next (#105) | E6 #9 |
 | Events and files | Personal events with PDF/TXT export; a personal file manager with folders, upload and download | E7 #10 |
 | Admin panel | Users, activity log, statistics and reports, with Filament | E8 #11 |
 | Responsive UI | One responsive interface instead of the separate mobile site, installable on a phone, with the pages opened before available offline | E9 #12 |

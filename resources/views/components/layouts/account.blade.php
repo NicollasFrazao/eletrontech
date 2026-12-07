@@ -9,6 +9,8 @@
         body { margin: 0; font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; }
         body.night { background: #0f172a; color: #e2e8f0; }
         main { max-width: 40rem; margin: 0 auto; padding: 3rem 1rem; }
+        /* A page that draws, such as the floor-plan editor, asks for a wide column with the layout's `wide` flag. */
+        main.wide { max-width: 72rem; }
         footer { max-width: 40rem; margin: 0 auto; padding: 0 1rem 2rem; }
         /*
          * Accessibility (E9, #64): text and links meet WCAG AA (4.5:1) in both modes, and every link, button and
@@ -44,7 +46,7 @@
     </style>
 </head>
 <body @class(['night' => $nightMode ?? false])>
-    <main>
+    <main @class(['wide' => $wide ?? false])>
         <h1>{{ $title }}</h1>
         @if (session('status'))
             <p class="status" role="status">{{ session('status') }}</p>

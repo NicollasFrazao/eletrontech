@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Domain\Account\AccountId;
+use App\Domain\Project\ProjectRepository;
 use Dom\Element;
 use Dom\HTMLDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -10,6 +12,7 @@ use Illuminate\Support\MessageBag;
 use Illuminate\Support\ViewErrorBag;
 use Tests\Support\Account\SignedUp;
 use Tests\Support\Licensing\Licensed;
+use Tests\Support\Project\ProjectKit;
 
 /*
  * E9 (#64): every field has a label, every error is tied to its field, every action is reachable with the
@@ -19,6 +22,8 @@ uses(RefreshDatabase::class);
 
 beforeEach(function (): void {
     Storage::fake('local');
+    // The floor-plan editor loads a Vite asset, which CI does not build.
+    $this->withoutVite();
 });
 
 /**
@@ -30,7 +35,7 @@ function everyFieldRefused(): ViewErrorBag
         'name', 'cpf', 'phone_number', 'phone_type', 'email', 'password', 'password_confirmation',
         'current_password', 'deactivation_password', 'image', 'title', 'starts_at', 'description', 'export',
         'days', 'purchase_password', 'package_id', 'tools', 'file', 'value', 'from', 'to', 'length', 'width',
-        'units.length', 'units.width', 'inputs', 'subject', 'message',
+        'units.length', 'units.width', 'inputs', 'subject', 'message', 'plan_width', 'plan_depth',
     ];
 
     return (new ViewErrorBag)->put('default', new MessageBag(array_fill_keys($fields, 'Refused.')));
@@ -154,6 +159,11 @@ it('labels every field, ties every error to its field and keeps every action on 
     'agenda' => [fn (): string => '/agenda', true],
     'file manager' => [fn (): string => '/files', true],
     'feedback' => [fn (): string => '/feedback', true],
+    'projects' => [fn (): string => '/projects', true],
+    'project editor' => [fn (): string => sprintf(
+        '/projects/%d/editor',
+        ProjectKit::house(app(ProjectRepository::class), new AccountId(auth()->id())),
+    ), true],
 ]);
 
 it('ties a refused sign-up field to its message and marks it invalid', function (): void {

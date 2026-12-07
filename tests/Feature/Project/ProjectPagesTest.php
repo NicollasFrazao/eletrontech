@@ -1,0 +1,154 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Application\Project\ManageProjects;
+use App\Application\Project\ProjectInput;
+use App\Domain\Account\AccountId;
+use App\Domain\Project\ProjectRepository;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Tests\Support\Account\SignedUp;
+use Tests\Support\Project\ProjectKit;
+
+/*
+ * E6 (#119): the list of a person's projects with the form that creates one, and the editor that draws a saved
+ * plan. The editor's script is a Vite asset, which CI does not build, so the pages are rendered without Vite.
+ */
+uses(RefreshDatabase::class);
+
+beforeEach(function (): void {
+    $this->withoutVite();
+    $this->ana = SignedUp::verified();
+    $this->project = ProjectKit::house(app(ProjectRepository::class), new AccountId($this->ana->id));
+});
+
+/**
+ * Both pages, for a project id.
+ *
+ * @return array<string, Closure(int): string>
+ */
+function projectPages(): array
+{
+    return [
+        'the list' => fn (int $project): string => '/projects',
+        'the editor' => fn (int $project): string => "/projects/{$project}/editor",
+    ];
+}
+
+it('sends a guest to sign in', function (Closure $uri): void {
+    $this->get($uri($this->project))->assertRedirect('/login');
+})->with(projectPages());
+
+it('sends an unverified account to verify its email', function (Closure $uri): void {
+    $this->actingAs(SignedUp::unverified('bruno@example.com', '111.444.777-35'))
+        ->get($uri($this->project))
+        ->assertRedirect('/email/verify');
+})->with(projectPages());
+
+it("lists only the owner's projects, each with a link to its editor", function (): void {
+    $bruno = SignedUp::verified('bruno@example.com', '111.444.777-35');
+    app(ManageProjects::class)->create(new AccountId($bruno->id), new ProjectInput('Cabin', '300', '200'));
+
+    $this->actingAs($this->ana)->get('/projects')
+        ->assertOk()
+        ->assertSee('<strong>House</strong>', false)
+        ->assertSee('href="'.route('projects.editor', $this->project).'"', false)
+        ->assertDontSee('Cabin')
+        ->assertDontSee('You have no projects yet.');
+});
+
+it('says so when the person has no projects', function (): void {
+    $this->actingAs(SignedUp::verified('bruno@example.com', '111.444.777-35'))->get('/projects')
+        ->assertOk()
+        ->assertSee('You have no projects yet.');
+});
+
+it('links the list from the home page of a signed-in person', function (): void {
+    $this->actingAs($this->ana)->get('/')->assertOk()->assertSee('href="'.route('projects.index').'"', false);
+});
+
+it('creates a project with its dimensions and opens its editor', function (): void {
+    $response = $this->actingAs($this->ana)->post('/projects', ['name' => 'Flat', 'plan_width' => '650.5', 'plan_depth' => '420']);
+
+    $id = DB::table('projects')->where('name', 'Flat')->value('id');
+    $response->assertRedirect("/projects/{$id}/editor")->assertSessionHas('status', 'Project created.');
+
+    $this->actingAs($this->ana)->getJson("/projects/{$id}")
+        ->assertOk()
+        ->assertJsonPath('data.plan', ['width' => '650.5', 'depth' => '420'])
+        ->assertJsonPath('data.rooms', []);
+});
+
+it('shows a refused field on that field, keeps the input and stores nothing', function (
+    array $input,
+    string $field,
+    string $message,
+): void {
+    $sent = [...['name' => 'Flat', 'plan_width' => '650', 'plan_depth' => '420'], ...$input];
+
+    $this->actingAs($this->ana)
+        ->from('/projects')
+        ->post('/projects', $sent)
+        ->assertRedirect('/projects')
+        ->assertSessionHasErrors([$field => $message]);
+
+    $this->actingAs($this->ana)
+        ->from('/projects')
+        ->followingRedirects()
+        ->post('/projects', $sent)
+        ->assertOk()
+        ->assertSee('aria-invalid="true" aria-describedby="'.$field.'-error"', false)
+        ->assertSee('<p class="error" id="'.$field.'-error">'.e($message).'</p>', false)
+        ->assertSee('value="'.e($sent['name']).'"', false)
+        ->assertSee('value="'.e($sent['plan_width']).'"', false)
+        ->assertSee('value="'.e($sent['plan_depth']).'"', false);
+
+    expect(DB::table('projects')->count())->toBe(1);
+})->with([
+    'a name too long' => [['name' => str_repeat('a', 101)], 'name', 'Type a project name of up to 100 characters.'],
+    'a width of zero' => [['plan_width' => '0'], 'plan_width', 'Type the width of the plan in centimetres, greater than zero.'],
+    'a negative width' => [['plan_width' => '-5'], 'plan_width', 'Type the width of the plan in centimetres, greater than zero.'],
+    'a depth not a number' => [['plan_depth' => 'deep'], 'plan_depth', 'Type the depth of the plan in centimetres, greater than zero.'],
+    'no name' => [['name' => ''], 'name', 'The name field is required.'],
+]);
+
+it('draws the saved plan for the owner, with a legend and a text outline', function (): void {
+    $this->actingAs($this->ana)->get("/projects/{$this->project}/editor")
+        ->assertOk()
+        ->assertSee('<h1>House</h1>', false)
+        ->assertSee('<main class="wide">', false)
+        ->assertSee('data-project-url="'.route('projects.show', $this->project).'"', false)
+        ->assertSee('Plan of 1000 cm by 800 cm.')
+        ->assertSeeInOrder(['Legend', 'Door', 'Window', 'General-purpose outlet', 'Specific-purpose outlet', 'Switch', 'Light point'])
+        ->assertSeeInOrder([
+            'Living room: 500 cm by 400 cm, 0 cm from the left and 0 cm from the top of the plan.',
+            'Door on the top wall, 90 cm wide, starting 200 cm along it.',
+            'Window on the left wall, 150 cm wide, starting 100 cm along it.',
+            'Light point, 250 cm from the left wall and 200 cm from the top wall.',
+            'Switch, 300 cm from the left wall and 0 cm from the top wall.',
+            'Kitchen: 500 cm by 400 cm, 500 cm from the left and 0 cm from the top of the plan.',
+            'No doors or windows.',
+            'Specific-purpose outlet, 500 cm from the left wall and 400 cm from the top wall.',
+            'Bathroom: 250.5 cm by 400 cm, 0 cm from the left and 400 cm from the top of the plan.',
+            'Window on the bottom wall, 60 cm wide, starting 100 cm along it.',
+            'No electrical points.',
+        ]);
+});
+
+it('says so when the plan has no rooms yet', function (): void {
+    $this->actingAs($this->ana)->post('/projects', ['name' => 'Flat', 'plan_width' => '600', 'plan_depth' => '400']);
+    $id = DB::table('projects')->where('name', 'Flat')->value('id');
+
+    $this->actingAs($this->ana)->get("/projects/{$id}/editor")->assertOk()->assertSee('The plan has no rooms yet.');
+});
+
+it("answers 404 for another person's project, or a missing one", function (Closure $id): void {
+    $this->actingAs(SignedUp::verified('bruno@example.com', '111.444.777-35'))
+        ->get('/projects/'.$id($this->project).'/editor')
+        ->assertNotFound();
+})->with([
+    "another person's" => fn (int $project): int => $project,
+    'a missing one' => fn (int $project): int => $project + 1,
+    'the id 0' => fn (int $project): int => 0,
+]);

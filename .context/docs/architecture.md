@@ -305,7 +305,16 @@ page, the unit converter and the account layout) ends with `<x-site-footer />`
   (`room`, `frame`, `point` or the `ProjectField`), a project, room, frame or point not found a 404, and a
   refusal it does not list throws a `LogicException`. A room is addressed by its name, so `Room` refuses a
   name with a `/`, or `.` or `..` alone, that no `{room}` segment could carry.
-- No page yet: the floor-plan editor of E6 adds it.
+- The editor's pages (#119, [ADR 0014](/.context/docs/adr/0014-floor-plan-editor-on-konva.md)), behind `auth`
+  and `verified`, in `ProjectPageController`: `GET /projects` (`projects.index`) lists the person's projects
+  (`ShowProjects::list`) with a link to each editor and the form that creates one; `POST /projects`
+  (`projects.store`) takes a `ProjectRequest` (name, plan width and depth in centimetres, shape only), calls
+  `ManageProjects::create` and opens the new project's editor, a refused field mapped by `ProjectRefusal`;
+  `GET /projects/{project}/editor` (`projects.editor`) renders `projects/editor` from the `ProjectDocument`,
+  404 for a project that is not the person's. The page loads `resources/js/project-editor.js` with `@vite`,
+  which reads the project from the JSON API and draws it with Konva.js; a legend and a text outline of the
+  plan stand for the canvas, which is hidden from screen readers. The account layout takes an optional `wide`
+  flag for a page that draws. The strings are in `lang/en/projects.php`.
 
 ## Errors
 
@@ -325,6 +334,6 @@ the same contract, so every 2015 calculation tool, web or mobile, is in the cata
 spirit level reads a sensor and is not a calculation; see [tech-debt.md](tech-debt.md)). E4 (#7) added
 the accounts (see "Accounts" above), the first repository and the first pages behind sign-in. E5 (#8)
 added the packages, the licences and the shop (see "Packages and licences" above): every tool is now
-behind the `use-tool` gate. E8 (#11) started with the admin panel, its user management, the catalogue of tools and packages and the dashboard (see "Admin panel" above). E9 (#12) added the calculator pages, the accessibility pass, the feedback form (see "Feedback" above), the installable app (see "Installable app" above) and the About page (see "About page" above). E6 (#9) started with the project domain and its geometry rules, then its use cases and storage and the editor's JSON API (see "Projects" above). The rest
+behind the `use-tool` gate. E8 (#11) started with the admin panel, its user management, the catalogue of tools and packages and the dashboard (see "Admin panel" above). E9 (#12) added the calculator pages, the accessibility pass, the feedback form (see "Feedback" above), the installable app (see "Installable app" above) and the About page (see "About page" above). E6 (#9) started with the project domain and its geometry rules, then its use cases and storage, the editor's JSON API, and the project list and the editor page that draws a saved plan (see "Projects" above). The rest
 is the context-base tooling in `app/Console/` (`context:export`, `context:check`) and the framework
 defaults.

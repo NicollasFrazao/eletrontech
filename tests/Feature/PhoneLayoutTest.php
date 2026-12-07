@@ -2,10 +2,13 @@
 
 declare(strict_types=1);
 
+use App\Domain\Account\AccountId;
+use App\Domain\Project\ProjectRepository;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Tests\Support\Account\SignedUp;
 use Tests\Support\Licensing\Licensed;
+use Tests\Support\Project\ProjectKit;
 
 /*
  * E9 (#62): the user area and the shop carry their phone layout, a single column with 44 px touch
@@ -15,6 +18,8 @@ uses(RefreshDatabase::class);
 
 beforeEach(function (): void {
     Storage::fake('local');
+    // The floor-plan editor loads a Vite asset, which CI does not build.
+    $this->withoutVite();
 });
 
 it('serves the sign-up, sign-in and password pages ready for a phone-sized screen', function (string $uri): void {
@@ -46,6 +51,11 @@ it('serves the pages behind sign-in ready for a phone-sized screen', function (C
     'agenda' => fn (): string => '/agenda',
     'file manager' => fn (): string => '/files',
     'feedback' => fn (): string => '/feedback',
+    'projects' => fn (): string => '/projects',
+    'project editor' => fn (): string => sprintf(
+        '/projects/%d/editor',
+        ProjectKit::house(app(ProjectRepository::class), new AccountId(auth()->id())),
+    ),
 ]);
 
 it('keeps the desktop layout outside the phone breakpoint', function (): void {

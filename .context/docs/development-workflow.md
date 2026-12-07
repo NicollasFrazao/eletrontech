@@ -54,9 +54,15 @@ write in the working tree stay yours.
 | `make gate` | All of the above, one at a time: the CI |
 | `make fix` | Apply Pint and Rector fixes |
 | `npm run dev` | Vite with hot reload for `resources/` |
+| `npm run build` | Build the Vite assets once, into `public/build/` |
 
 Any single check: `docker compose run --rm --no-deps app composer <script>` (the scripts are listed
 in `composer.json`, with descriptions: `composer list` inside the container).
+
+The floor-plan editor (`/projects/{project}/editor`) loads `resources/js/project-editor.js` through Vite
+([ADR 0014](/.context/docs/adr/0014-floor-plan-editor-on-konva.md)): run `npm run dev` while working on it, or
+`npm run build` once, or the page fails to find the asset. The other pages load no Vite asset. A page test that
+renders the editor calls `$this->withoutVite()`, since CI does not build assets.
 
 ## Recipes
 

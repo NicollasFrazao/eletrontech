@@ -29,7 +29,7 @@
             <a href="https://github.com/NicollasFrazao/eletrontech/tree/v1">v1 tag</a>.</p>
         <p class="actions">Available now: the <a href="{{ route('tools.unit-converter') }}">{{ __('unit-converter.title') }}</a> and the <a href="{{ route('tools.calculators') }}">{{ __('calculators.title') }}</a>.</p>
         @auth
-            <p class="actions"><a href="{{ route('profile') }}">{{ __('accounts.title.profile') }}</a></p>
+            <p class="actions"><a href="{{ route('projects.index') }}">{{ __('projects.title') }}</a> · <a href="{{ route('profile') }}">{{ __('accounts.title.profile') }}</a></p>
         @else
             <p class="actions"><a href="{{ route('login') }}">{{ __('accounts.title.login') }}</a> · <a href="{{ route('register') }}">{{ __('accounts.title.register') }}</a></p>
         @endauth
