@@ -137,6 +137,14 @@ it('answers 422 with the broken rule on its field, and changes nothing', functio
         'POST', '/rooms', ['room_name' => ' kitchen ', 'room_left' => '500', 'room_top' => '400', 'room_width' => '1', 'room_depth' => '1'],
         'room_name', 'Another room of this project already has this name.',
     ],
+    'a room name with a slash' => [
+        'POST', '/rooms', ['room_name' => 'Bed/Bath', 'room_left' => '500', 'room_top' => '400', 'room_width' => '1', 'room_depth' => '1'],
+        'room_name', 'Type a room name of up to 50 characters, without a slash, and not a dot or two alone.',
+    ],
+    'a room named by two dots' => [
+        'POST', '/rooms', ['room_name' => '..', 'room_left' => '500', 'room_top' => '400', 'room_width' => '1', 'room_depth' => '1'],
+        'room_name', 'Type a room name of up to 50 characters, without a slash, and not a dot or two alone.',
+    ],
     'a room without width' => [
         'POST', '/rooms', ['room_name' => 'Bedroom', 'room_left' => '500', 'room_top' => '400', 'room_width' => '0', 'room_depth' => '100'],
         'room_width', 'Type the width of the room in centimetres, greater than zero.',

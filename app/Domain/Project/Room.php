@@ -23,6 +23,12 @@ final readonly class Room
     private const int NAME_LENGTH = 50;
 
     /**
+     * Names the editor's address of a room cannot carry: a path segment holds no slash, and clients drop the
+     * dot segments from a path.
+     */
+    private const array UNADDRESSABLE_NAMES = ['.', '..'];
+
+    /**
      * @param  list<Frame>  $frames
      * @param  list<ElectricalPoint>  $points
      */
@@ -36,7 +42,7 @@ final readonly class Room
     /**
      * An empty room with a name and its footprint.
      *
-     * @throws InvalidProjectData When the name is empty or longer than 50 characters.
+     * @throws InvalidProjectData When the name is empty, longer than 50 characters, has a slash or is a dot or two.
      */
     public static function named(string $name, Footprint $footprint): self
     {
@@ -54,7 +60,7 @@ final readonly class Room
     /**
      * The room under another name, with its frames and points.
      *
-     * @throws InvalidProjectData When the name is empty or longer than 50 characters.
+     * @throws InvalidProjectData When the name is empty, longer than 50 characters, has a slash or is a dot or two.
      */
     public function renamed(string $name): self
     {
@@ -201,7 +207,8 @@ final readonly class Room
     }
 
     /**
-     * The name without outer spaces, refused when empty or too long.
+     * The name without outer spaces, refused when empty, too long, or one the editor could not address the room
+     * by: with a slash, or a dot or two alone.
      *
      * @throws InvalidProjectData
      */
@@ -211,6 +218,10 @@ final readonly class Room
 
         if ($name === '' || mb_strlen($name) > self::NAME_LENGTH) {
             throw InvalidProjectData::of(ProjectField::RoomName, 'from 1 to 50 characters');
+        }
+
+        if (str_contains($name, '/') || in_array($name, self::UNADDRESSABLE_NAMES, true)) {
+            throw InvalidProjectData::of(ProjectField::RoomName, 'no slash, and not a dot or two alone');
         }
 
         return $name;

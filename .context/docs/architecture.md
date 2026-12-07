@@ -292,7 +292,9 @@ domain is not involved, and calculations stay on the server.
   (`POST` adds, `PUT` moves, `DELETE` removes; frames and points by `/{position}`), each calling one use case
   with a `RoomRequest`, `FrameRequest` or `PointRequest` that checks only the shape. `ProjectRefusal` maps a
   `ProjectError`: a broken rule is a 422 with its words from `lang/en/projects.php` on the field it concerns
-  (`room`, `frame`, `point` or the `ProjectField`), a project, room, frame or point not found a 404.
+  (`room`, `frame`, `point` or the `ProjectField`), a project, room, frame or point not found a 404, and a
+  refusal it does not list throws a `LogicException`. A room is addressed by its name, so `Room` refuses a
+  name with a `/`, or `.` or `..` alone, that no `{room}` segment could carry.
 - No page yet: the floor-plan editor of E6 adds it.
 
 ## Errors

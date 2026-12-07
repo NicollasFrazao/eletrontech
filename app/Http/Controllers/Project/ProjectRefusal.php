@@ -5,13 +5,18 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Project;
 
 use App\Domain\Project\FrameDoesNotFit;
+use App\Domain\Project\FrameNotFound;
 use App\Domain\Project\InvalidProjectData;
+use App\Domain\Project\PointNotFound;
 use App\Domain\Project\PointOutsideRoom;
 use App\Domain\Project\ProjectError;
+use App\Domain\Project\ProjectNotFound;
 use App\Domain\Project\RoomNameTaken;
+use App\Domain\Project\RoomNotFound;
 use App\Domain\Project\RoomOutsidePlan;
 use App\Domain\Project\RoomsOverlap;
 use Illuminate\Validation\ValidationException;
+use LogicException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
@@ -23,45 +28,49 @@ final class ProjectRefusal
 {
     /**
      * The HTTP error for the refusal.
+     *
+     * @throws LogicException When the refusal is one this class does not know, so a new rule cannot pass as a 404.
      */
     public static function of(ProjectError $error): ValidationException|NotFoundHttpException
     {
-        $field = self::field($error);
-
-        if ($field === null) {
+        if (self::isNotFound($error)) {
             return new NotFoundHttpException($error->getMessage(), $error);
         }
 
-        return ValidationException::withMessages([$field => __('projects.errors.'.self::rule($error))]);
+        [$field, $rule] = self::fieldAndRule($error);
+
+        return ValidationException::withMessages([$field => __('projects.errors.'.$rule)]);
     }
 
     /**
-     * The field of the editor the refusal concerns, or null when it concerns what the address names.
+     * Whether the refusal concerns what the address names: a project, room, frame or point that is not there.
      */
-    private static function field(ProjectError $error): ?string
+    private static function isNotFound(ProjectError $error): bool
     {
-        return match (true) {
-            $error instanceof InvalidProjectData => $error->field->value,
-            $error instanceof RoomNameTaken => 'room_name',
-            $error instanceof RoomOutsidePlan, $error instanceof RoomsOverlap => 'room',
-            $error instanceof FrameDoesNotFit => 'frame',
-            $error instanceof PointOutsideRoom => 'point',
-            default => null,
-        };
+        return $error instanceof ProjectNotFound
+            || $error instanceof RoomNotFound
+            || $error instanceof FrameNotFound
+            || $error instanceof PointNotFound;
     }
 
     /**
-     * The key of the rule's words in `lang/<locale>/projects.php`, under `errors`.
+     * The field of the editor the broken rule concerns, and the key of the rule's words in
+     * `lang/<locale>/projects.php`, under `errors`.
+     *
+     * @return array{string, string}
+     *
+     * @throws LogicException When the rule is not listed here.
      */
-    private static function rule(ProjectError $error): string
+    private static function fieldAndRule(ProjectError $error): array
     {
         return match (true) {
-            $error instanceof InvalidProjectData => $error->field->value,
-            $error instanceof RoomNameTaken => 'room_name_taken',
-            $error instanceof RoomOutsidePlan => 'room_outside_plan',
-            $error instanceof RoomsOverlap => 'rooms_overlap',
-            $error instanceof FrameDoesNotFit => 'frame_does_not_fit',
-            default => 'point_outside_room',
+            $error instanceof InvalidProjectData => [$error->field->value, $error->field->value],
+            $error instanceof RoomNameTaken => ['room_name', 'room_name_taken'],
+            $error instanceof RoomOutsidePlan => ['room', 'room_outside_plan'],
+            $error instanceof RoomsOverlap => ['room', 'rooms_overlap'],
+            $error instanceof FrameDoesNotFit => ['frame', 'frame_does_not_fit'],
+            $error instanceof PointOutsideRoom => ['point', 'point_outside_room'],
+            default => throw new LogicException('No answer for the project refusal '.$error::class.'.', 0, $error),
         };
     }
 }

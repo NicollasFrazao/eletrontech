@@ -8,7 +8,7 @@ return [
         'name' => 'Type a project name of up to 100 characters.',
         'plan_width' => 'Type the width of the plan in centimetres, greater than zero.',
         'plan_depth' => 'Type the depth of the plan in centimetres, greater than zero.',
-        'room_name' => 'Type a room name of up to 50 characters.',
+        'room_name' => 'Type a room name of up to 50 characters, without a slash, and not a dot or two alone.',
         'room_left' => 'Type the distance from the left of the plan in centimetres.',
         'room_top' => 'Type the distance from the top of the plan in centimetres.',
         'room_width' => 'Type the width of the room in centimetres, greater than zero.',

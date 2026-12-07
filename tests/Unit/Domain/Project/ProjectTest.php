@@ -172,12 +172,19 @@ describe('a room lies inside the plan', function (): void {
         'negative depth' => [100, -100, ProjectField::RoomDepth],
     ]);
 
-    it('refuses an empty or too long room name', function (string $name): void {
+    it('refuses an empty or too long room name, or one no address can name', function (string $name): void {
         expectChangeRefused(fn (): Room => roomAt($name, 0, 0, 100, 100), InvalidProjectData::class);
     })->with([
         'empty' => [' '],
         '51 characters' => [str_repeat('a', 51)],
+        'a slash' => ['Bed/Bath'],
+        'a dot' => [' . '],
+        'two dots' => ['..'],
     ]);
+
+    it('accepts a room name with dots among other characters', function (): void {
+        expect(roomAt('St. Mark room...', 0, 0, 100, 100)->name)->toBe('St. Mark room...');
+    });
 
     it('accepts a smaller plan that still holds every room', function (): void {
         $resized = planWithLivingRoom()->resized(PlanSize::of(cm(500), cm(400)));
