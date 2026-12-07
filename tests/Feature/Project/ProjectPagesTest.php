@@ -136,6 +136,44 @@ it('draws the saved plan for the owner, with a legend and a text outline', funct
         ]);
 });
 
+it('gives the owner the editing controls, each labelled, and lists the keyboard shortcuts', function (): void {
+    $this->actingAs($this->ana)->get("/projects/{$this->project}/editor")
+        ->assertOk()
+        ->assertSee('<meta name="csrf-token" content="', false)
+        ->assertSee('<div id="plan" class="plan" tabindex="0" role="application"', false)
+        ->assertSee('aria-label="Floor plan editor. Tab selects the next element, the arrow keys move it."', false)
+        ->assertSee('aria-describedby="plan-selection plan-shortcuts"', false)
+        ->assertSee('<p id="plan-alert" class="error" role="alert"></p>', false)
+        ->assertSee('<p id="plan-selection" role="status">Nothing selected.</p>', false)
+        ->assertSee('<button type="button" id="plan-undo" disabled>Undo</button>', false)
+        ->assertSee('<button type="button" id="plan-redo" disabled>Redo</button>', false)
+        ->assertSee('<button type="button" id="plan-remove" disabled>Remove the selected element</button>', false)
+        ->assertSeeInOrder([
+            'Add a room', 'for="room-name">Room name', 'for="room-left">Distance from the left of the plan (cm)',
+            'for="room-top">Distance from the top of the plan (cm)', 'for="room-width">Room width (cm)',
+            'for="room-depth">Room depth (cm)', 'Add the room',
+            'Add a door or window', 'for="frame-room">Room of the door or window', 'for="frame-kind">Door or window',
+            'for="frame-wall">Wall', 'for="frame-offset">Distance along the wall (cm)',
+            'for="frame-width">Width of the door or window (cm)', 'Add the door or window',
+            'Add an electrical point', 'for="point-room">Room of the point', 'for="point-kind">Kind of point',
+            'for="point-left">Distance from the left wall of the room (cm)',
+            'for="point-top">Distance from the top wall of the room (cm)', 'Add the point',
+        ], false)
+        ->assertSee('<option value="Living room">Living room</option>', false)
+        ->assertSee('<option value="light_point">Light point</option>', false)
+        ->assertSeeInOrder([
+            'Keyboard shortcuts',
+            'Tab and Shift+Tab, on the plan: select the next or the previous element.',
+            'Arrow keys: move the selected element by 10 cm',
+            'Delete: remove the selected element.',
+            'Escape: clear the selection.',
+            'Ctrl+Z: undo the last change.',
+            'Ctrl+Shift+Z or Ctrl+Y: redo the last undone change.',
+        ])
+        ->assertSee('<ul id="plan-outline">', false)
+        ->assertSee('"element_frame":":kind on the :wall wall of :room"', false);
+});
+
 it('says so when the plan has no rooms yet', function (): void {
     $this->actingAs($this->ana)->post('/projects', ['name' => 'Flat', 'plan_width' => '600', 'plan_depth' => '400']);
     $id = DB::table('projects')->where('name', 'Flat')->value('id');

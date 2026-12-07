@@ -312,9 +312,18 @@ page, the unit converter and the account layout) ends with `<x-site-footer />`
   `ManageProjects::create` and opens the new project's editor, a refused field mapped by `ProjectRefusal`;
   `GET /projects/{project}/editor` (`projects.editor`) renders `projects/editor` from the `ProjectDocument`,
   404 for a project that is not the person's. The page loads `resources/js/project-editor.js` with `@vite`,
-  which reads the project from the JSON API and draws it with Konva.js; a legend and a text outline of the
-  plan stand for the canvas, which is hidden from screen readers. The account layout takes an optional `wide`
-  flag for a page that draws. The strings are in `lang/en/projects.php`.
+  which reads the project from the JSON API, draws it with Konva.js and edits it (#120). Its modules live in
+  `resources/js/project-editor/`: `api.js` (one call per API change, with the CSRF token of the layout's
+  `csrf-token` meta tag, measures as strings in centimetres, a refusal thrown as an `ApiError`),
+  `drawing.js` (the plan as draggable groups: a room carries its doors, windows and points, and a drop hands
+  the move to the editor), `elements.js` (the elements in keyboard order, their words, the arrow-key move),
+  `changes.js` (a change as data, its opposite, and the position of a frame or point found again by what it
+  is), `history.js` (undo and redo) and `keyboard.js`. Every change, undo and redo is sent to the API, then
+  the project is read and drawn again, and the text outline is replaced with the server's; a 422 shows its
+  rule in the alert region. The forms beside the canvas add a room, a door or window, or a point; the canvas is
+  a focusable `application` region whose selection is announced, and a legend, the shortcuts and the text
+  outline describe it. The account layout takes an optional `wide` flag for a page that draws, and carries
+  the `csrf-token` meta tag. The strings are in `lang/en/projects.php`.
 
 ## Errors
 
@@ -334,6 +343,6 @@ the same contract, so every 2015 calculation tool, web or mobile, is in the cata
 spirit level reads a sensor and is not a calculation; see [tech-debt.md](tech-debt.md)). E4 (#7) added
 the accounts (see "Accounts" above), the first repository and the first pages behind sign-in. E5 (#8)
 added the packages, the licences and the shop (see "Packages and licences" above): every tool is now
-behind the `use-tool` gate. E8 (#11) started with the admin panel, its user management, the catalogue of tools and packages and the dashboard (see "Admin panel" above). E9 (#12) added the calculator pages, the accessibility pass, the feedback form (see "Feedback" above), the installable app (see "Installable app" above) and the About page (see "About page" above). E6 (#9) started with the project domain and its geometry rules, then its use cases and storage, the editor's JSON API, and the project list and the editor page that draws a saved plan (see "Projects" above). The rest
+behind the `use-tool` gate. E8 (#11) started with the admin panel, its user management, the catalogue of tools and packages and the dashboard (see "Admin panel" above). E9 (#12) added the calculator pages, the accessibility pass, the feedback form (see "Feedback" above), the installable app (see "Installable app" above) and the About page (see "About page" above). E6 (#9) started with the project domain and its geometry rules, then its use cases and storage, the editor's JSON API, and the project list, the editor page that draws a saved plan, and editing it on the canvas with undo and redo (see "Projects" above). The rest
 is the context-base tooling in `app/Console/` (`context:export`, `context:check`) and the framework
 defaults.
