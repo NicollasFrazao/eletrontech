@@ -202,6 +202,7 @@ The classes of `app/Domain/Quantity/`. Each stores its value in the coherent uni
 | Administrator | Administrador (`ic_admin = 1`) | An account whose role opens the admin panel, once its email is confirmed |
 | Feedback | Feedback (`Feedback.html`, `EnviarFeedback.php`) | A message a person sends to the administrators: a subject and up to 500 characters, kept with the account and the date (`Feedback`, `feedback`) |
 | Feedback subject | Assunto da mensagem (Dúvidas, Elogios, Erros, Interface, Mau desempenho, Sugestões, Outros) | What a feedback message is about: `Question`, `Praise`, `Bug`, `Interface`, `Performance`, `Suggestion`, `Other` (`FeedbackSubject`) |
+| About page | Sobre (`mobile/Sobre.html`) | The public page saying what EletronTech is, its version (`config('app.version')`) and its authorship (`about`) |
 
 ## Abbreviations allowed in names
 

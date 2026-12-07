@@ -36,6 +36,7 @@ final class MarkOfflineCacheable
      */
     private const array PAGES = [
         'home',
+        'about',
         'offline',
         'tools.unit-converter',
         'tools.calculators',
