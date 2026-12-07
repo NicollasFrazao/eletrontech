@@ -71,7 +71,7 @@ it('signs out, ends the session and records it', function (): void {
 
 it('reactivates a deactivated account signed in to within 30 days', function (): void {
     $user = SignedUp::verified();
-    $this->actingAs($user)->post('/profile/deactivate', ['deactivation_password' => 'correct horse']);
+    $this->actingAs($user)->delete('/profile', ['deactivation_password' => 'correct horse']);
 
     $this->travel(29)->days();
     $this->post('/login', ['email' => 'ana@example.com', 'password' => 'correct horse'])->assertRedirect('/profile');
@@ -82,7 +82,7 @@ it('reactivates a deactivated account signed in to within 30 days', function ():
 
 it('closes a deactivated account signed in to after 30 days and erases what identifies the person', function (): void {
     $user = SignedUp::verified();
-    $this->actingAs($user)->post('/profile/deactivate', ['deactivation_password' => 'correct horse']);
+    $this->actingAs($user)->delete('/profile', ['deactivation_password' => 'correct horse']);
 
     $this->travel(31)->days();
     $this->post('/login', ['email' => 'ana@example.com', 'password' => 'correct horse'])->assertSessionHasErrors('email');
@@ -97,7 +97,7 @@ it('closes a deactivated account signed in to after 30 days and erases what iden
 
 it('lets the email and CPF of an account closed by its deadline sign up again', function (): void {
     $old = SignedUp::verified();
-    $this->actingAs($old)->post('/profile/deactivate', ['deactivation_password' => 'correct horse']);
+    $this->actingAs($old)->delete('/profile', ['deactivation_password' => 'correct horse']);
     $this->travel(31)->days();
 
     $new = SignedUp::unverified();

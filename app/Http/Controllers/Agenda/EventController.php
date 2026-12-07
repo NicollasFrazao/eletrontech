@@ -10,16 +10,15 @@ use App\Application\Agenda\ShowAgenda;
 use App\Domain\Agenda\EventNotFound;
 use App\Domain\Agenda\ExportFormat;
 use App\Domain\Agenda\InvalidEvent;
-use App\Domain\Files\FileTooLarge;
-use App\Domain\Files\NameTaken;
-use App\Domain\Files\QuotaExceeded;
 use App\Http\Controllers\Account\SignedInAccount;
+use App\Http\Controllers\Files\Attachment;
 use App\Http\Requests\Agenda\EventRequest;
 use DateTimeImmutable;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
@@ -27,7 +26,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * The signed-in person's events (the 2015 `Eventos.php`): a month, a search, adding, editing and deleting
- * one, and exporting them all to the file manager. Another person's event is not found.
+ * one, and downloading them all as a document. Another person's event is not found.
  */
 final readonly class EventController
 {
@@ -38,14 +37,22 @@ final readonly class EventController
     ) {}
 
     /**
-     * The events of a month (`?month=YYYY-MM`, this month by default), or those a search finds.
+     * The events of a month (`?month=YYYY-MM`, this month by default), or those a search finds; with
+     * `?format=pdf|txt`, every event as a document to download.
      *
      * @throws AuthenticationException When nobody is signed in.
-     * @throws NotFoundHttpException When the month is not "YYYY-MM".
+     * @throws NotFoundHttpException When the month is not "YYYY-MM" or the format is not one of the list.
      */
-    public function index(Request $request): View
+    public function index(Request $request): View|Response
     {
         $owner = SignedInAccount::id($request);
+
+        if ($request->has('format')) {
+            $format = ExportFormat::tryFrom($request->string('format')->toString()) ?? throw new NotFoundHttpException;
+
+            return Attachment::of($this->export->handle($owner, $format));
+        }
+
         $month = $request->string('month', Date::now()->format('Y-m'))->toString();
         $search = $request->string('search')->toString();
 
@@ -115,7 +122,7 @@ final readonly class EventController
             throw new NotFoundHttpException($error->getMessage(), $error);
         }
 
-        return redirect()->route('agenda')->with('status', __('agenda.status.updated'));
+        return redirect()->route('agenda.events.index')->with('status', __('agenda.status.updated'));
     }
 
     /**
@@ -132,27 +139,6 @@ final readonly class EventController
             throw new NotFoundHttpException($eventNotFound->getMessage(), $eventNotFound);
         }
 
-        return redirect()->route('agenda')->with('status', __('agenda.status.deleted'));
-    }
-
-    /**
-     * Exports every event to a PDF or text file in the folder "Events" and opens the file manager there.
-     *
-     * @throws AuthenticationException When nobody is signed in.
-     * @throws ValidationException When the file does not fit or an export of the same second exists.
-     */
-    public function export(Request $request, string $format): RedirectResponse
-    {
-        $owner = SignedInAccount::id($request);
-
-        try {
-            $this->export->handle($owner, ExportFormat::from($format));
-        } catch (FileTooLarge|QuotaExceeded) {
-            throw ValidationException::withMessages(['export' => __('files.errors.quota')]);
-        } catch (NameTaken) {
-            throw ValidationException::withMessages(['export' => __('agenda.errors.export_again')]);
-        }
-
-        return redirect()->route('files.root')->with('status', __('agenda.status.exported'));
+        return redirect()->route('agenda.events.index')->with('status', __('agenda.status.deleted'));
     }
 }

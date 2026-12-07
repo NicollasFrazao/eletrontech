@@ -11,7 +11,7 @@
         <p><a href="{{ route('login') }}">{{ __('calculators.sign_in') }}</a></p>
     @endguest
 
-    <form method="post" action="{{ route('tools.calculators.calculate', $calculator->id) }}">
+    <form method="post" action="{{ route('tools.calculators.results.store', $calculator->id) }}">
         @csrf
         @error('inputs') <p class="error" role="alert">{{ $message }}</p> @enderror
 

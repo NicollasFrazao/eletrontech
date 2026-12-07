@@ -86,7 +86,7 @@ final readonly class FileController
      * @throws AuthenticationException When nobody is signed in.
      * @throws NotFoundHttpException When the file is not the person's.
      */
-    public function download(Request $request, int $file): Response
+    public function content(Request $request, int $file): Response
     {
         try {
             return Attachment::of($this->download->handle(SignedInAccount::id($request), $file));

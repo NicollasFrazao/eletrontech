@@ -111,7 +111,7 @@ final readonly class ProfileController
      * @throws AccountNotFound When the account was closed meanwhile.
      * @throws ValidationException When the password is wrong.
      */
-    public function deactivate(DeactivateAccountRequest $request): RedirectResponse
+    public function destroy(DeactivateAccountRequest $request): RedirectResponse
     {
         try {
             $this->actions->deactivate->handle(

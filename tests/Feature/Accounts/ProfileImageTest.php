@@ -28,7 +28,7 @@ it('stores a photo cut square and scaled to 512 pixels, off the public folder, a
     $disk = Storage::fake('local');
     $user = SignedUp::verified();
 
-    $this->actingAs($user)->post('/profile/images/photo', ['image' => UploadedFile::fake()->image('me.png', 1200, 800)])
+    $this->actingAs($user)->put('/profile/images/photo', ['image' => UploadedFile::fake()->image('me.png', 1200, 800)])
         ->assertRedirect('/profile')
         ->assertSessionHas('status', 'Your profile photo was replaced.');
 
@@ -42,10 +42,10 @@ it('stores a photo cut square and scaled to 512 pixels, off the public folder, a
 it('deletes the photo a new one replaces', function (): void {
     $disk = Storage::fake('local');
     $user = SignedUp::verified();
-    $this->actingAs($user)->post('/profile/images/photo', ['image' => UploadedFile::fake()->image('a.jpg', 600, 600)]);
+    $this->actingAs($user)->put('/profile/images/photo', ['image' => UploadedFile::fake()->image('a.jpg', 600, 600)]);
     $first = (string) $user->refresh()->photo_path;
 
-    $this->post('/profile/images/photo', ['image' => UploadedFile::fake()->image('b.jpg', 600, 600)]);
+    $this->put('/profile/images/photo', ['image' => UploadedFile::fake()->image('b.jpg', 600, 600)]);
 
     expect($disk->exists($first))->toBeFalse()
         ->and($disk->allFiles('profile-images'))->toHaveCount(1);
@@ -66,7 +66,7 @@ it('refuses an upload that is not a JPEG, PNG or WebP picture', function (): voi
     Storage::fake('local');
 
     $this->actingAs(SignedUp::verified())
-        ->post('/profile/images/cover', ['image' => UploadedFile::fake()->create('notes.pdf', 10, 'application/pdf')])
+        ->put('/profile/images/cover', ['image' => UploadedFile::fake()->create('notes.pdf', 10, 'application/pdf')])
         ->assertSessionHasErrors('image');
 });
 

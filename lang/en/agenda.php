@@ -20,8 +20,8 @@ return [
         'search' => 'Search',
         'previous' => 'Previous month',
         'next' => 'Next month',
-        'export_pdf' => 'Export to PDF',
-        'export_txt' => 'Export to TXT',
+        'export_pdf' => 'Download as PDF',
+        'export_txt' => 'Download as TXT',
     ],
     'export' => [
         'title' => 'My events',
@@ -30,12 +30,10 @@ return [
         'added' => 'Event added.',
         'updated' => 'Event saved.',
         'deleted' => 'Event deleted.',
-        'exported' => 'Your events were saved in the folder "Events".',
     ],
     'errors' => [
         'title' => 'Type a title of up to 50 characters.',
         'starts_at' => 'Choose a valid date and time.',
         'description' => 'Use up to 500 characters.',
-        'export_again' => 'An export was just made; try again in a second.',
     ],
 ];

@@ -115,9 +115,9 @@ it('counts the file and folder downloads made through the file manager', functio
     ]);
     $file = FileRecord::query()->sole()->id;
 
-    $this->actingAs($this->ana)->get("/files/{$file}/download")->assertOk();
-    $this->actingAs($this->ana)->get("/files/{$file}/download")->assertOk();
-    $this->actingAs($this->ana)->get("/files/folders/{$folder}/download")->assertOk();
+    $this->actingAs($this->ana)->get("/files/{$file}/content")->assertOk();
+    $this->actingAs($this->ana)->get("/files/{$file}/content")->assertOk();
+    $this->actingAs($this->ana)->get("/files/folders/{$folder}/archive")->assertOk();
     activity($this->bia, ActivityType::FileDownloaded, '2026-12-03 10:00:00');
 
     $perDay = resolve(UsageFigures::class)->downloadsPerDay();

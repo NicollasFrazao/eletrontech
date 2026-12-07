@@ -87,8 +87,8 @@ new ADR.
 
 The unit converter is the first tool on top of it: `App\Application\UnitConversion\ConvertQuantity`
 (input DTO in, result DTO of strings out), `ListConvertibleUnits`, and
-`App\Http\Controllers\Tools\UnitConverterController` at `/tools/unit-converter` (a form, or JSON
-for a client that asks for it).
+`App\Http\Controllers\Tools\UnitConverterController` (the form at `GET /tools/unit-converter`, a conversion
+at `POST /tools/unit-converter/conversions`, answered with the page, or JSON for a client that asks for it).
 
 ## Calculators
 
@@ -122,7 +122,7 @@ the calculator and rounds each number to 12 significant digits; `DescribeCalcula
 and `ListCalculators` all of them, each with the `CalculatorGroup` its calculator declares.
 `App\Http\Controllers\Tools\CalculatorController` serves them as pages (E9, #65: the list by group at
 `GET /tools/calculators`, a form built from the schema at `GET /tools/calculators/{id}`, the result lines
-after `POST /tools/calculators/{id}`) and as JSON to a client that asks for it, mapping `InvalidInput` to a
+after `POST /tools/calculators/{id}/results`) and as JSON to a client that asks for it, mapping `InvalidInput` to a
 validation error on its field. The labels are in `lang/en/calculators.php`: the calculator names, the groups,
 one `fields` vocabulary shared by inputs and result values, and the options of every choice.
 
@@ -177,7 +177,8 @@ decided in [ADR 0007](/.context/docs/adr/0007-events-and-files.md):
 
 - Agenda: `Event`, `EventDetails`, the `EventRepository` and `EventDocument` ports. Use cases in
   `app/Application/Agenda/`: `RecordEvent` (add, update, delete), `ShowAgenda` (a month, a search, one
-  event), `ExportEvents` (PDF or TXT into the folder "Events").
+  event), `ExportEvents` (every event as a PDF or TXT `Download`; it stores nothing,
+  [ADR 0015](/.context/docs/adr/0015-resource-routes-for-the-html-application.md)).
 - Files: `Folder`, `StoredFile`, `EntryName`, `FileType` (the allow-list), `StorageLimit`, and the
   ports `FileIndex`, `FileStore`, `Archiver`. Use cases in `app/Application/Files/`: `UploadFile`,
   `CreateFolder`, `ShowFolder`, `DownloadFile`, `DownloadFolder`, `DeleteEntry`, with `FileWriter`,
@@ -324,6 +325,27 @@ page, the unit converter and the account layout) ends with `<x-site-footer />`
   a focusable `application` region whose selection is announced, and a legend, the shortcuts and the text
   outline describe it. The account layout takes an optional `wide` flag for a page that draws, and carries
   the `csrf-token` meta tag. The strings are in `lang/en/projects.php`.
+
+## Routes
+
+Every route follows [api-conventions.md](api-conventions.md); the exceptions are recorded in
+[ADR 0015](/.context/docs/adr/0015-resource-routes-for-the-html-application.md). `routes/web.php` holds
+them all. A form's redirect is a `303 See Other`: `Http/Middleware/SeeOtherAfterForm`, last in the `web`
+group, turns the `302` that answers a `POST`, `PUT`, `PATCH` or `DELETE` into one.
+
+| Area | Routes |
+| --- | --- |
+| Public pages | `GET /` (`home`), `GET /about`, `GET /offline`, `GET /manifest.webmanifest`, `GET /up` |
+| Tools | `GET /tools/unit-converter`, `POST /tools/unit-converter/conversions`; `GET /tools/calculators`, `GET /tools/calculators/{calculator}`, `POST /tools/calculators/{calculator}/results`. A computation stores nothing and answers 200 with the page (or JSON) |
+| Authentication (framework paths, ADR 0015) | `GET`/`POST /register`, `GET`/`POST /login`, `POST /logout`, `GET`/`POST /forgot-password`, `GET /reset-password/{token}`, `POST /reset-password`, `GET /email/verify`, `GET /email/verify/{id}/{hash}`, `POST /email/verification-notification` |
+| Profile | `GET /profile`, `PUT /profile/details`, `PUT /profile/password`, `PUT /profile/preferences`, `DELETE /profile` (deactivation), `GET`/`PUT /profile/images/{kind}` |
+| Shop and licence | `GET /licence`, `GET /shop`, `GET /shop/packages/{package}`, `GET /shop/custom`, `POST /shop/purchases` |
+| Agenda | `GET /agenda/events` (a month or a search; `?format=pdf\|txt` downloads every event), `POST /agenda/events`, `GET /agenda/events/{event}/edit`, `PUT`/`DELETE /agenda/events/{event}`; `GET /agenda` redirects to `/agenda/events` with `301` |
+| Files | `GET /files`, `POST /files`, `GET /files/{file}` (properties), `GET /files/{file}/content`, `DELETE /files/{file}`; `POST /files/folders`, `GET /files/folders/{folder}`, `GET /files/folders/{folder}/archive` (zip), `DELETE /files/folders/{folder}` |
+| Feedback | `GET /feedback`, `POST /feedback` |
+| Projects, pages | `GET /projects`, `POST /projects`, `GET /projects/{project}/editor` |
+| Projects, JSON API | `GET /projects/{project}`; `POST /projects/{project}/rooms`, `PUT`/`DELETE /projects/{project}/rooms/{room}`; `POST /projects/{project}/rooms/{room}/frames` and `/points`, `PUT`/`DELETE` on `/frames/{position}` and `/points/{position}` |
+| Admin panel | Filament's own routes under `/admin` |
 
 ## Errors
 

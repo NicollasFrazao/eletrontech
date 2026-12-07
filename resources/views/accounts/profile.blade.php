@@ -4,15 +4,16 @@
     $preferences = $account->profile()->preferences;
 @endphp
 <x-layouts.account :title="__('accounts.title.profile')" :night-mode="$preferences->isNightMode">
-    <p><a href="{{ route('licence') }}">{{ __('shop.title.licence') }}</a> · <a href="{{ route('shop') }}">{{ __('shop.title.shop') }}</a> · <a href="{{ route('agenda') }}">{{ __('agenda.title') }}</a> · <a href="{{ route('files.root') }}">{{ __('files.title') }}</a> · <a href="{{ route('feedback') }}">{{ __('feedback.title') }}</a></p>
+    <p><a href="{{ route('licence') }}">{{ __('shop.title.licence') }}</a> · <a href="{{ route('shop') }}">{{ __('shop.title.shop') }}</a> · <a href="{{ route('agenda.events.index') }}">{{ __('agenda.title') }}</a> · <a href="{{ route('files.root') }}">{{ __('files.title') }}</a> · <a href="{{ route('feedback') }}">{{ __('feedback.title') }}</a></p>
     <section>
         <h2>{{ __('accounts.sections.images') }}</h2>
         @foreach (\App\Domain\Account\ImageKind::cases() as $kind)
             @if ($account->profile()->imagePath($kind) !== null)
                 <img src="{{ route('profile.images.show', $kind) }}" alt="{{ __('accounts.fields.'.$kind->value) }}" style="max-width: 100%">
             @endif
-            <form method="POST" action="{{ route('profile.images.store', $kind) }}" enctype="multipart/form-data">
+            <form method="POST" action="{{ route('profile.images.update', $kind) }}" enctype="multipart/form-data">
                 @csrf
+                @method('PUT')
                 <label for="image-{{ $kind->value }}">{{ __('accounts.fields.'.$kind->value) }}</label>
                 <input id="image-{{ $kind->value }}" name="image" type="file" accept="image/jpeg,image/png,image/webp" required
                        @error('image') aria-describedby="image-error" @enderror>
@@ -75,8 +76,9 @@
     <section>
         <h2>{{ __('accounts.sections.deactivate') }}</h2>
         <p>{{ __('accounts.deactivate_notice') }}</p>
-        <form method="POST" action="{{ route('profile.deactivate') }}">
+        <form method="POST" action="{{ route('profile.destroy') }}">
             @csrf
+            @method('DELETE')
             @include('accounts.field', ['name' => 'deactivation_password', 'label' => __('accounts.fields.password'), 'type' => 'password', 'autocomplete' => 'current-password'])
             <button type="submit">{{ __('accounts.actions.deactivate') }}</button>
         </form>

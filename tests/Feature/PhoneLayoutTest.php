@@ -48,7 +48,7 @@ it('serves the pages behind sign-in ready for a phone-sized screen', function (C
     'package' => fn (): string => '/shop/packages/'.Licensed::packageId('Light'),
     'custom package' => fn (): string => '/shop/custom',
     'licence' => fn (): string => '/licence',
-    'agenda' => fn (): string => '/agenda',
+    'agenda' => fn (): string => '/agenda/events',
     'file manager' => fn (): string => '/files',
     'feedback' => fn (): string => '/feedback',
     'projects' => fn (): string => '/projects',

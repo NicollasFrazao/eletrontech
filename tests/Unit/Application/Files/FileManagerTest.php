@@ -132,17 +132,3 @@ it('shows a folder with its path, and zips and deletes it with everything in it'
         ->and(array_values($store->contents))->toBe(['keep'])
         ->and(new ShowFolder($index)->handle($ana, null)->contents->folders)->toBe([]);
 });
-
-it('puts an export in a folder of the root, made once, or in the root when a file has the name', function (): void {
-    $index = new InMemoryFileIndex;
-    $writer = new FileWriter($index, new InMemoryFileStore);
-    $ana = new AccountId(1);
-    $bia = new AccountId(2);
-    $writer->write($bia, null, new NewFile(EntryName::from('Events'), FileType::Text, 'a file named like the folder'));
-
-    $first = $writer->rootFolder($ana, EntryName::from('Events'));
-
-    expect($writer->rootFolder($ana, EntryName::from('Events')))->toEqual($first)
-        ->and($first)->not->toBeNull()
-        ->and($writer->rootFolder($bia, EntryName::from('Events')))->toBeNull();
-});

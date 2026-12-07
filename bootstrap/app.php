@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Domain\Account\AccountNotFound;
 use App\Http\Middleware\MarkOfflineCacheable;
+use App\Http\Middleware\SeeOtherAfterForm;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -21,8 +22,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // A guest is sent to the sign-in page, a signed-in person away from the guest pages.
         $middleware->redirectGuestsTo(fn (): string => route('login'));
         $middleware->redirectUsersTo(fn (): string => route('profile'));
-        // First in the group, so it sees every cookie a page sets before it lets the service worker keep it.
-        $middleware->web(prepend: [MarkOfflineCacheable::class]);
+        // MarkOfflineCacheable first in the group, so it sees every cookie a page sets before it lets the service worker
+        // keep it; SeeOtherAfterForm last, so it sees a form's redirect however it was made (ADR 0015).
+        $middleware->web(append: [SeeOtherAfterForm::class], prepend: [MarkOfflineCacheable::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

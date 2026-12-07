@@ -1,6 +1,7 @@
 # 0007. Events and files owned by their person, file contents under random keys, an allow-list read from the content
 
-- Status: Accepted
+- Status: Accepted; amended by [ADR 0015](0015-resource-routes-for-the-html-application.md): the export
+  is a download of the events (`GET /agenda/events?format=pdf|txt`) and no longer stored in "Events"
 - Date: 2026-11-26
 - Issues: #10 (E7, events and file manager)
 

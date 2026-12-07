@@ -58,23 +58,23 @@ it('lists the calculators with their input schemas', function (): void {
 });
 
 it('evaluates an expression typed with a decimal comma', function (): void {
-    $this->postJson('/tools/calculators/basic-calculator', ['expression' => '{[1,5 + 2] × 3} ÷ 2'])
+    $this->postJson('/tools/calculators/basic-calculator/results', ['expression' => '{[1,5 + 2] × 3} ÷ 2'])
         ->assertOk()
         ->assertJsonPath('values.0', ['name' => 'result', 'value' => '5.25', 'unit' => null, 'isExact' => true]);
 });
 
 it('solves a rule of three from numbers typed with a decimal comma', function (): void {
-    $this->postJson('/tools/calculators/rule-of-three', ['proportion' => 'direct', 'first' => '2', 'second' => '7,5', 'third' => 3])
+    $this->postJson('/tools/calculators/rule-of-three/results', ['proportion' => 'direct', 'first' => '2', 'second' => '7,5', 'third' => 3])
         ->assertOk()
         ->assertJsonPath('values.3', ['name' => 'fourth', 'value' => '11.25', 'unit' => null, 'isExact' => true]);
 });
 
 it('converts a number between bases and a general calculator reads units', function (): void {
-    $this->postJson('/tools/calculators/binary-converter', ['value' => 'FF', 'base' => 'hexadecimal'])
+    $this->postJson('/tools/calculators/binary-converter/results', ['value' => 'FF', 'base' => 'hexadecimal'])
         ->assertOk()
         ->assertJsonPath('values.0.value', '11111111');
 
-    $this->postJson('/tools/calculators/floor-and-wall-tiles', [
+    $this->postJson('/tools/calculators/floor-and-wall-tiles/results', [
         'surface_length' => '400',
         'surface_width' => '3',
         'tile_length' => '0,6',
@@ -86,7 +86,7 @@ it('converts a number between bases and a general calculator reads units', funct
 });
 
 it('runs a calculator and answers its values and intermediate steps', function (): void {
-    $this->postJson('/tools/calculators/breaker-and-wiring', [
+    $this->postJson('/tools/calculators/breaker-and-wiring/results', [
         'supply_system' => 'single_phase',
         'circuit_purpose' => 'power',
         'apparent_power' => '5,5',
@@ -107,7 +107,7 @@ it('runs a calculator and answers its values and intermediate steps', function (
 });
 
 it('reports each refused value on its field', function (string $calculator, array $input, string $field, string $message): void {
-    $this->postJson("/tools/calculators/{$calculator}", $input)
+    $this->postJson("/tools/calculators/{$calculator}/results", $input)
         ->assertUnprocessable()
         ->assertJsonValidationErrors([$field => $message]);
 })->with([
@@ -134,5 +134,5 @@ it('reports each refused value on its field', function (string $calculator, arra
 ]);
 
 it('answers 404 for a calculator that does not exist', function (): void {
-    $this->postJson('/tools/calculators/time-machine', [])->assertNotFound();
+    $this->postJson('/tools/calculators/time-machine/results', [])->assertNotFound();
 });

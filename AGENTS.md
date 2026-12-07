@@ -10,13 +10,15 @@ It is the normative file: the quality gate to run before every commit, the layer
 documentation and readability rules the tools enforce, commits and branches, and the language
 everything is written in. Its rules are commands, not background reading.
 
-Three more readings, each with the moment it applies:
+Four more readings, each with the moment it applies:
 
 - **before adding a class to `app/`** — [`architecture.md`](/.context/docs/architecture.md), section
   "Layers", and [ADR 0001](/.context/docs/adr/0001-layered-architecture.md);
 - **before porting a feature from the 2015 version** — [`project-overview.md`](/.context/docs/project-overview.md),
   section "The original as the functional reference", and the [glossary](/.context/docs/glossary.md)
   for the English name of each Portuguese term;
+- **before adding or changing a route** — [`api-conventions.md`](/.context/docs/api-conventions.md), and
+  the route map in [`architecture.md`](/.context/docs/architecture.md), section "Routes";
 - **before writing a test** — [`testing-strategy.md`](/.context/docs/testing-strategy.md).
 
 > **This file is the source of the agent surfaces.** `AGENTS.md`, `.claude/CLAUDE.md` and
@@ -31,6 +33,7 @@ Three more readings, each with the moment it applies:
 | --- | --- |
 | [Project overview](/.context/docs/project-overview.md) | What EletronTech does, for whom, the 2015 original and the v2 roadmap |
 | [Architecture](/.context/docs/architecture.md) | Layers and their dependency rules, where each kind of class goes |
+| [API conventions](/.context/docs/api-conventions.md) | **Normative.** Resource routes, methods, status codes, post/redirect/get, and the exceptions with their ADR |
 | [Development conventions](/.context/docs/development-conventions.md) | **Normative.** Quality gate, code and doc-comment rules, commits, branches, PRs, language |
 | [Development workflow](/.context/docs/development-workflow.md) | Setup with Docker, day-to-day commands, recipes |
 | [Testing strategy](/.context/docs/testing-strategy.md) | Pest, unit and feature tests, the 80% coverage gate |

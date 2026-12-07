@@ -32,7 +32,7 @@
     <h1>{{ __('unit-converter.title') }}</h1>
     <p>{{ __('unit-converter.intro') }}</p>
 
-    <form method="post" action="{{ route('tools.unit-converter.convert') }}">
+    <form method="post" action="{{ route('tools.unit-converter.conversions.store') }}">
         @csrf
         <label for="value">{{ __('unit-converter.value') }}</label>
         <input id="value" name="value" inputmode="decimal" required value="{{ old('value', $result?->from->value) }}"

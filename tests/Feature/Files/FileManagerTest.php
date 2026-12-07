@@ -54,7 +54,7 @@ it('sends a download as an attachment that the browser does not sniff', function
     upload($user, UploadedFile::fake()->createWithContent('notes.txt', 'Kitchen: 2.5 mm wire, 20 A breaker'));
     $id = FileRecord::query()->sole()->id;
 
-    $response = $this->actingAs($user)->get("/files/{$id}/download");
+    $response = $this->actingAs($user)->get("/files/{$id}/content");
 
     $response->assertOk()
         ->assertHeader('Content-Type', 'text/plain; charset=UTF-8')
@@ -109,10 +109,10 @@ it("finds nothing of another person's files and folders", function (string $meth
         ->and(FolderRecord::query()->count())->toBe(1);
 })->with([
     'file properties' => ['GET', '/files/{file}'],
-    'file download' => ['GET', '/files/{file}/download'],
+    'file download' => ['GET', '/files/{file}/content'],
     'file delete' => ['DELETE', '/files/{file}'],
     'folder' => ['GET', '/files/folders/{folder}'],
-    'folder zip' => ['GET', '/files/folders/{folder}/download'],
+    'folder zip' => ['GET', '/files/folders/{folder}/archive'],
     'folder delete' => ['DELETE', '/files/folders/{folder}'],
 ]);
 
@@ -139,7 +139,7 @@ it('creates nested folders, zips one with its contents and deletes it with them'
     upload($user, UploadedFile::fake()->createWithContent('outlets.csv', "room,outlets\nkitchen,6\n"), $kitchen);
 
     $this->actingAs($user)->get("/files/folders/{$kitchen}")->assertOk()->assertSeeInOrder(['Plans', 'Kitchen', 'outlets.csv']);
-    $zip = $this->actingAs($user)->get("/files/folders/{$plans}/download")->assertOk()->assertDownload('Plans.zip');
+    $zip = $this->actingAs($user)->get("/files/folders/{$plans}/archive")->assertOk()->assertDownload('Plans.zip');
     $path = tempnam(sys_get_temp_dir(), 'test');
     file_put_contents($path, $zip->getContent());
     $archive = new ZipArchive;
