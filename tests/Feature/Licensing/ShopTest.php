@@ -87,7 +87,7 @@ it('builds a custom package from the tools picked, with the everyday ones', func
     expect(licenceOf($user)->package_id)->toBe($custom->id)
         ->and($custom->tools->pluck('id')->all())
         ->toBe(['basic-calculator', 'ohms-law', 'outlet-count', 'rule-of-three', 'unit-converter']);
-    $this->actingAs($user)->postJson('/tools/calculators/ohms-law', ['voltage' => '10', 'current' => '2'])->assertOk();
+    $this->actingAs($user)->postJson('/tools/calculators/ohms-law/results', ['voltage' => '10', 'current' => '2'])->assertOk();
 });
 
 it('puts each refused purchase on its field and keeps the licence', function (array $form, string $field, string $message): void {

@@ -57,11 +57,11 @@ it('renders a calculator of each group from its schema and shows the result line
 ): void {
     $this->get("/tools/calculators/{$calculator}")
         ->assertOk()
-        ->assertSee('action="'.route('tools.calculators.calculate', $calculator).'"', false)
+        ->assertSee('action="'.route('tools.calculators.results.store', $calculator).'"', false)
         ->assertSeeInOrder($fields, false);
 
     $this->actingAs(Licensed::golden())
-        ->post("/tools/calculators/{$calculator}", $input)
+        ->post("/tools/calculators/{$calculator}/results", $input)
         ->assertOk()
         ->assertSee('Result')
         ->assertSeeInOrder($result, false);
@@ -105,11 +105,11 @@ it('renders a calculator of each group from its schema and shows the result line
 it('names a band colour in the result and marks a rounded value', function (): void {
     $this->actingAs(Licensed::golden());
 
-    $this->post('/tools/calculators/resistor-colour-code', ['resistance' => '4700'])
+    $this->post('/tools/calculators/resistor-colour-code/results', ['resistance' => '4700'])
         ->assertOk()
         ->assertSeeInOrder(['<dt>First band</dt>', 'Yellow', '<dt>Second band</dt>', 'Violet'], false);
 
-    $this->post('/tools/calculators/basic-calculator', ['expression' => '2 / 3'])
+    $this->post('/tools/calculators/basic-calculator/results', ['expression' => '2 / 3'])
         ->assertOk()
         ->assertSee('≈ 0.666666666667')
         ->assertSee('(rounded)')
@@ -118,7 +118,7 @@ it('names a band colour in the result and marks a rounded value', function (): v
 
 it('refuses a calculator the licence does not cover, and records nothing', function (): void {
     $this->actingAs(SignedUp::verified())
-        ->post('/tools/calculators/breaker-and-wiring', ['supply_system' => 'single_phase'])
+        ->post('/tools/calculators/breaker-and-wiring/results', ['supply_system' => 'single_phase'])
         ->assertForbidden()
         ->assertSee('Your licence does not cover this tool, or it has ended.');
 
@@ -129,13 +129,13 @@ it('shows a refused value on its field, keeping what was typed', function (): vo
     $this->actingAs(Licensed::golden());
 
     $this->from('/tools/calculators/lighting-power')
-        ->post('/tools/calculators/lighting-power', ['length' => '3', 'width' => '-2', 'units' => ['width' => 'foot']])
+        ->post('/tools/calculators/lighting-power/results', ['length' => '3', 'width' => '-2', 'units' => ['width' => 'foot']])
         ->assertRedirect('/tools/calculators/lighting-power')
         ->assertSessionHasErrors(['width' => 'The value must be greater than zero.']);
 
     $this->from('/tools/calculators/lighting-power')
         ->followingRedirects()
-        ->post('/tools/calculators/lighting-power', ['length' => '3', 'width' => '-2', 'units' => ['width' => 'foot']])
+        ->post('/tools/calculators/lighting-power/results', ['length' => '3', 'width' => '-2', 'units' => ['width' => 'foot']])
         ->assertOk()
         ->assertSeeInOrder([
             '<input id="width" name="width" value="-2"',
@@ -159,7 +159,7 @@ it('shows the error on its field when a tampered request posts an array', functi
 
     $this->from('/tools/calculators/lighting-power')
         ->followingRedirects()
-        ->post('/tools/calculators/lighting-power', ['length' => ['1'], 'width' => '2', 'units' => ['width' => ['x']]])
+        ->post('/tools/calculators/lighting-power/results', ['length' => ['1'], 'width' => '2', 'units' => ['width' => ['x']]])
         ->assertOk()
         ->assertSee('<input id="length" name="length" value=""', false)
         ->assertSee('aria-invalid="true"', false);
@@ -172,7 +172,7 @@ it('shows a problem with the combination of values above the form', function ():
 
     $this->from('/tools/calculators/electrical-conductance')
         ->followingRedirects()
-        ->post('/tools/calculators/electrical-conductance', ['voltage' => '10'])
+        ->post('/tools/calculators/electrical-conductance/results', ['voltage' => '10'])
         ->assertOk()
         ->assertSee('<p class="error" role="alert">'.__('calculators.errors.wrong_number_of_values').'</p>', false);
 });
@@ -183,7 +183,7 @@ it("opens a calculator's form to everyone and invites a visitor to sign in", fun
         ->assertSee('Ohm&#039;s law', false)
         ->assertSee('href="'.route('login').'"', false);
 
-    $this->post('/tools/calculators/ohms-law', ['voltage' => '10', 'current' => '2'])->assertRedirect('/login');
+    $this->post('/tools/calculators/ohms-law/results', ['voltage' => '10', 'current' => '2'])->assertRedirect('/login');
 });
 
 it('answers 404 for the page of a calculator that does not exist', function (): void {

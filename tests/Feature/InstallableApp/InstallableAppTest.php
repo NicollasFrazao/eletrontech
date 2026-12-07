@@ -97,7 +97,7 @@ it('never lets the service worker keep a page rendered for a signed-in person', 
 ]);
 
 it('never lets the service worker keep a form post, a redirect or a page missing', function (): void {
-    $this->post('/tools/calculators/ohms-law', ['voltage' => '10'])
+    $this->post('/tools/calculators/ohms-law/results', ['voltage' => '10'])
         ->assertRedirect()
         ->assertHeaderMissing(MarkOfflineCacheable::HEADER);
     $this->get('/profile')->assertRedirect()->assertHeaderMissing(MarkOfflineCacheable::HEADER);

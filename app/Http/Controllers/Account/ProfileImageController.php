@@ -35,7 +35,7 @@ final readonly class ProfileImageController
      * @throws AccountNotFound When the account was closed meanwhile.
      * @throws ValidationException When the upload is not a picture that can be read.
      */
-    public function store(UploadImageRequest $request, ImageKind $kind): RedirectResponse
+    public function update(UploadImageRequest $request, ImageKind $kind): RedirectResponse
     {
         try {
             $this->replace->handle(SignedInAccount::id($request), $kind, $request->contents());

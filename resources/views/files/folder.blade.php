@@ -14,7 +14,7 @@
         @foreach ($view->contents->folders as $child)
             <li>
                 <span aria-hidden="true">📁</span> <a href="{{ route('files.folder', $child->id->value) }}">{{ $child->name->value }}</a>
-                · <a href="{{ route('files.folders.download', $child->id->value) }}">{{ __('files.actions.zip') }}</a>
+                · <a href="{{ route('files.folders.archive', $child->id->value) }}">{{ __('files.actions.zip') }}</a>
                 <form method="POST" action="{{ route('files.folders.destroy', $child->id->value) }}" style="display: inline">
                     @csrf
                     @method('DELETE')
@@ -24,7 +24,7 @@
         @endforeach
         @foreach ($view->contents->files as $file)
             <li>
-                <a href="{{ route('files.download', $file->id->value) }}">{{ $file->entry->name->value }}</a>
+                <a href="{{ route('files.content', $file->id->value) }}">{{ $file->entry->name->value }}</a>
                 · <a href="{{ route('files.show', $file->id->value) }}">{{ __('files.actions.properties') }}</a>
                 <form method="POST" action="{{ route('files.destroy', $file->id->value) }}" style="display: inline">
                     @csrf

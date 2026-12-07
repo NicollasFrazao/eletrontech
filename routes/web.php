@@ -42,15 +42,18 @@ Route::get('/tools/calculators', [CalculatorController::class, 'index'])->name('
 Route::get('/tools/calculators/{calculator}', [CalculatorController::class, 'show'])->name('tools.calculators.show');
 
 Route::middleware(['auth', 'verified'])->group(function (): void {
-    Route::post('/tools/unit-converter', [UnitConverterController::class, 'convert'])
+    // A computation is named by its result (api-conventions, "Actions without verbs"): it stores nothing and
+    // answers 200 with the page.
+    Route::post('/tools/unit-converter/conversions', [UnitConverterController::class, 'convert'])
         ->middleware('can:'.LicensingServiceProvider::USE_TOOL.",'".UnitConverterController::TOOL."'")
-        ->name('tools.unit-converter.convert');
-    Route::post('/tools/calculators/{calculator}', [CalculatorController::class, 'calculate'])
+        ->name('tools.unit-converter.conversions.store');
+    Route::post('/tools/calculators/{calculator}/results', [CalculatorController::class, 'calculate'])
         ->middleware('can:'.LicensingServiceProvider::USE_TOOL.',calculator')
-        ->name('tools.calculators.calculate');
+        ->name('tools.calculators.results.store');
 });
 
-// Accounts (E4): sign-up, sign-in, email confirmation, password recovery and the profile.
+// Accounts (E4): sign-up, sign-in, email confirmation, password recovery and the profile. The authentication routes
+// keep the paths Laravel names them by (ADR 0015).
 Route::middleware('guest')->group(function (): void {
     Route::get('/register', [RegistrationController::class, 'create'])->name('register');
     Route::post('/register', [RegistrationController::class, 'store'])->middleware('throttle:6,1');
@@ -82,10 +85,10 @@ Route::middleware(['auth', 'verified'])->prefix('profile')->group(function (): v
     Route::put('/details', [ProfileController::class, 'updateDetails'])->name('profile.details');
     Route::put('/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
     Route::put('/preferences', [ProfileController::class, 'updatePreferences'])->name('profile.preferences');
-    Route::post('/deactivate', [ProfileController::class, 'deactivate'])->name('profile.deactivate');
-    Route::post('/images/{kind}', [ProfileImageController::class, 'store'])
+    Route::delete('/', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::put('/images/{kind}', [ProfileImageController::class, 'update'])
         ->middleware('throttle:12,1')
-        ->name('profile.images.store');
+        ->name('profile.images.update');
     Route::get('/images/{kind}', [ProfileImageController::class, 'show'])->name('profile.images.show');
 });
 
@@ -100,26 +103,24 @@ Route::middleware(['auth', 'verified'])->group(function (): void {
 
 // Events and the file manager (E7): each person's own; another person's are not found.
 Route::middleware(['auth', 'verified'])->group(function (): void {
-    Route::get('/agenda', [EventController::class, 'index'])->name('agenda');
+    // The collection is the events; `?format=pdf|txt` downloads them as a document.
+    Route::permanentRedirect('/agenda', '/agenda/events');
+    Route::get('/agenda/events', [EventController::class, 'index'])->middleware('throttle:60,1')->name('agenda.events.index');
     Route::post('/agenda/events', [EventController::class, 'store'])->name('agenda.events.store');
     Route::get('/agenda/events/{event}/edit', [EventController::class, 'edit'])->whereNumber('event')->name('agenda.events.edit');
     Route::put('/agenda/events/{event}', [EventController::class, 'update'])->whereNumber('event')->name('agenda.events.update');
     Route::delete('/agenda/events/{event}', [EventController::class, 'destroy'])->whereNumber('event')->name('agenda.events.destroy');
-    Route::post('/agenda/export/{format}', [EventController::class, 'export'])
-        ->whereIn('format', ['pdf', 'txt'])
-        ->middleware('throttle:6,1')
-        ->name('agenda.export');
 
     Route::get('/files', [FolderController::class, 'show'])->name('files.root');
     Route::get('/files/folders/{folder}', [FolderController::class, 'show'])->whereNumber('folder')->name('files.folder');
     Route::post('/files/folders', [FolderController::class, 'store'])->name('files.folders.store');
-    Route::get('/files/folders/{folder}/download', [FolderController::class, 'download'])
+    Route::get('/files/folders/{folder}/archive', [FolderController::class, 'archive'])
         ->whereNumber('folder')
-        ->name('files.folders.download');
+        ->name('files.folders.archive');
     Route::delete('/files/folders/{folder}', [FolderController::class, 'destroy'])->whereNumber('folder')->name('files.folders.destroy');
     Route::post('/files', [FileController::class, 'store'])->middleware('throttle:30,1')->name('files.store');
     Route::get('/files/{file}', [FileController::class, 'show'])->whereNumber('file')->name('files.show');
-    Route::get('/files/{file}/download', [FileController::class, 'download'])->whereNumber('file')->name('files.download');
+    Route::get('/files/{file}/content', [FileController::class, 'content'])->whereNumber('file')->name('files.content');
     Route::delete('/files/{file}', [FileController::class, 'destroy'])->whereNumber('file')->name('files.destroy');
 });
 

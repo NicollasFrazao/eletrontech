@@ -203,6 +203,7 @@ The pull request that changes the code updates the documents it makes stale, in 
 | An epic of the roadmap started or finished | [project-overview.md](project-overview.md) |
 | A gap left open on purpose | [tech-debt.md](tech-debt.md), with the issue that closes it |
 | A decision that is expensive to reverse | a new record in [adr/](adr/README.md), from [its template](adr/TEMPLATE.md) |
+| A new or changed route | the route map in [architecture.md](architecture.md#routes); an exception to [api-conventions.md](api-conventions.md) needs an ADR |
 | A new guide, agent or skill | its line in the [index](README.md), then `php artisan context:export` |
 
 ## Context base

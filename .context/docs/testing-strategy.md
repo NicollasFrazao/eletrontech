@@ -87,6 +87,10 @@ a service. Unit tests never touch the database.
   out of the keyboard's reach (no link without `href`, no `onclick`, no positive `tabindex`); a refused
   field over HTTP is marked `aria-invalid`; and each page shell's colours meet WCAG AA (4.5:1 for text,
   3:1 for the focus ring), computed in the test.
+- `tests/Feature/RouteConventionsTest.php` — the routes of [api-conventions.md](api-conventions.md)
+  (ADR 0015): each route of issue #111 answers at its new address, and its old one answers 404 (405 where
+  the path keeps a `GET`); every form's redirect is a 303, accepted or refused, and a redirect after a
+  `GET` stays a 302.
 - `tests/Feature/ContextCommandsTest.php` — `context:export` and `context:check` on a temporary
   directory: export, drift report, missing surface, missing index.
 - `tests/Unit/CodingStandardTest.php` — the local sniffs on the fixtures in `phpcs/tests/fixtures/`.
@@ -142,12 +146,12 @@ a service. Unit tests never touch the database.
   every refused type (including a script named `.pdf` and a page named `.txt`), the limits, the event's
   fields. `tests/Unit/Application/Files/` and `Agenda/` — the use cases on the in-memory adapters of
   `tests/Support/Files/` and `Agenda/`: another person's file or folder is not found, a refused file
-  leaves no content behind, a zip holds the tree, an export lands in "Events", a file or folder
+  leaves no content behind, a zip holds the tree, an export is a download that stores nothing, a file or folder
   download is recorded in the activity log.
 - `tests/Feature/Files/`, `tests/Feature/Agenda/` — over HTTP on MySQL with a fake disk: uploads under
   random keys, downloads as attachments with `nosniff`, every refused type, a path sent as a file name,
   every route on another person's file, folder or event answering 404, nested folders zipped and
-  deleted with their contents, the quota, and the PDF and TXT exports.
+  deleted with their contents, the quota, and the PDF and TXT downloads of the events (`GET /agenda/events?format=`).
 - `tests/Unit/Application/Administration/` — the panel's access rule and the administrator's actions
   on an account (deactivate without the password, keep the deadline of one deactivated already,
   reactivate, close with its pictures deleted, refuse one's own account, a closed or unknown account

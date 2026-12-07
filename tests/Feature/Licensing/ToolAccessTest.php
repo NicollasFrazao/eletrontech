@@ -16,9 +16,10 @@ uses(RefreshDatabase::class);
 it('lets a new account use the tools of the free package, and records each use', function (): void {
     $user = SignedUp::verified();
 
-    $this->actingAs($user)->postJson('/tools/calculators/basic-calculator', ['expression' => '1 + 1'])->assertOk();
-    $this->actingAs($user)->postJson('/tools/unit-converter', ['value' => '1', 'from' => 'kilowatt', 'to' => 'watt'])->assertOk();
-    $this->actingAs($user)->postJson('/tools/calculators/ohms-law', ['voltage' => '10', 'current' => '2'])->assertOk();
+    $this->actingAs($user)->postJson('/tools/calculators/basic-calculator/results', ['expression' => '1 + 1'])->assertOk();
+    $this->actingAs($user)->postJson('/tools/unit-converter/conversions', ['value' => '1', 'from' => 'kilowatt', 'to' => 'watt'])
+        ->assertOk();
+    $this->actingAs($user)->postJson('/tools/calculators/ohms-law/results', ['voltage' => '10', 'current' => '2'])->assertOk();
 
     expect(ToolUseRecord::query()->where('user_id', $user->id)->orderBy('id')->pluck('tool_id')->all())
         ->toBe(['basic-calculator', 'unit-converter', 'ohms-law']);
@@ -27,7 +28,7 @@ it('lets a new account use the tools of the free package, and records each use',
 it('refuses a tool the package does not cover, and records nothing', function (): void {
     $user = SignedUp::verified();
 
-    $this->actingAs($user)->postJson('/tools/calculators/breaker-and-wiring', [])
+    $this->actingAs($user)->postJson('/tools/calculators/breaker-and-wiring/results', [])
         ->assertForbidden()
         ->assertJson(['message' => 'Your licence does not cover this tool, or it has ended.']);
 
@@ -39,15 +40,16 @@ it('refuses every tool once the licence has ended', function (): void {
 
     $this->travel(7)->days();
 
-    $this->actingAs($user)->postJson('/tools/calculators/basic-calculator', ['expression' => '1 + 1'])->assertForbidden();
-    $this->actingAs($user)->postJson('/tools/unit-converter', ['value' => '1', 'from' => 'kilowatt', 'to' => 'watt'])->assertForbidden();
+    $this->actingAs($user)->postJson('/tools/calculators/basic-calculator/results', ['expression' => '1 + 1'])->assertForbidden();
+    $this->actingAs($user)->postJson('/tools/unit-converter/conversions', ['value' => '1', 'from' => 'kilowatt', 'to' => 'watt'])
+        ->assertForbidden();
 });
 
 it('refuses an account without a licence, as one from before E5', function (): void {
     $user = SignedUp::verified();
     LicenceRecord::query()->whereKey($user->id)->delete();
 
-    $this->actingAs($user)->postJson('/tools/calculators/basic-calculator', ['expression' => '1 + 1'])->assertForbidden();
+    $this->actingAs($user)->postJson('/tools/calculators/basic-calculator/results', ['expression' => '1 + 1'])->assertForbidden();
 });
 
 it("opens a bought package's tools with the everyday ones, and keeps the rest closed", function (): void {
@@ -55,22 +57,22 @@ it("opens a bought package's tools with the everyday ones, and keeps the rest cl
     Licensed::buy($user, Licensed::packageId('Tester'), 7);
 
     // Past the gate, an empty form is a validation error rather than a refusal.
-    $this->actingAs($user)->postJson('/tools/calculators/resistor-colour-code', [])->assertUnprocessable();
-    $this->actingAs($user)->postJson('/tools/calculators/basic-calculator', ['expression' => '1 + 1'])->assertOk();
-    $this->actingAs($user)->postJson('/tools/calculators/outlet-count', [])->assertForbidden();
+    $this->actingAs($user)->postJson('/tools/calculators/resistor-colour-code/results', [])->assertUnprocessable();
+    $this->actingAs($user)->postJson('/tools/calculators/basic-calculator/results', ['expression' => '1 + 1'])->assertOk();
+    $this->actingAs($user)->postJson('/tools/calculators/outlet-count/results', [])->assertForbidden();
 });
 
 it('answers not found for a tool that does not exist, and for a tool that is not a calculator', function (): void {
     $user = Licensed::golden();
 
-    $this->actingAs($user)->postJson('/tools/calculators/time-machine', [])->assertNotFound();
-    $this->actingAs($user)->postJson('/tools/calculators/unit-converter', [])->assertNotFound();
+    $this->actingAs($user)->postJson('/tools/calculators/time-machine/results', [])->assertNotFound();
+    $this->actingAs($user)->postJson('/tools/calculators/unit-converter/results', [])->assertNotFound();
 });
 
 it('sends a guest to sign in and an unconfirmed account to confirm its email', function (): void {
-    $this->post('/tools/calculators/basic-calculator', ['expression' => '1 + 1'])->assertRedirect('/login');
+    $this->post('/tools/calculators/basic-calculator/results', ['expression' => '1 + 1'])->assertRedirect('/login');
 
-    $this->actingAs(SignedUp::unverified())->post('/tools/calculators/basic-calculator', ['expression' => '1 + 1'])
+    $this->actingAs(SignedUp::unverified())->post('/tools/calculators/basic-calculator/results', ['expression' => '1 + 1'])
         ->assertRedirect('/email/verify');
 });
 

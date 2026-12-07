@@ -5,6 +5,6 @@
         <dt>{{ __('files.properties.size') }}</dt><dd>{{ __('files.properties.bytes', ['bytes' => number_format($file->size)]) }}</dd>
         <dt>{{ __('files.properties.created') }}</dt><dd>{{ $file->createdAt->format('Y-m-d H:i') }}</dd>
     </dl>
-    <p><a href="{{ route('files.download', $file->id->value) }}">{{ __('files.actions.download') }}</a></p>
+    <p><a href="{{ route('files.content', $file->id->value) }}">{{ __('files.actions.download') }}</a></p>
     <p><a href="{{ $file->entry->folder === null ? route('files.root') : route('files.folder', $file->entry->folder->value) }}">{{ __('files.title') }}</a></p>
 </x-layouts.account>

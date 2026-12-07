@@ -87,7 +87,6 @@ final class FilesServiceProvider extends ServiceProvider
         $this->app->bind(ExportEvents::class, static fn (Application $app): ExportEvents => new ExportEvents(
             $app->make(EventRepository::class),
             $app->make(EventDocument::class),
-            $app->make(FileWriter::class),
             $app->make(Clock::class),
         ));
     }

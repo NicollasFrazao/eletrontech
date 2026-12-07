@@ -1,5 +1,5 @@
 <x-layouts.account :title="__('agenda.title')">
-    <form method="GET" action="{{ route('agenda') }}" role="search">
+    <form method="GET" action="{{ route('agenda.events.index') }}" role="search">
         <label for="search">{{ __('agenda.search') }}</label>
         <input id="search" name="search" type="search" value="{{ $search }}">
         <button type="submit">{{ __('agenda.actions.search') }}</button>
@@ -10,8 +10,8 @@
     @else
         <h2>{{ $month->format('F Y') }}</h2>
         <p>
-            <a href="{{ route('agenda', ['month' => $previous]) }}">{{ __('agenda.actions.previous') }}</a>
-            · <a href="{{ route('agenda', ['month' => $next]) }}">{{ __('agenda.actions.next') }}</a>
+            <a href="{{ route('agenda.events.index', ['month' => $previous]) }}">{{ __('agenda.actions.previous') }}</a>
+            · <a href="{{ route('agenda.events.index', ['month' => $next]) }}">{{ __('agenda.actions.next') }}</a>
         </p>
     @endif
 
@@ -43,13 +43,7 @@
     </section>
     <section>
         @foreach (['pdf' => 'export_pdf', 'txt' => 'export_txt'] as $format => $label)
-            <form method="POST" action="{{ route('agenda.export', $format) }}" style="display: inline">
-                @csrf
-                <button type="submit">{{ __('agenda.actions.'.$label) }}</button>
-            </form>
+            <a href="{{ route('agenda.events.index', ['format' => $format]) }}" download>{{ __('agenda.actions.'.$label) }}</a>
         @endforeach
-        @error('export')
-            <p class="error" role="alert">{{ $message }}</p>
-        @enderror
     </section>
 </x-layouts.account>

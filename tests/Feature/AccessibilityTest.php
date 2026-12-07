@@ -156,7 +156,7 @@ it('labels every field, ties every error to its field and keeps every action on 
     'package' => [fn (): string => '/shop/packages/'.Licensed::packageId('Light'), true],
     'custom package' => [fn (): string => '/shop/custom', true],
     'licence' => [fn (): string => '/licence', true],
-    'agenda' => [fn (): string => '/agenda', true],
+    'agenda' => [fn (): string => '/agenda/events', true],
     'file manager' => [fn (): string => '/files', true],
     'feedback' => [fn (): string => '/feedback', true],
     'projects' => [fn (): string => '/projects', true],
@@ -179,7 +179,7 @@ it('ties a refused value of the unit converter to its field', function (): void 
     $this->actingAs(Licensed::golden())
         ->from('/tools/unit-converter')
         ->followingRedirects()
-        ->post('/tools/unit-converter', ['value' => '1', 'from' => 'volt', 'to' => 'metre'])
+        ->post('/tools/unit-converter/conversions', ['value' => '1', 'from' => 'volt', 'to' => 'metre'])
         ->assertOk()
         ->assertSee('aria-invalid="true" aria-describedby="to-error"', false)
         ->assertSee('<p class="error" id="to-error">Both units must measure the same quantity.</p>', false);

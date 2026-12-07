@@ -80,7 +80,7 @@ final readonly class FolderController
      * @throws AuthenticationException When nobody is signed in.
      * @throws NotFoundHttpException When the folder is not the person's, or a file's content is gone.
      */
-    public function download(Request $request, int $folder): Response
+    public function archive(Request $request, int $folder): Response
     {
         try {
             return Attachment::of($this->download->handle(SignedInAccount::id($request), $folder));

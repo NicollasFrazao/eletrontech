@@ -16,7 +16,7 @@ it('sends a guest to the sign-in page', function (string $method, string $uri): 
     ['PUT', '/profile/details'],
     ['PUT', '/profile/password'],
     ['PUT', '/profile/preferences'],
-    ['POST', '/profile/deactivate'],
+    ['DELETE', '/profile'],
     ['GET', '/profile/images/photo'],
 ]);
 
@@ -85,9 +85,9 @@ it('saves the night mode and the tutorial toggle, an unticked box meaning off', 
 it('deactivates the account with the password and signs out', function (): void {
     $user = SignedUp::verified();
 
-    $this->actingAs($user)->post('/profile/deactivate', ['deactivation_password' => 'wrong horse'])
+    $this->actingAs($user)->delete('/profile', ['deactivation_password' => 'wrong horse'])
         ->assertSessionHasErrors(['deactivation_password' => 'The password is wrong.']);
-    $this->post('/profile/deactivate', ['deactivation_password' => 'correct horse'])->assertRedirect('/');
+    $this->delete('/profile', ['deactivation_password' => 'correct horse'])->assertRedirect('/');
 
     $this->assertGuest();
     expect($user->refresh()->reactivation_deadline?->toDateString())->toBe(now()->addDays(30)->toDateString());
