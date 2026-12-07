@@ -185,6 +185,10 @@ a service. Unit tests never touch the database.
   refused value on its field with nothing kept; and the panel's list: newest first with author, date and
   subject, searched by text and filtered by subject over Livewire, refused to a member, a guest sent to
   sign in, and no page to write a message.
+- `tests/Feature/About/AboutPageTest.php` — the About page (E9, #113): its text for a guest and for a
+  signed-in person, the version read from the configuration (a test changes it and sees the page change),
+  the copyright span ending at the current year, the footer link on every page shell with its 44 px
+  touch target, the headings in order, and the `X-Offline-Cache` mark for a guest only.
 - `tests/Feature/InstallableApp/InstallableAppTest.php` — the installable app (E9, #101): the manifest
   (its fields, `application/manifest+json`, each icon a PNG of the size it states), the manifest, icons
   and service-worker script linked from the home page, the converter and the account layout, the

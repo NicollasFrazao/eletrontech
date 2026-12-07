@@ -9,6 +9,7 @@
         body { margin: 0; font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; }
         body.night { background: #0f172a; color: #e2e8f0; }
         main { max-width: 40rem; margin: 0 auto; padding: 3rem 1rem; }
+        footer { max-width: 40rem; margin: 0 auto; padding: 0 1rem 2rem; }
         /*
          * Accessibility (E9, #64): text and links meet WCAG AA (4.5:1) in both modes, and every link, button and
          * field shows a 3 px focus ring when reached with the keyboard (3:1 against the background).
@@ -38,7 +39,7 @@
             input, select, textarea, button { box-sizing: border-box; display: block; width: 100%; max-width: none; min-height: 44px; font: inherit; }
             input[type=checkbox] { display: inline-block; width: 1.5rem; min-height: 1.5rem; height: 1.5rem; margin: 0; flex: none; }
             label:has(> input[type=checkbox]) { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
-            main a { display: inline-flex; align-items: center; min-height: 44px; }
+            main a, footer a { display: inline-flex; align-items: center; min-height: 44px; }
         }
     </style>
 </head>
@@ -50,5 +51,6 @@
         @endif
         {{ $slot }}
     </main>
+    <x-site-footer />
 </body>
 </html>

@@ -38,7 +38,7 @@ response belongs to someone has to be decided on the server.
     deletes the others.
 - **The server decides what may be kept.** `Http\Middleware\MarkOfflineCacheable`, first in the `web`
   group so it sees every cookie the response sets, adds `X-Offline-Cache: store` to a response only
-  when it is a GET of one of the public pages (`home`, `offline`, `tools.unit-converter`,
+  when it is a GET of one of the public pages (`home`, `about` since #113, `offline`, `tools.unit-converter`,
   `tools.calculators`, `tools.calculators.show`), read by a guest, answered 200, and setting no cookie
   but the session and `XSRF-TOKEN` ones every web response sets. The worker keeps a page only with that
   header and never a redirected one. A page rendered for a signed-in person, a page behind `auth`, a

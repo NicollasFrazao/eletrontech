@@ -78,6 +78,7 @@ it('lets the service worker keep the public pages a guest opens', function (stri
         ->assertHeader(MarkOfflineCacheable::HEADER, MarkOfflineCacheable::STORE);
 })->with([
     'the home page' => '/',
+    'the About page' => '/about',
     'the unit converter' => '/tools/unit-converter',
     'the calculator list' => '/tools/calculators',
     'a calculator page' => '/tools/calculators/ohms-law',
