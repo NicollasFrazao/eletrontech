@@ -56,8 +56,10 @@ The 2015 code (tag `v1`) is kept for reference only. Never copy these patterns:
   the same owner; another person's project is not found, so no one learns which ids exist.
   The editor's JSON API (#104) and its pages (#119, the project list and the editor) are behind `auth` and
   `verified`: a guest is sent to the sign-in page, and another person's project answers 404, as a missing one
-  does. The list shows only the person's own projects, and the editor's script reads the project only through
-  the API, with the session's cookie, so it sees nothing the API would refuse.
+  does. The list shows only the person's own projects, and the editor's script reads and changes the project
+  only through the API, with the session's cookie and the CSRF token of the page's `csrf-token` meta tag, so it
+  sees and does nothing the API would refuse. The script writes the API's words with `textContent`, never as
+  HTML.
 - PDFs are made by `Infrastructure\Reports\PdfRenderer` only, with Dompdf's remote files and inline
   PHP turned off, so a name or a title typed by a person cannot make it fetch a URL or run code.
 - The admin panel's PDF reports (#59) leave out the CPF and the phone: a file that leaves the panel

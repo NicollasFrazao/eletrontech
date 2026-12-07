@@ -225,7 +225,9 @@ a service. Unit tests never touch the database.
   each linked to its editor, or a line saying there are none; the list linked from the home page; a project
   created with its dimensions and its editor opened; a refused name or dimension shown on its field with the
   typed values kept and nothing stored; the editor of the house with the API's address, its legend and its
-  text outline in order; another person's project, a missing one and the id 0 answering 404. The pages are
+  text outline in order; the editing controls (#120) with the CSRF meta tag, the focusable canvas with its
+  label, the alert and selection regions, the undo, redo and remove buttons, the three forms with every field
+  labelled, the room lists, the keyboard shortcuts and the script's strings; another person's project, a missing one and the id 0 answering 404. The pages are
   rendered with `withoutVite()`, since CI does not build the editor's script; `AccessibilityTest` and
   `PhoneLayoutTest` include both pages the same way. The drawing itself is checked by hand in a browser.
 - `tests/Support/Results.php` reads a calculator's result by name: `exact()` (the fraction),

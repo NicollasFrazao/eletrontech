@@ -1,223 +1,229 @@
-// The floor-plan editor (E6, #119, ADR 0014). The saved project is the truth: the page reads it from the JSON
-// API and draws it whole, and draws it again whenever the space it has changes. Every measure arrives in
-// centimetres as text; the drawing scales the plan to the width of its box.
+// The floor-plan editor (E6, #119 and #120, ADR 0014). The saved project is the truth: the page reads it from the
+// JSON API and draws it whole. Every change (a form's addition, a drag, an arrow key, a removal, an undo or a redo)
+// is sent to the API, and then the project is read and drawn again, so a change the API refuses disappears from
+// the canvas and its rule is shown in the alert region.
 import Konva from 'konva';
-
-const MARGIN = 16;
-const MAX_HEIGHT_SHARE = 0.75;
-const WALL = '#0f172a';
-const ROOM_FILL = '#f1f5f9';
-const DOOR = '#b45309';
-const WINDOW = '#0369a1';
-const POINT = '#0f172a';
-const PAPER = '#ffffff';
-const LABEL_SIZE = 13;
-const LABEL_PADDING = 6;
-const SYMBOL_SIZE = 8;
-const DOOR_STROKE = 4;
-const WINDOW_STROKE = 6;
-const WINDOW_GLASS = 2;
-const QUARTER_TURN = 90;
-const HALF_TURN = 180;
+import { ApiError, projectApi } from './project-editor/api.js';
+import { opposite, send, withCurrentRoom } from './project-editor/changes.js';
+import { draw } from './project-editor/drawing.js';
+import { describe, elementsOf, nudged, removal, translated } from './project-editor/elements.js';
+import { createHistory } from './project-editor/history.js';
+import { listen } from './project-editor/keyboard.js';
 
 /**
- * The scale and offset that turn centimetres of the plan into pixels of a box of this width.
+ * The words of an API refusal: the rule of a 422, or the page's line for a 404 or a failed call.
  */
-function viewport(plan, boxWidth) {
-    const width = Number(plan.width);
-    const depth = Number(plan.depth);
-    const usable = Math.max(boxWidth - 2 * MARGIN, 1);
-    const scale = Math.min(usable / width, (window.innerHeight * MAX_HEIGHT_SHARE) / depth);
-
-    return {
-        scale,
-        width: width * scale + 2 * MARGIN,
-        height: depth * scale + 2 * MARGIN,
-        x: (centimetres) => MARGIN + Number(centimetres) * scale,
-        y: (centimetres) => MARGIN + Number(centimetres) * scale,
-    };
-}
-
-/**
- * The two ends of a frame on its wall, in centimetres of the plan; the offset runs from the wall's left or top end.
- */
-function frameEnds(room, frame) {
-    const left = Number(room.left);
-    const top = Number(room.top);
-    const start = Number(frame.offset);
-    const end = start + Number(frame.width);
-    const across = {
-        top: [left + start, top, left + end, top],
-        bottom: [left + start, top + Number(room.depth), left + end, top + Number(room.depth)],
-        left: [left, top + start, left, top + end],
-        right: [left + Number(room.width), top + start, left + Number(room.width), top + end],
-    };
-
-    return across[frame.wall];
-}
-
-/**
- * A door: a thick line on its wall, and its leaf with the arc it sweeps into the room. The hinge is at the wall's
- * left or top end for the top and left walls, so the leaf opens into the room, and at the other end otherwise.
- */
-function door(view, ends, wall) {
-    const [x1, y1, x2, y2] = [view.x(ends[0]), view.y(ends[1]), view.x(ends[2]), view.y(ends[3])];
-    const isHingedAtStart = wall === 'top' || wall === 'left';
-
-    return [
-        new Konva.Line({ points: [x1, y1, x2, y2], stroke: DOOR, strokeWidth: DOOR_STROKE }),
-        new Konva.Arc({
-            x: isHingedAtStart ? x1 : x2,
-            y: isHingedAtStart ? y1 : y2,
-            innerRadius: 0,
-            outerRadius: Math.hypot(x2 - x1, y2 - y1),
-            angle: QUARTER_TURN,
-            rotation: isHingedAtStart ? 0 : HALF_TURN,
-            stroke: DOOR,
-            strokeWidth: 1,
-        }),
-    ];
-}
-
-/**
- * A window: a thick line on its wall with a thin light line along it, the glass.
- */
-function windowFrame(view, ends) {
-    const points = [view.x(ends[0]), view.y(ends[1]), view.x(ends[2]), view.y(ends[3])];
-
-    return [
-        new Konva.Line({ points, stroke: WINDOW, strokeWidth: WINDOW_STROKE }),
-        new Konva.Line({ points, stroke: PAPER, strokeWidth: WINDOW_GLASS }),
-    ];
-}
-
-/**
- * The symbol of an electrical point, centred on it: a triangle for an outlet (filled for a specific-purpose one),
- * a filled circle for a switch, a circle with a cross for a light point.
- */
-function pointSymbol(kind, x, y) {
-    const size = SYMBOL_SIZE;
-    const triangle = (fill) => new Konva.RegularPolygon({ x, y, sides: 3, radius: size, fill, stroke: POINT, strokeWidth: 2 });
-    const symbols = {
-        general_purpose_outlet: () => [triangle(PAPER)],
-        specific_purpose_outlet: () => [triangle(POINT)],
-        switch: () => [new Konva.Circle({ x, y, radius: size * 0.75, fill: POINT })],
-        light_point: () => [
-            new Konva.Circle({ x, y, radius: size, fill: PAPER, stroke: POINT, strokeWidth: 2 }),
-            new Konva.Line({ points: [x - size * 0.6, y - size * 0.6, x + size * 0.6, y + size * 0.6], stroke: POINT, strokeWidth: 2 }),
-            new Konva.Line({ points: [x + size * 0.6, y - size * 0.6, x - size * 0.6, y + size * 0.6], stroke: POINT, strokeWidth: 2 }),
-        ],
-    };
-
-    return symbols[kind]();
-}
-
-/**
- * One room: its floor and walls, its name, its doors and windows, and its points.
- */
-function roomShapes(view, room) {
-    const shapes = [
-        new Konva.Rect({
-            x: view.x(room.left),
-            y: view.y(room.top),
-            width: Number(room.width) * view.scale,
-            height: Number(room.depth) * view.scale,
-            fill: ROOM_FILL,
-            stroke: WALL,
-            strokeWidth: 2,
-        }),
-        new Konva.Text({
-            x: view.x(room.left) + LABEL_PADDING,
-            y: view.y(room.top) + LABEL_PADDING,
-            width: Math.max(Number(room.width) * view.scale - 2 * LABEL_PADDING, 0),
-            text: room.name,
-            fontSize: LABEL_SIZE,
-            fill: WALL,
-            wrap: 'char',
-        }),
-    ];
-
-    for (const frame of room.frames) {
-        const ends = frameEnds(room, frame);
-        shapes.push(...(frame.kind === 'door' ? door(view, ends, frame.wall) : windowFrame(view, ends)));
+function refusal(error, text) {
+    if (error instanceof ApiError && error.reason === 'rule' && error.message !== '') {
+        return error.message;
     }
 
-    for (const point of room.points) {
-        const x = view.x(Number(room.left) + Number(point.from_left));
-        const y = view.y(Number(room.top) + Number(point.from_top));
-        shapes.push(...pointSymbol(point.kind, x, y));
-    }
-
-    return shapes;
+    return error instanceof ApiError && error.reason === 'not_found' ? text.not_found : text.failed;
 }
 
 /**
- * Draws the whole project in the box, replacing what was drawn before.
+ * Fills each room list of the forms with the plan's rooms, keeping the chosen one, and turns off a form that
+ * needs a room while there is none.
  */
-function draw(stage, box, project) {
-    const view = viewport(project.plan, box.clientWidth);
-    const layer = new Konva.Layer();
-
-    stage.size({ width: view.width, height: view.height });
-    layer.add(new Konva.Rect({ x: 0, y: 0, width: view.width, height: view.height, fill: PAPER }));
-    layer.add(new Konva.Rect({
-        x: view.x(0),
-        y: view.y(0),
-        width: Number(project.plan.width) * view.scale,
-        height: Number(project.plan.depth) * view.scale,
-        stroke: WALL,
-        strokeWidth: 1,
-        dash: [6, 4],
-    }));
-
-    for (const room of project.rooms) {
-        layer.add(...roomShapes(view, room));
+function fillRoomLists(page, project) {
+    for (const list of page.roomLists) {
+        const chosen = list.value;
+        list.replaceChildren(...project.rooms.map((room) => new Option(room.name, room.name)));
+        list.value = project.rooms.some((room) => room.name === chosen) ? chosen : (project.rooms[0]?.name ?? '');
+        list.form.querySelector('button').disabled = project.rooms.length === 0;
     }
-
-    stage.destroyChildren();
-    stage.add(layer);
 }
 
 /**
- * Reads the saved project from the editor's JSON API.
+ * Replaces the text outline with the one the server renders for the saved project, so it says what the canvas shows.
  */
-async function load(url) {
-    const response = await fetch(url, { headers: { Accept: 'application/json' }, credentials: 'same-origin' });
-
-    if (!response.ok) {
-        throw new Error(`The project answered ${response.status}.`);
-    }
-
-    return (await response.json()).data;
-}
-
-/**
- * Loads the project and draws it, then draws it again each time the box or the window changes size.
- */
-async function start(box, status) {
+async function refreshOutline(page) {
     try {
-        const project = await load(box.dataset.projectUrl);
-        const stage = new Konva.Stage({ container: box, width: box.clientWidth, height: 1 });
-        const sizeOf = () => `${box.clientWidth}x${window.innerHeight}`;
-        let drawnSize = sizeOf();
-        const redraw = () => {
-            if (sizeOf() !== drawnSize) {
-                drawnSize = sizeOf();
-                draw(stage, box, project);
-            }
-        };
+        const response = await fetch(window.location.href, { headers: { Accept: 'text/html' }, credentials: 'same-origin' });
+        const fresh = new DOMParser().parseFromString(await response.text(), 'text/html').getElementById('plan-outline');
 
-        draw(stage, box, project);
-        status.textContent = '';
-        new ResizeObserver(redraw).observe(box);
-        window.addEventListener('resize', redraw);
+        if (response.ok && fresh !== null) {
+            page.outline.replaceChildren(...fresh.childNodes);
+        }
     } catch {
-        status.textContent = box.dataset.loadFailed;
+        // The outline stays as it was; the canvas and the alert already say what happened.
     }
 }
 
-const plan = document.getElementById('plan');
+/**
+ * The change a form describes: a room, or a door, window or point in the chosen room.
+ */
+function formChange(form) {
+    const values = Object.fromEntries(new FormData(form));
+    const changes = {
+        room: () => ({
+            room: values.name,
+            element: { name: values.name, left: values.left, top: values.top, width: values.width, depth: values.depth, frames: [], points: [] },
+        }),
+        frame: () => ({ room: values.room, element: { kind: values.kind, wall: values.wall, offset: values.offset, width: values.width } }),
+        point: () => ({ room: values.room, element: { kind: values.kind, from_left: values.from_left, from_top: values.from_top } }),
+    };
 
-if (plan !== null) {
-    start(plan, document.getElementById('plan-status'));
+    return { action: 'add', target: form.dataset.adds, ...changes[form.dataset.adds]() };
+}
+
+/**
+ * The editor of one project: its state, the calls that change it, and the drawing that shows it.
+ */
+function createEditor(page, project) {
+    const api = projectApi(page.box.dataset.projectUrl);
+    const history = createHistory();
+    const stage = new Konva.Stage({ container: page.box, width: page.box.clientWidth, height: 1 });
+    const state = { project, selected: null, isBusy: false };
+    const items = () => elementsOf(state.project);
+    const selectedItem = () => items().find((item) => item.key === state.selected) ?? null;
+
+    const render = () => {
+        if (selectedItem() === null) {
+            state.selected = null;
+        }
+
+        draw(stage, page.box, state.project, editor);
+        fillRoomLists(page, state.project);
+        page.undo.disabled = !history.canUndo();
+        page.redo.disabled = !history.canRedo();
+        page.remove.disabled = state.selected === null;
+        page.selection.textContent = state.selected === null
+            ? page.text.nothing_selected
+            : translated(page.text.selected, { element: describe(selectedItem(), page.text) });
+    };
+
+    // Sends one piece of work, then reads the saved project and draws it, whether the API took the work or not.
+    const run = async (work, done) => {
+        if (state.isBusy) {
+            return;
+        }
+
+        state.isBusy = true;
+        page.alert.textContent = '';
+
+        try {
+            await work();
+            page.status.textContent = done;
+        } catch (error) {
+            page.alert.textContent = refusal(error, page.text);
+        }
+
+        try {
+            state.project = await api.load();
+            refreshOutline(page);
+        } catch (error) {
+            page.alert.textContent = refusal(error, page.text);
+        }
+
+        state.isBusy = false;
+        render();
+    };
+
+    const editor = {
+        keys: () => items().map((item) => item.key),
+        selected: () => state.selected,
+        select(key, redraw = true) {
+            state.selected = key;
+
+            if (redraw) {
+                render();
+            }
+        },
+        change: (change) => run(async () => {
+            const sent = withCurrentRoom(state.project, change);
+            await send(api, state.project, sent);
+            history.record(sent);
+        }, page.text.saved),
+        undo: () => history.canUndo() && run(async () => {
+            const sent = withCurrentRoom(state.project, opposite(history.nextUndo()));
+            await send(api, state.project, sent);
+            history.undid(opposite(sent));
+        }, page.text.undone),
+        redo: () => history.canRedo() && run(async () => {
+            const sent = withCurrentRoom(state.project, history.nextRedo());
+            await send(api, state.project, sent);
+            history.redid(sent);
+        }, page.text.redone),
+        nudge(across, down) {
+            const change = nudged(selectedItem(), across, down);
+
+            if (JSON.stringify(change.element) !== JSON.stringify(change.to)) {
+                editor.change(change);
+            }
+        },
+        remove() {
+            if (selectedItem() !== null) {
+                editor.change(removal(selectedItem()));
+            }
+        },
+        onSelect: (key, redraw) => editor.select(key, redraw),
+        onMove: (change) => editor.change(change),
+        render,
+    };
+
+    return editor;
+}
+
+/**
+ * Wires the buttons and forms to the editor, and draws again when the box or the window changes size.
+ */
+function wire(page, editor) {
+    page.undo.addEventListener('click', () => editor.undo());
+    page.redo.addEventListener('click', () => editor.redo());
+    page.remove.addEventListener('click', () => editor.remove());
+
+    for (const form of page.forms) {
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            editor.change(formChange(form));
+        });
+    }
+
+    const sizeOf = () => `${page.box.clientWidth}x${window.innerHeight}`;
+    let drawnSize = sizeOf();
+    const redraw = () => {
+        if (sizeOf() !== drawnSize) {
+            drawnSize = sizeOf();
+            editor.render();
+        }
+    };
+
+    new ResizeObserver(redraw).observe(page.box);
+    window.addEventListener('resize', redraw);
+    listen(page.box, editor);
+}
+
+/**
+ * Loads the project, draws it and makes the page edit it.
+ */
+async function start(page) {
+    try {
+        const project = await projectApi(page.box.dataset.projectUrl).load();
+        const editor = createEditor(page, project);
+
+        editor.render();
+        page.status.textContent = '';
+        wire(page, editor);
+    } catch {
+        page.status.textContent = page.box.dataset.loadFailed;
+    }
+}
+
+const box = document.getElementById('plan');
+
+if (box !== null) {
+    start({
+        box,
+        text: JSON.parse(document.getElementById('plan-text').textContent),
+        status: document.getElementById('plan-status'),
+        alert: document.getElementById('plan-alert'),
+        selection: document.getElementById('plan-selection'),
+        outline: document.getElementById('plan-outline'),
+        undo: document.getElementById('plan-undo'),
+        redo: document.getElementById('plan-redo'),
+        remove: document.getElementById('plan-remove'),
+        forms: document.querySelectorAll('form[data-adds]'),
+        roomLists: document.querySelectorAll('select[data-rooms]'),
+    });
 }

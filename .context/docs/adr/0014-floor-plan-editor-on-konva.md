@@ -2,7 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-12-07
-- Issues: #119 (E6, part of #105 and #9)
+- Issues: #119 and #120 (E6, part of #105 and #9)
 
 ## Context
 
@@ -30,9 +30,24 @@ them (#105). Until now the site had no runtime JavaScript library and no page lo
   changes.
 - **Undo is the opposite API change.** Undoing a change sends the change that reverses it (a removal for an
   addition, the old place for a move, an addition for a removal) through the same routes, so the domain
-  checks an undo like any other change and nothing is kept on the client but the list of opposites.
-- **Accessibility.** The canvas is `aria-hidden`; the page carries a legend of the symbols and an outline
-  of the plan in text, rendered on the server from the same `ProjectDocument`, for screen readers.
+  checks an undo like any other change and nothing is kept on the client but the list of opposites (#120):
+  - A change is plain data (add, move or remove of a room, frame or point). It names its room by name and its
+    frame or point by what it is (kind and place), never by position: removing renumbers a room's elements and
+    adding appends, so the position is found again in the project as last read, right before sending.
+  - Removing a room keeps the room as it is then, with its doors, windows and points; undoing it adds the room,
+    then each of them. If one is refused, the room is removed again, so a refused undo leaves no half room.
+  - A change moves between the undo and redo lists only once the API took it; a refused undo or redo is shown
+    and stays where it was. A new change ends what could be redone; the history keeps the last 50 changes and
+    lives only as long as the page.
+- **Editing (#120).** Forms beside the canvas add a room, a door or window, or a point. A room, frame or point
+  is dragged on the canvas; the drop is sent as a move (a room's footprint, a frame's nearest wall and offset,
+  a point's place), in whole centimetres. Every change sends the CSRF token of the page's meta tag.
+- **Accessibility.** The canvas is a focusable `application` region with a label: Tab and Shift+Tab walk its
+  elements and leave it past either end, the arrow keys move the selected one by 10 cm, Delete removes it,
+  Escape clears the selection, and Ctrl+Z, Ctrl+Shift+Z and Ctrl+Y undo and redo. The selection is announced
+  in a status region, refusals in an alert region, and every action has a labelled button. The page carries a
+  legend of the symbols, the list of shortcuts and an outline of the plan in text, rendered on the server from
+  the same `ProjectDocument` and fetched again after every change, so it says what the canvas shows.
 - **Http.** `ProjectPageController` serves `projects.index`, `projects.store` and `projects.editor`, behind
   `auth` and `verified`; the editor answers 404 for another person's project, as the API does.
 
