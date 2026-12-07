@@ -220,6 +220,14 @@ a service. Unit tests never touch the database.
   answering 422 with the rule on its field and changing nothing; a change of the wrong shape refused by its
   request; a room, frame or point the project lacks, and the id 0, answering 404; another account's project
   answering 404 on every route and left as it was; a guest sent to the login on every route.
+- `tests/Feature/Project/ProjectPagesTest.php` — the project list and the editor page (#119) on MySQL: a guest
+  sent to sign in and an unverified account to verification on both pages; only the owner's projects listed,
+  each linked to its editor, or a line saying there are none; the list linked from the home page; a project
+  created with its dimensions and its editor opened; a refused name or dimension shown on its field with the
+  typed values kept and nothing stored; the editor of the house with the API's address, its legend and its
+  text outline in order; another person's project, a missing one and the id 0 answering 404. The pages are
+  rendered with `withoutVite()`, since CI does not build the editor's script; `AccessibilityTest` and
+  `PhoneLayoutTest` include both pages the same way. The drawing itself is checked by hand in a browser.
 - `tests/Support/Results.php` reads a calculator's result by name: `exact()` (the fraction),
   `shown()` (12 significant digits), `unit()`.
 

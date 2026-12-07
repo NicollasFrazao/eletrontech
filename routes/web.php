@@ -16,6 +16,7 @@ use App\Http\Controllers\InstallableApp\ManifestController;
 use App\Http\Controllers\Project\FrameController;
 use App\Http\Controllers\Project\PointController;
 use App\Http\Controllers\Project\ProjectController;
+use App\Http\Controllers\Project\ProjectPageController;
 use App\Http\Controllers\Project\RoomController;
 use App\Http\Controllers\Shop\LicenceController;
 use App\Http\Controllers\Shop\PurchaseController;
@@ -126,6 +127,14 @@ Route::middleware(['auth', 'verified'])->group(function (): void {
 Route::middleware(['auth', 'verified'])->group(function (): void {
     Route::get('/feedback', [FeedbackController::class, 'create'])->name('feedback');
     Route::post('/feedback', [FeedbackController::class, 'store'])->middleware('throttle:6,1')->name('feedback.store');
+});
+
+// The floor-plan editor's pages (E6, #119): the person's projects with the form that creates one, and the editor
+// that draws a saved plan with Konva.js (ADR 0014). Another person's project is not found.
+Route::middleware(['auth', 'verified'])->prefix('/projects')->name('projects.')->group(function (): void {
+    Route::get('/', [ProjectPageController::class, 'index'])->name('index');
+    Route::post('/', [ProjectPageController::class, 'store'])->name('store');
+    Route::get('/{project}/editor', [ProjectPageController::class, 'editor'])->whereNumber('project')->name('editor');
 });
 
 // The floor-plan editor's JSON API (E6, #104): a project with every element, and one route per change. A change
