@@ -20,7 +20,7 @@ final readonly class EnergyTariff
     ) {}
 
     /**
-     * The tariff of a price per kilowatt-hour; null when the price is negative.
+     * Returns the tariff of a price per kilowatt-hour; null when the price is negative.
      */
     public static function tryOf(BigRational $pricePerKilowattHour): ?self
     {
@@ -28,7 +28,7 @@ final readonly class EnergyTariff
     }
 
     /**
-     * What an amount of energy costs at this tariff, exactly, in the tariff's currency.
+     * Tells what an amount of energy costs at this tariff, exactly, in the tariff's currency.
      */
     public function costOf(Energy $energy): BigRational
     {

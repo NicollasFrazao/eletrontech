@@ -10,7 +10,7 @@ namespace App\Domain\Account;
 final class AccountNotFound extends AccountError
 {
     /**
-     * The error for one id.
+     * Creates the error for one id.
      */
     public static function withId(AccountId $id): self
     {

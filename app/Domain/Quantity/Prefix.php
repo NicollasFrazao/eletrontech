@@ -22,7 +22,7 @@ enum Prefix: int
     case Giga = 9;
 
     /**
-     * The prefix as written before a unit name: "kilo" in "kilowatt"; empty for no prefix.
+     * Returns the prefix as written before a unit name: "kilo" in "kilowatt"; empty for no prefix.
      */
     public function word(): string
     {
@@ -40,7 +40,7 @@ enum Prefix: int
     }
 
     /**
-     * The prefix as written before a unit symbol: "k" in "kW"; empty for no prefix.
+     * Returns the prefix as written before a unit symbol: "k" in "kW"; empty for no prefix.
      */
     public function symbol(): string
     {

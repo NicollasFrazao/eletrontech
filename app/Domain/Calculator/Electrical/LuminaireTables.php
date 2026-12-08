@@ -59,7 +59,7 @@ final class LuminaireTables
     private const int PERCENT = 100;
 
     /**
-     * The utilisation factor, as a fraction, for a room index and the room's reflectances.
+     * Returns the utilisation factor, as a fraction, for a room index and the room's reflectances.
      */
     public static function utilisationFactor(BigRational $roomIndex, SurfaceReflectances $reflectances): BigRational
     {
@@ -80,7 +80,7 @@ final class LuminaireTables
     }
 
     /**
-     * The depreciation factor for the room's cleanliness and the maintenance interval.
+     * Returns the depreciation factor for the room's cleanliness and the maintenance interval.
      */
     public static function depreciationFactor(RoomCleanliness $cleanliness, MaintenanceInterval $interval): BigRational
     {

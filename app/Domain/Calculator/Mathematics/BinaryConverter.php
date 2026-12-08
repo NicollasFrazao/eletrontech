@@ -26,7 +26,7 @@ final readonly class BinaryConverter implements Calculator
     private const string BASE = 'base';
 
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -34,7 +34,7 @@ final readonly class BinaryConverter implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -42,7 +42,7 @@ final readonly class BinaryConverter implements Calculator
     }
 
     /**
-     * The number as typed and the base it is written in.
+     * Lists the inputs: the number as typed and the base it is written in.
      *
      * @return non-empty-list<InputField>
      */
@@ -55,7 +55,7 @@ final readonly class BinaryConverter implements Calculator
     }
 
     /**
-     * The number in binary, octal, decimal and hexadecimal (upper case), without leading zeros.
+     * Calculates the number in binary, octal, decimal and hexadecimal (upper case), without leading zeros.
      *
      * @throws InvalidInput When the number has a sign or a digit its base does not have.
      */

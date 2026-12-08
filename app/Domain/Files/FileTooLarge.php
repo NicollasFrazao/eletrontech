@@ -10,7 +10,7 @@ namespace App\Domain\Files;
 final class FileTooLarge extends FilesError
 {
     /**
-     * The error for the size.
+     * Creates the error for the size.
      */
     public static function of(int $size): self
     {

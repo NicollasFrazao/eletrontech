@@ -15,7 +15,7 @@ final class AlreadyRegistered extends AccountError
     }
 
     /**
-     * The error for the email.
+     * Creates the error for the email.
      */
     public static function email(): self
     {
@@ -23,7 +23,7 @@ final class AlreadyRegistered extends AccountError
     }
 
     /**
-     * The error for the CPF.
+     * Creates the error for the CPF.
      */
     public static function cpf(): self
     {

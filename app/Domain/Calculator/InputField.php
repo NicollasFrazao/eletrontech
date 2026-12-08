@@ -40,7 +40,7 @@ final readonly class InputField
     }
 
     /**
-     * A required quantity, read in the default unit unless the caller names another unit of its dimension.
+     * Returns a required quantity, read in the default unit unless the caller names another unit of its dimension.
      */
     public static function quantity(string $name, Unit $defaultUnit): self
     {
@@ -48,7 +48,7 @@ final readonly class InputField
     }
 
     /**
-     * A required pure number.
+     * Returns a required pure number.
      */
     public static function number(string $name): self
     {
@@ -56,7 +56,7 @@ final readonly class InputField
     }
 
     /**
-     * A required choice among the cases of a string-backed enum.
+     * Returns a required choice among the cases of a string-backed enum.
      *
      * @param  non-empty-list<BackedEnum>  $cases
      */
@@ -68,7 +68,7 @@ final readonly class InputField
     }
 
     /**
-     * A required text, handed to the calculator as typed; the calculator reads it.
+     * Returns a required text, handed to the calculator as typed; the calculator reads it.
      */
     public static function text(string $name): self
     {
@@ -76,7 +76,7 @@ final readonly class InputField
     }
 
     /**
-     * The same input, allowed to be left empty.
+     * Returns the same input, allowed to be left empty.
      */
     public function optional(): self
     {
@@ -84,7 +84,7 @@ final readonly class InputField
     }
 
     /**
-     * The kind of value the input takes.
+     * Returns the kind of value the input takes.
      */
     public function kind(): InputKind
     {

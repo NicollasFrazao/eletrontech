@@ -38,7 +38,7 @@ final readonly class BtuSizing implements Calculator
     private const int SHARE = 600;
 
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -46,7 +46,7 @@ final readonly class BtuSizing implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -54,7 +54,7 @@ final readonly class BtuSizing implements Calculator
     }
 
     /**
-     * The room's area, how many people use it and how many heat-giving appliances it has.
+     * Lists the inputs: the room's area, how many people use it and how many heat-giving appliances it has.
      *
      * @return non-empty-list<InputField>
      */
@@ -68,7 +68,7 @@ final readonly class BtuSizing implements Calculator
     }
 
     /**
-     * The cooling capacity in BTU/h, with each of its three shares as an intermediate.
+     * Calculates the cooling capacity in BTU/h, with each of its three shares as an intermediate.
      *
      * @throws InvalidInput When the area is not greater than zero or a count is not a whole number of at least 0.
      */

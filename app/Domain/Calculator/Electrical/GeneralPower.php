@@ -34,7 +34,7 @@ final readonly class GeneralPower implements Calculator
     private const string POWER_FACTOR = 'power_factor';
 
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -42,7 +42,7 @@ final readonly class GeneralPower implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -50,7 +50,7 @@ final readonly class GeneralPower implements Calculator
     }
 
     /**
-     * The supply system, the voltage across the load, its current and its power factor.
+     * Lists the inputs: the supply system, the voltage across the load, its current and its power factor.
      *
      * @return non-empty-list<InputField>
      */
@@ -65,7 +65,7 @@ final readonly class GeneralPower implements Calculator
     }
 
     /**
-     * Active, reactive and apparent power, with the factor of the supply system as the intermediate value.
+     * Calculates active, reactive and apparent power, with the factor of the supply system as the intermediate value.
      *
      * @throws InvalidInput
      */

@@ -27,7 +27,7 @@ enum ActivityType: string
     case FolderDownloaded = 'folder_downloaded';
 
     /**
-     * The action of replacing one of the two pictures.
+     * Returns the action of replacing one of the two pictures.
      */
     public static function imageReplaced(ImageKind $kind): self
     {

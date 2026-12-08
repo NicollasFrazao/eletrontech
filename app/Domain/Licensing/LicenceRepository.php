@@ -12,7 +12,7 @@ use App\Domain\Account\AccountId;
 interface LicenceRepository
 {
     /**
-     * The person's licence, running or ended; null when they never had one.
+     * Returns the person's licence, running or ended; null when they never had one.
      */
     public function forHolder(AccountId $holder): ?Licence;
 

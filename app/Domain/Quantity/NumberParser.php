@@ -20,7 +20,7 @@ final class NumberParser
     private const int MAX_DIGITS = 40;
 
     /**
-     * The exact value of the text; surrounding spaces are ignored.
+     * Returns the exact value of the text; surrounding spaces are ignored.
      *
      * @throws InvalidNumber
      */

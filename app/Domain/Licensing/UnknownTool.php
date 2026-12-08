@@ -10,7 +10,7 @@ namespace App\Domain\Licensing;
 final class UnknownTool extends LicensingError
 {
     /**
-     * The error for the identifier.
+     * Creates the error for the identifier.
      */
     public static function withId(string $id): self
     {

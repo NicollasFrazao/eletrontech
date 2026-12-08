@@ -11,7 +11,7 @@ namespace App\Domain\Account;
 final class InvalidCredentials extends AccountError
 {
     /**
-     * The error, without saying why.
+     * Creates the error, without saying why.
      */
     public static function create(): self
     {

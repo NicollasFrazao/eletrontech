@@ -10,14 +10,14 @@ namespace App\Domain\Licensing;
 interface ToolRepository
 {
     /**
-     * Every tool, by name.
+     * Returns every tool, by name.
      *
      * @return list<Tool>
      */
     public function all(): array;
 
     /**
-     * The tools with these identifiers, in the order given; unknown ones are left out.
+     * Returns the tools with these identifiers, in the order given; unknown ones are left out.
      *
      * @param  list<ToolId>  $ids
      *
@@ -26,7 +26,7 @@ interface ToolRepository
     public function named(array $ids): array;
 
     /**
-     * Whether a tool has the identifier.
+     * Tells whether a tool has the identifier.
      */
     public function exists(ToolId $id): bool;
 

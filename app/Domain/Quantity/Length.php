@@ -13,7 +13,7 @@ use Brick\Math\BigRational;
 final readonly class Length extends Quantity
 {
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -21,7 +21,7 @@ final readonly class Length extends Quantity
     }
 
     /**
-     * The length of a value in metres.
+     * Creates the length from a value in metres.
      */
     public static function fromMetres(BigNumber|int|string $metres): self
     {
@@ -29,7 +29,7 @@ final readonly class Length extends Quantity
     }
 
     /**
-     * The exact value in metres.
+     * Returns the exact value in metres.
      */
     public function toMetres(): BigRational
     {
@@ -37,7 +37,7 @@ final readonly class Length extends Quantity
     }
 
     /**
-     * The area of a rectangle with this length and a width.
+     * Returns the area of a rectangle with this length and a width.
      */
     public function timesLength(Length $width): Area
     {

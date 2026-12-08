@@ -16,7 +16,7 @@ enum Role: string
     case Administrator = 'administrator';
 
     /**
-     * Whether an account with this role and this access may enter the admin panel: an administrator
+     * Tells whether an account with this role and this access may enter the admin panel: an administrator
      * whose email is confirmed, so an address no one proved to own never opens it.
      */
     public function mayAdminister(Access $access): bool

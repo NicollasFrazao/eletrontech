@@ -19,7 +19,7 @@ use LogicException;
 final class FixedUnit
 {
     /**
-     * The unit made of a base unit and one of the prefixes it is offered with.
+     * Creates the unit made of a base unit and one of the prefixes it is offered with.
      */
     public static function of(BaseUnit $base, Prefix $prefix = Prefix::None): Unit
     {

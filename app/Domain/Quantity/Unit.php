@@ -18,7 +18,7 @@ final readonly class Unit
     ) {}
 
     /**
-     * The unit made of a base unit and one of the prefixes it is offered with.
+     * Creates the unit made of a base unit and one of the prefixes it is offered with.
      *
      * @throws UnknownUnit When the base unit is not offered with that prefix (a kilohectare, say).
      */
@@ -32,7 +32,7 @@ final readonly class Unit
     }
 
     /**
-     * Every unit the base unit is offered as, one per prefix, smallest first.
+     * Returns every unit the base unit is offered as, one per prefix, smallest first.
      *
      * @return non-empty-list<self>
      */
@@ -42,7 +42,7 @@ final readonly class Unit
     }
 
     /**
-     * The stable identifier of the unit, for forms and URLs: "kilowatt", "milliampere_hour".
+     * Returns the stable identifier of the unit, for forms and URLs: "kilowatt", "milliampere_hour".
      */
     public function id(): string
     {
@@ -50,7 +50,7 @@ final readonly class Unit
     }
 
     /**
-     * The unit's symbol with its prefix: "kW", "mAh", "µF".
+     * Returns the unit's symbol with its prefix: "kW", "mAh", "µF".
      */
     public function symbol(): string
     {
@@ -58,7 +58,7 @@ final readonly class Unit
     }
 
     /**
-     * The unit's English name with its prefix: "kilowatt", "milliampere-hour".
+     * Returns the unit's English name with its prefix: "kilowatt", "milliampere-hour".
      */
     public function name(): string
     {
@@ -66,7 +66,7 @@ final readonly class Unit
     }
 
     /**
-     * The quantity this unit measures.
+     * Returns the quantity this unit measures.
      */
     public function dimension(): Dimension
     {
@@ -74,7 +74,7 @@ final readonly class Unit
     }
 
     /**
-     * How many coherent SI units one of this unit is, exactly: 1000 for the kilowatt, 3.6 for the milliampere-hour.
+     * Tells how many coherent SI units one of this unit is, exactly: 1000 for the kilowatt, 3.6 for the milliampere-hour.
      */
     public function size(): BigRational
     {
@@ -91,7 +91,7 @@ final readonly class Unit
     }
 
     /**
-     * Whether both are the same unit.
+     * Tells whether both are the same unit.
      *
      * @api
      */

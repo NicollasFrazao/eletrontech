@@ -23,8 +23,8 @@ final readonly class Parallelogram implements PlaneFigure
     ) {}
 
     /**
-     * The parallelogram with these measures; null when the height is longer than the slanted side, which no
-     * parallelogram has (the height is at most the side, when the shape is a rectangle).
+     * Returns the parallelogram with these measures; null when the height is longer than the slanted side,
+     * which no parallelogram has (the height is at most the side, when the shape is a rectangle).
      */
     public static function tryOf(Length $base, Length $side, Length $height): ?self
     {
@@ -32,7 +32,7 @@ final readonly class Parallelogram implements PlaneFigure
     }
 
     /**
-     * The area, b × h.
+     * Returns the area, b × h.
      */
     public function area(): Area
     {
@@ -40,7 +40,7 @@ final readonly class Parallelogram implements PlaneFigure
     }
 
     /**
-     * The perimeter, 2 × (b + s).
+     * Returns the perimeter, 2 × (b + s).
      */
     public function perimeter(): Length
     {
@@ -48,7 +48,7 @@ final readonly class Parallelogram implements PlaneFigure
     }
 
     /**
-     * Nothing: the area and the perimeter are one step each.
+     * Returns nothing: the area and the perimeter are one step each.
      *
      * @return list<ResultValue>
      */

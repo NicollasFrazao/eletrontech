@@ -13,7 +13,7 @@ use Brick\Math\BigRational;
 final readonly class Duration extends Quantity
 {
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -21,7 +21,7 @@ final readonly class Duration extends Quantity
     }
 
     /**
-     * The duration of a value in seconds.
+     * Creates the duration from a value in seconds.
      */
     public static function fromSeconds(BigNumber|int|string $seconds): self
     {
@@ -29,7 +29,7 @@ final readonly class Duration extends Quantity
     }
 
     /**
-     * The exact value in seconds.
+     * Returns the exact value in seconds.
      */
     public function toSeconds(): BigRational
     {

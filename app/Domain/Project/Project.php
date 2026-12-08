@@ -38,7 +38,7 @@ final readonly class Project
     ) {}
 
     /**
-     * A new project with an empty plan.
+     * Creates a new project with an empty plan.
      *
      * @throws InvalidProjectData When the name is empty or longer than 100 characters.
      */
@@ -48,7 +48,7 @@ final readonly class Project
     }
 
     /**
-     * The project under another name.
+     * Returns the project under another name.
      *
      * @throws InvalidProjectData When the name is empty or longer than 100 characters.
      */
@@ -58,7 +58,7 @@ final readonly class Project
     }
 
     /**
-     * The project on a plan of another size, its rooms where they were.
+     * Returns the project on a plan of another size, its rooms where they were.
      *
      * @throws RoomOutsidePlan When a room would no longer lie inside the plan.
      */
@@ -74,7 +74,7 @@ final readonly class Project
     }
 
     /**
-     * The room with a name.
+     * Returns the room with a name.
      *
      * @throws RoomNotFound
      */
@@ -84,7 +84,7 @@ final readonly class Project
     }
 
     /**
-     * The project with one more room, with whatever frames and points it already has.
+     * Returns the project with one more room, with whatever frames and points it already has.
      *
      * @throws RoomNameTaken When another room has the name.
      * @throws RoomOutsidePlan When the room reaches beyond the plan.
@@ -104,7 +104,7 @@ final readonly class Project
     }
 
     /**
-     * The project with a room moved or resized to another footprint, its frames and points along with it.
+     * Returns the project with a room moved or resized to another footprint, its frames and points along with it.
      *
      * @throws RoomNotFound
      * @throws RoomOutsidePlan When the room would reach beyond the plan.
@@ -123,7 +123,7 @@ final readonly class Project
     }
 
     /**
-     * The project with a room under another name.
+     * Returns the project with a room under another name.
      *
      * @throws RoomNotFound
      * @throws InvalidProjectData When the new name is empty or longer than 50 characters.
@@ -144,7 +144,7 @@ final readonly class Project
     }
 
     /**
-     * The project without a room, its frames and points removed with it.
+     * Returns the project without a room, its frames and points removed with it.
      *
      * @throws RoomNotFound
      */
@@ -154,7 +154,7 @@ final readonly class Project
     }
 
     /**
-     * The project with a door or window on a wall of one of its rooms.
+     * Returns the project with a door or window on a wall of one of its rooms.
      *
      * @throws RoomNotFound
      * @throws FrameDoesNotFit When the frame starts before its wall or ends beyond it.
@@ -167,7 +167,7 @@ final readonly class Project
     }
 
     /**
-     * The project with an electrical point inside one of its rooms.
+     * Returns the project with an electrical point inside one of its rooms.
      *
      * @throws RoomNotFound
      * @throws PointOutsideRoom When the point lies outside the room.
@@ -180,7 +180,7 @@ final readonly class Project
     }
 
     /**
-     * The project with a door or window of a room moved to another place on the room's walls.
+     * Returns the project with a door or window of a room moved to another place on the room's walls.
      *
      * @throws RoomNotFound
      * @throws FrameNotFound When the room has no frame at the position.
@@ -194,7 +194,7 @@ final readonly class Project
     }
 
     /**
-     * The project without a door or window of a room.
+     * Returns the project without a door or window of a room.
      *
      * @throws RoomNotFound
      * @throws FrameNotFound When the room has no frame at the position.
@@ -207,7 +207,7 @@ final readonly class Project
     }
 
     /**
-     * The project with an electrical point of a room moved to another place inside it.
+     * Returns the project with an electrical point of a room moved to another place inside it.
      *
      * @throws RoomNotFound
      * @throws PointNotFound When the room has no point at the position.
@@ -221,7 +221,7 @@ final readonly class Project
     }
 
     /**
-     * The project without an electrical point of a room.
+     * Returns the project without an electrical point of a room.
      *
      * @throws RoomNotFound
      * @throws PointNotFound When the room has no point at the position.

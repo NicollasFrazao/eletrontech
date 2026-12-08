@@ -33,7 +33,7 @@ enum NumberBase: string
     private const int HEXADECIMAL_RADIX = 16;
 
     /**
-     * How many digits the base has: 2, 8, 10 or 16.
+     * Tells how many digits the base has: 2, 8, 10 or 16.
      *
      * @return 2|8|10|16
      */
@@ -48,7 +48,7 @@ enum NumberBase: string
     }
 
     /**
-     * Whether a text is a whole number written with this base's digits only, with no sign or separator.
+     * Tells whether a text is a whole number written with this base's digits only, with no sign or separator.
      *
      * @phpstan-assert-if-true non-empty-string $text
      */

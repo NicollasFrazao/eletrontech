@@ -13,7 +13,7 @@ use Brick\Math\BigRational;
 final readonly class Capacitance extends Quantity
 {
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -21,7 +21,7 @@ final readonly class Capacitance extends Quantity
     }
 
     /**
-     * The capacitance of a value in farads.
+     * Creates the capacitance from a value in farads.
      */
     public static function fromFarads(BigNumber|int|string $farads): self
     {
@@ -29,7 +29,7 @@ final readonly class Capacitance extends Quantity
     }
 
     /**
-     * The exact value in farads.
+     * Returns the exact value in farads.
      */
     public function toFarads(): BigRational
     {
@@ -37,7 +37,7 @@ final readonly class Capacitance extends Quantity
     }
 
     /**
-     * The charge this capacitance holds at a voltage (Q = C × V).
+     * Returns the charge this capacitance holds at a voltage (Q = C × V).
      *
      * @api
      */

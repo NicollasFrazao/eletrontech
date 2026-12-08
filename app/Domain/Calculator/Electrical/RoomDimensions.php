@@ -27,7 +27,7 @@ final readonly class RoomDimensions
     ) {}
 
     /**
-     * The two inputs a room's floor is read from, in metres by default.
+     * Returns the two inputs a room's floor is read from, in metres by default.
      *
      * @return non-empty-list<InputField>
      */
@@ -39,7 +39,7 @@ final readonly class RoomDimensions
     }
 
     /**
-     * The room's floor, read from its two inputs.
+     * Creates the room's floor, read from its two inputs.
      *
      * @throws InvalidInput
      */
@@ -52,7 +52,7 @@ final readonly class RoomDimensions
     }
 
     /**
-     * The floor area (length × width).
+     * Returns the floor area (length × width).
      */
     public function area(): Area
     {
@@ -60,7 +60,7 @@ final readonly class RoomDimensions
     }
 
     /**
-     * The sum of the length and the width, half the perimeter.
+     * Returns the sum of the length and the width, half the perimeter.
      */
     public function semiPerimeter(): Length
     {
@@ -68,7 +68,7 @@ final readonly class RoomDimensions
     }
 
     /**
-     * The perimeter, 2 × (length + width).
+     * Returns the perimeter, 2 × (length + width).
      */
     public function perimeter(): Length
     {

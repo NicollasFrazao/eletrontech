@@ -26,8 +26,8 @@ final readonly class Triangle implements PlaneFigure
     ) {}
 
     /**
-     * The triangle with these sides; null unless each side is shorter than the other two together (the triangle
-     * inequality), since otherwise the sides do not close into a triangle.
+     * Returns the triangle with these sides; null unless each side is shorter than the other two together (the
+     * triangle inequality), since otherwise the sides do not close into a triangle.
      */
     public static function tryOf(Length $first, Length $second, Length $third): ?self
     {
@@ -39,7 +39,7 @@ final readonly class Triangle implements PlaneFigure
     }
 
     /**
-     * The area, by Heron's formula.
+     * Returns the area, by Heron's formula.
      */
     public function area(): Area
     {
@@ -53,7 +53,7 @@ final readonly class Triangle implements PlaneFigure
     }
 
     /**
-     * The perimeter, a + b + c.
+     * Returns the perimeter, a + b + c.
      */
     public function perimeter(): Length
     {
@@ -61,7 +61,7 @@ final readonly class Triangle implements PlaneFigure
     }
 
     /**
-     * The semi-perimeter Heron's formula starts from.
+     * Returns the semi-perimeter Heron's formula starts from.
      *
      * @return list<ResultValue>
      */

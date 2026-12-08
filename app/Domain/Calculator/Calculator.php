@@ -16,17 +16,17 @@ use App\Domain\Quantity\QuantityError;
 interface Calculator
 {
     /**
-     * The tool's stable identifier, for URLs and forms: "electrical-capacitance", "outlet-count".
+     * Returns the tool's stable identifier, for URLs and forms: "electrical-capacitance", "outlet-count".
      */
     public function id(): string;
 
     /**
-     * The group the tool is listed under.
+     * Returns the group the tool is listed under.
      */
     public function group(): CalculatorGroup;
 
     /**
-     * The inputs the tool reads, in the order a form shows them.
+     * Lists the inputs the tool reads, in the order a form shows them.
      *
      * @return non-empty-list<InputField>
      */

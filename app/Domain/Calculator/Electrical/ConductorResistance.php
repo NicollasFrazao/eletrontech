@@ -37,7 +37,7 @@ final readonly class ConductorResistance implements Calculator
     private const string RESISTANCE = 'resistance';
 
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -45,7 +45,7 @@ final readonly class ConductorResistance implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -53,8 +53,8 @@ final readonly class ConductorResistance implements Calculator
     }
 
     /**
-     * Resistivity (in Ω·mm²/m, as electricians read it), length, cross-section and resistance; exactly one is
-     * left empty.
+     * Lists the inputs: resistivity (in Ω·mm²/m, as electricians read it), length, cross-section and
+     * resistance; exactly one is left empty.
      *
      * @return non-empty-list<InputField>
      */
@@ -69,7 +69,7 @@ final readonly class ConductorResistance implements Calculator
     }
 
     /**
-     * The four values, the one left empty calculated from the other three.
+     * Calculates the four values, the one left empty calculated from the other three.
      *
      * @throws InvalidInput When not exactly one value is empty, or one is not greater than zero.
      * @throws DivisionByZero

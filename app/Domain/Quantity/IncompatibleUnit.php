@@ -10,7 +10,7 @@ namespace App\Domain\Quantity;
 final class IncompatibleUnit extends QuantityError
 {
     /**
-     * The error for a unit that does not measure the expected dimension.
+     * Creates the error for a unit that does not measure the expected dimension.
      */
     public static function forDimension(Unit $unit, Dimension $expected): self
     {

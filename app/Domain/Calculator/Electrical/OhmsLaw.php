@@ -45,7 +45,7 @@ final readonly class OhmsLaw implements Calculator
     private const int GIVEN = 2;
 
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -53,7 +53,7 @@ final readonly class OhmsLaw implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -61,7 +61,7 @@ final readonly class OhmsLaw implements Calculator
     }
 
     /**
-     * Voltage, current, resistance and power; exactly two of them are left empty.
+     * Lists the inputs: voltage, current, resistance and power; exactly two of them are left empty.
      *
      * @return non-empty-list<InputField>
      */
@@ -76,7 +76,7 @@ final readonly class OhmsLaw implements Calculator
     }
 
     /**
-     * The four values, the two left empty calculated from the other two.
+     * Calculates the four values, the two left empty calculated from the other two.
      *
      * @throws InvalidInput When not exactly two values are given, or one is not greater than zero.
      * @throws DivisionByZero

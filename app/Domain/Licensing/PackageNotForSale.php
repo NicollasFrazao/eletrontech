@@ -11,7 +11,7 @@ namespace App\Domain\Licensing;
 final class PackageNotForSale extends LicensingError
 {
     /**
-     * The free package was chosen in the shop.
+     * Reports that the free package was chosen in the shop.
      */
     public static function free(PackageId $id): self
     {
@@ -19,7 +19,7 @@ final class PackageNotForSale extends LicensingError
     }
 
     /**
-     * A package other than the free one was given to a new account.
+     * Reports that a package other than the free one was given to a new account.
      */
     public static function notFree(PackageId $id): self
     {

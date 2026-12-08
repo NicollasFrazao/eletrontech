@@ -24,7 +24,7 @@ final class LightingLoad
     private const string STEP_LOAD_VOLT_AMPERES = '60';
 
     /**
-     * How many whole 4 m² steps the area has beyond the first 6 m²; zero for 6 m² or less.
+     * Tells how many whole 4 m² steps the area has beyond the first 6 m²; zero for 6 m² or less.
      */
     public static function additionalSteps(Area $area): BigInteger
     {
@@ -38,7 +38,7 @@ final class LightingLoad
     }
 
     /**
-     * The minimum lighting load for a floor area.
+     * Returns the minimum lighting load for a floor area.
      */
     public static function forArea(Area $area): ApparentPower
     {

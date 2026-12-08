@@ -24,7 +24,7 @@ final readonly class Density extends Quantity
     private const int HALF = 2;
 
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -32,7 +32,7 @@ final readonly class Density extends Quantity
     }
 
     /**
-     * The density of a value in kilograms per cubic metre.
+     * Creates the density from a value in kilograms per cubic metre.
      */
     public static function fromKilogramsPerCubicMetre(BigNumber|int|string $kilogramsPerCubicMetre): self
     {
@@ -40,8 +40,8 @@ final readonly class Density extends Quantity
     }
 
     /**
-     * The dynamic pressure of a fluid of this density moving at a velocity: its kinetic energy per unit of
-     * volume, q = ½ × ρ × v².
+     * Returns the dynamic pressure of a fluid of this density moving at a velocity: its kinetic energy per
+     * unit of volume, q = ½ × ρ × v².
      */
     public function dynamicPressureAt(Velocity $velocity): Pressure
     {
@@ -51,8 +51,8 @@ final readonly class Density extends Quantity
     }
 
     /**
-     * The pressure of a column of a fluid of this density as tall as a height, under standard gravity: its
-     * potential energy per unit of volume, p = ρ × g₀ × h.
+     * Returns the pressure of a column of a fluid of this density as tall as a height, under standard
+     * gravity: its potential energy per unit of volume, p = ρ × g₀ × h.
      */
     public function hydrostaticPressureAt(Length $height): Pressure
     {

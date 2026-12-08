@@ -10,7 +10,7 @@ namespace App\Domain\Project;
 final class PointOutsideRoom extends ProjectError
 {
     /**
-     * The error for the room the point was placed in.
+     * Creates the error for the room the point was placed in.
      */
     public static function in(string $room): self
     {

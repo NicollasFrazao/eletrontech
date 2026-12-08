@@ -26,7 +26,7 @@ final readonly class MaterialCount
     ) {}
 
     /**
-     * The count with the allowance typed in the "waste" input, or the usual 10% when it is left empty.
+     * Returns the count with the allowance typed in the "waste" input, or the usual 10% when it is left empty.
      *
      * @throws InvalidInput When the allowance is below 0% or above 100%.
      */
@@ -43,7 +43,7 @@ final readonly class MaterialCount
     }
 
     /**
-     * The whole number of pieces of a given area each that cover a surface, waste included.
+     * Returns the whole number of pieces of a given area each that cover a surface, waste included.
      *
      * @throws DivisionByZero
      */
@@ -53,7 +53,7 @@ final readonly class MaterialCount
     }
 
     /**
-     * The exact number of pieces with the allowance, before rounding up, and the allowance used.
+     * Returns the exact number of pieces with the allowance, before rounding up, and the allowance used.
      *
      * @return list<ResultValue>
      *

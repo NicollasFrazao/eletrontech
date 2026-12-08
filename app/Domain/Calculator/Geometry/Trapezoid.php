@@ -37,8 +37,8 @@ final readonly class Trapezoid implements PlaneFigure
     ) {}
 
     /**
-     * The trapezoid with these sides; null unless the major base is longer than the minor one and the legs close
-     * a triangle with their difference, which every trapezoid's sides do.
+     * Returns the trapezoid with these sides; null unless the major base is longer than the minor one and the
+     * legs close a triangle with their difference, which every trapezoid's sides do.
      */
     public static function tryOf(Length $majorBase, Length $minorBase, Length $firstLeg, Length $secondLeg): ?self
     {
@@ -54,7 +54,7 @@ final readonly class Trapezoid implements PlaneFigure
     }
 
     /**
-     * The area, (B + b) × h / 2.
+     * Returns the area, (B + b) × h / 2.
      */
     public function area(): Area
     {
@@ -62,7 +62,7 @@ final readonly class Trapezoid implements PlaneFigure
     }
 
     /**
-     * The perimeter, B + b + c + d.
+     * Returns the perimeter, B + b + c + d.
      */
     public function perimeter(): Length
     {
@@ -70,7 +70,7 @@ final readonly class Trapezoid implements PlaneFigure
     }
 
     /**
-     * The height.
+     * Returns the height.
      *
      * @return list<ResultValue>
      */

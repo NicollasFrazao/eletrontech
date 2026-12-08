@@ -14,9 +14,9 @@ enum Proportion: string
     case Inverse = 'inverse';
 
     /**
-     * The two pairs of values whose products are equal, by the names of the rule of three's inputs: first and
-     * second are one case, third and fourth the other. Direct: first × fourth = second × third. Inverse:
-     * first × second = third × fourth.
+     * Returns the two pairs of values whose products are equal, by the names of the rule of three's inputs:
+     * first and second are one case, third and fourth the other. Direct: first × fourth = second × third.
+     * Inverse: first × second = third × fourth.
      *
      * @return array{array{string, string}, array{string, string}}
      */

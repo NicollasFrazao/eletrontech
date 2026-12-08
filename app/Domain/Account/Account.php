@@ -31,7 +31,7 @@ final class Account
     ) {}
 
     /**
-     * The person the account belongs to.
+     * Returns the person the account belongs to.
      */
     public function details(): PersonalDetails
     {
@@ -39,7 +39,7 @@ final class Account
     }
 
     /**
-     * The email, password hash, confirmation and reactivation deadline.
+     * Returns the email, password hash, confirmation and reactivation deadline.
      */
     public function access(): Access
     {
@@ -47,7 +47,7 @@ final class Account
     }
 
     /**
-     * The preferences and the pictures.
+     * Returns the preferences and the pictures.
      */
     public function profile(): Profile
     {
@@ -104,7 +104,7 @@ final class Account
     }
 
     /**
-     * Whether the account is in use, that is not deactivated.
+     * Tells whether the account is in use, that is not deactivated.
      */
     public function isActive(): bool
     {
@@ -130,7 +130,7 @@ final class Account
     }
 
     /**
-     * Whether the account was deactivated and its deadline has passed, so it is to be closed.
+     * Tells whether the account was deactivated and its deadline has passed, so it is to be closed.
      */
     public function hasExpired(DateTimeImmutable $now): bool
     {

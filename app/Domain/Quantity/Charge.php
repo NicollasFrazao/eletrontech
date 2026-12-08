@@ -13,7 +13,7 @@ use Brick\Math\BigRational;
 final readonly class Charge extends Quantity
 {
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -21,7 +21,7 @@ final readonly class Charge extends Quantity
     }
 
     /**
-     * The charge of a value in coulombs.
+     * Creates the charge from a value in coulombs.
      */
     public static function fromCoulombs(BigNumber|int|string $coulombs): self
     {
@@ -29,7 +29,7 @@ final readonly class Charge extends Quantity
     }
 
     /**
-     * The exact value in coulombs.
+     * Returns the exact value in coulombs.
      *
      * @api
      */
@@ -39,7 +39,7 @@ final readonly class Charge extends Quantity
     }
 
     /**
-     * The capacitance that holds this charge at a voltage (C = Q / V).
+     * Returns the capacitance that holds this charge at a voltage (C = Q / V).
      *
      * @throws DivisionByZero
      */
@@ -49,7 +49,7 @@ final readonly class Charge extends Quantity
     }
 
     /**
-     * The voltage across a capacitance holding this charge (V = Q / C).
+     * Returns the voltage across a capacitance holding this charge (V = Q / C).
      *
      * @throws DivisionByZero
      *

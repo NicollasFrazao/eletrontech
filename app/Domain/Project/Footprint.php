@@ -25,7 +25,7 @@ final readonly class Footprint
     ) {}
 
     /**
-     * The rectangle with its top-left corner at (left, top) and the given width and depth.
+     * Creates the rectangle with its top-left corner at (left, top) and the given width and depth.
      *
      * @throws InvalidProjectData When the width or the depth is not greater than zero.
      */
@@ -43,7 +43,7 @@ final readonly class Footprint
     }
 
     /**
-     * The floor area (width × depth).
+     * Returns the floor area (width × depth).
      *
      * @api The project's summary and the outlet count of E6 (#9) read it.
      */
@@ -53,8 +53,8 @@ final readonly class Footprint
     }
 
     /**
-     * Whether both rectangles cover a common part of the plan; two rectangles that only share a wall or a
-     * corner do not overlap.
+     * Tells whether both rectangles cover a common part of the plan; two rectangles that only share a wall or
+     * a corner do not overlap.
      */
     public function overlaps(self $other): bool
     {
@@ -65,7 +65,7 @@ final readonly class Footprint
     }
 
     /**
-     * The length of one of the four walls.
+     * Returns the length of one of the four walls.
      */
     public function wallLength(Wall $wall): Length
     {
@@ -76,7 +76,7 @@ final readonly class Footprint
     }
 
     /**
-     * Whether a place measured from the top-left corner lies inside the rectangle; on a wall is inside.
+     * Tells whether a place measured from the top-left corner lies inside the rectangle; on a wall is inside.
      */
     public function contains(Length $fromLeft, Length $fromTop): bool
     {
@@ -87,7 +87,7 @@ final readonly class Footprint
     }
 
     /**
-     * The x of the right wall, from the plan's left edge.
+     * Returns the x of the right wall, from the plan's left edge.
      */
     public function right(): Length
     {
@@ -95,7 +95,7 @@ final readonly class Footprint
     }
 
     /**
-     * The y of the bottom wall, from the plan's top edge.
+     * Returns the y of the bottom wall, from the plan's top edge.
      */
     public function bottom(): Length
     {

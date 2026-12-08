@@ -10,7 +10,7 @@ namespace App\Domain\Project;
 final class RoomNotFound extends ProjectError
 {
     /**
-     * The error for the name nothing answers to.
+     * Creates the error for the name nothing answers to.
      */
     public static function named(string $room): self
     {

@@ -19,7 +19,7 @@ final class InvalidExpression extends CalculatorError
     }
 
     /**
-     * The error for one reason: not an expression, a division by zero or a text too long.
+     * Creates the error for one reason: not an expression, a division by zero or a text too long.
      */
     public static function because(InputProblem $problem): self
     {

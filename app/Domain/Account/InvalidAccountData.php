@@ -18,7 +18,7 @@ final class InvalidAccountData extends AccountError
     }
 
     /**
-     * The error for one field, with the reason in words for the log.
+     * Creates the error for one field, with the reason in words for the log.
      */
     public static function of(AccountField $field, string $reason): self
     {

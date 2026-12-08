@@ -45,7 +45,7 @@ final readonly class GeneralLighting implements Calculator
     private const string INDIRECT_ROOM_INDEX_FACTOR = '3/2';
 
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -53,7 +53,7 @@ final readonly class GeneralLighting implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -61,7 +61,7 @@ final readonly class GeneralLighting implements Calculator
     }
 
     /**
-     * The room, its heights, the illuminance wanted, the installation's conditions and the luminaire chosen.
+     * Lists the inputs: the room, its heights, the illuminance wanted, the installation's conditions and the luminaire chosen.
      *
      * @return non-empty-list<InputField>
      */
@@ -85,7 +85,7 @@ final readonly class GeneralLighting implements Calculator
     }
 
     /**
-     * The number of luminaires, the total flux and the installed power, with every step of the method.
+     * Calculates the number of luminaires, the total flux and the installed power, with every step of the method.
      *
      * @throws InvalidInput
      * @throws DivisionByZero

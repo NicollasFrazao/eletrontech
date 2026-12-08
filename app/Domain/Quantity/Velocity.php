@@ -13,7 +13,7 @@ use Brick\Math\BigRational;
 final readonly class Velocity extends Quantity
 {
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -21,7 +21,7 @@ final readonly class Velocity extends Quantity
     }
 
     /**
-     * The velocity of a value in metres per second.
+     * Creates the velocity from a value in metres per second.
      */
     public static function fromMetresPerSecond(BigNumber|int|string $metresPerSecond): self
     {
@@ -29,7 +29,7 @@ final readonly class Velocity extends Quantity
     }
 
     /**
-     * The exact value in metres per second.
+     * Returns the exact value in metres per second.
      */
     public function toMetresPerSecond(): BigRational
     {

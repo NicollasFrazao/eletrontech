@@ -21,14 +21,14 @@ interface FileIndex
     public function createFolder(AccountId $owner, ?FolderId $parent, EntryName $name): FolderId;
 
     /**
-     * One of the owner's folders.
+     * Returns one of the owner's folders.
      *
      * @throws FolderNotFound When it is not the owner's.
      */
     public function folder(AccountId $owner, FolderId $id): Folder;
 
     /**
-     * What a folder of the owner holds; null is the root.
+     * Returns what a folder of the owner holds; null is the root.
      *
      * @throws FolderNotFound When the folder is not the owner's.
      */
@@ -43,7 +43,7 @@ interface FileIndex
     public function addFile(AccountId $owner, FileEntry $entry, int $size): FileId;
 
     /**
-     * One of the owner's files.
+     * Returns one of the owner's files.
      *
      * @throws FileNotFound When it is not the owner's.
      */
@@ -66,7 +66,7 @@ interface FileIndex
     public function removeFolder(AccountId $owner, FolderId $id): array;
 
     /**
-     * Every file under a folder of the owner, with its path inside it ("drawings/kitchen.pdf"), to zip it.
+     * Returns every file under a folder of the owner, with its path inside it ("drawings/kitchen.pdf"), to zip it.
      *
      * @return array<string, StoredFile> Keyed by path.
      *
@@ -75,7 +75,7 @@ interface FileIndex
     public function tree(AccountId $owner, FolderId $folder): array;
 
     /**
-     * The bytes the owner's files take.
+     * Returns the bytes the owner's files take.
      */
     public function usage(AccountId $owner): int;
 }

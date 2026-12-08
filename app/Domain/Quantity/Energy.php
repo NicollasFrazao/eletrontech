@@ -13,7 +13,7 @@ use Brick\Math\BigRational;
 final readonly class Energy extends Quantity
 {
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -21,7 +21,7 @@ final readonly class Energy extends Quantity
     }
 
     /**
-     * The energy of a value in joules.
+     * Creates the energy from a value in joules.
      */
     public static function fromJoules(BigNumber|int|string $joules): self
     {
@@ -29,7 +29,7 @@ final readonly class Energy extends Quantity
     }
 
     /**
-     * The exact value in joules.
+     * Returns the exact value in joules.
      */
     public function toJoules(): BigRational
     {

@@ -27,7 +27,7 @@ final readonly class RegularTetrahedron implements SolidFigure
     ) {}
 
     /**
-     * Four equilateral triangles, √3 × a².
+     * Adds up four equilateral triangles, √3 × a².
      */
     public function surfaceArea(): Area
     {
@@ -35,7 +35,7 @@ final readonly class RegularTetrahedron implements SolidFigure
     }
 
     /**
-     * √2 × a³ / 12.
+     * Returns √2 × a³ / 12.
      */
     public function volume(): Volume
     {
@@ -45,7 +45,7 @@ final readonly class RegularTetrahedron implements SolidFigure
     }
 
     /**
-     * Nothing: each value is one step.
+     * Returns nothing: each value is one step.
      *
      * @return list<ResultValue>
      */

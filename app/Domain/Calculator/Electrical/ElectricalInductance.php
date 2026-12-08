@@ -38,7 +38,7 @@ final readonly class ElectricalInductance implements Calculator
     private const string CURRENT = 'current';
 
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -46,7 +46,7 @@ final readonly class ElectricalInductance implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -54,7 +54,7 @@ final readonly class ElectricalInductance implements Calculator
     }
 
     /**
-     * Inductance, turns, magnetic flux per turn and current; exactly one of them is left empty.
+     * Lists the inputs: inductance, turns, magnetic flux per turn and current; exactly one of them is left empty.
      *
      * @return non-empty-list<InputField>
      */
@@ -69,7 +69,7 @@ final readonly class ElectricalInductance implements Calculator
     }
 
     /**
-     * The four values, the one left empty calculated from the other three.
+     * Calculates the four values, the one left empty calculated from the other three.
      *
      * @throws InvalidInput
      * @throws DivisionByZero

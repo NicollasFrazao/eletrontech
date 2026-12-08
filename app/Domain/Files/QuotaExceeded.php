@@ -10,7 +10,7 @@ namespace App\Domain\Files;
 final class QuotaExceeded extends FilesError
 {
     /**
-     * The error for what is in use and what was added.
+     * Creates the error for what is in use and what was added.
      */
     public static function of(int $usage, int $size): self
     {

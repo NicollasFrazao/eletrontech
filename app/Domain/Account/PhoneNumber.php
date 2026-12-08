@@ -34,7 +34,7 @@ final readonly class PhoneNumber
     }
 
     /**
-     * Whether it is a mobile number (nine digits after the area code).
+     * Tells whether it is a mobile number (nine digits after the area code).
      */
     public function isMobile(): bool
     {

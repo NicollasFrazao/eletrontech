@@ -10,7 +10,7 @@ namespace App\Domain\Files;
 interface Archiver
 {
     /**
-     * A zip archive with each content under its path.
+     * Returns a zip archive with each content under its path.
      *
      * @param  array<string, string>  $contents  Keyed by path inside the archive.
      */

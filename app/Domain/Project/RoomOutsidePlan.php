@@ -10,7 +10,7 @@ namespace App\Domain\Project;
 final class RoomOutsidePlan extends ProjectError
 {
     /**
-     * The error for the room that does not fit.
+     * Creates the error for the room that does not fit.
      */
     public static function named(string $room): self
     {

@@ -13,7 +13,7 @@ use Brick\Math\BigRational;
 final readonly class Resistance extends Quantity
 {
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -21,7 +21,7 @@ final readonly class Resistance extends Quantity
     }
 
     /**
-     * The resistance of a value in ohms.
+     * Creates the resistance from a value in ohms.
      */
     public static function fromOhms(BigNumber|int|string $ohms): self
     {
@@ -29,7 +29,7 @@ final readonly class Resistance extends Quantity
     }
 
     /**
-     * The exact value in ohms.
+     * Returns the exact value in ohms.
      */
     public function toOhms(): BigRational
     {
@@ -37,7 +37,7 @@ final readonly class Resistance extends Quantity
     }
 
     /**
-     * The voltage across this resistance when a current flows through it (Ohm's law, V = R × I).
+     * Returns the voltage across this resistance when a current flows through it (Ohm's law, V = R × I).
      */
     public function timesCurrent(Current $current): Voltage
     {
@@ -45,7 +45,7 @@ final readonly class Resistance extends Quantity
     }
 
     /**
-     * The conductance of this resistance (G = 1 / R).
+     * Returns the conductance of this resistance (G = 1 / R).
      *
      * @throws DivisionByZero
      */

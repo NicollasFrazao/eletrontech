@@ -13,7 +13,7 @@ enum ImageKind: string
     case Cover = 'cover';
 
     /**
-     * The widest the picture is kept, in pixels.
+     * Returns the widest the picture is kept, in pixels.
      */
     public function maxWidth(): int
     {
@@ -24,7 +24,7 @@ enum ImageKind: string
     }
 
     /**
-     * The tallest the picture is kept, in pixels.
+     * Returns the tallest the picture is kept, in pixels.
      */
     public function maxHeight(): int
     {

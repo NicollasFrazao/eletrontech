@@ -10,7 +10,7 @@ namespace App\Domain\Licensing;
 final class EmptyCustomPackage extends LicensingError
 {
     /**
-     * The error.
+     * Creates the error.
      */
     public static function create(): self
     {

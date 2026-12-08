@@ -23,7 +23,7 @@ use App\Domain\Quantity\Prefix;
 final readonly class FloorAndWallTiles implements Calculator
 {
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -31,7 +31,7 @@ final readonly class FloorAndWallTiles implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -39,7 +39,7 @@ final readonly class FloorAndWallTiles implements Calculator
     }
 
     /**
-     * The surface (in metres) and the tile (in centimetres), and the waste allowance in percent (10% when empty).
+     * Lists the inputs: the surface (in metres) and the tile (in centimetres), and the waste allowance in percent (10% when empty).
      *
      * @return non-empty-list<InputField>
      */
@@ -58,7 +58,7 @@ final readonly class FloorAndWallTiles implements Calculator
     }
 
     /**
-     * The surface's area and the tiles to buy; the tile's area and the count before rounding are intermediates.
+     * Calculates the surface's area and the tiles to buy; the tile's area and the count before rounding are intermediates.
      *
      * @throws InvalidInput When a measure is missing or not greater than zero, or the allowance is out of range.
      * @throws DivisionByZero

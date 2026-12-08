@@ -14,7 +14,7 @@ use Brick\Math\BigRational;
 final readonly class ReactivePower extends Quantity
 {
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -22,7 +22,7 @@ final readonly class ReactivePower extends Quantity
     }
 
     /**
-     * The reactive power of a value in volt-amperes reactive.
+     * Creates the reactive power from a value in volt-amperes reactive.
      */
     public static function fromVoltAmperesReactive(BigNumber|int|string $voltAmperesReactive): self
     {

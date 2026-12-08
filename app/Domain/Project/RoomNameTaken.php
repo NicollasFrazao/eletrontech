@@ -10,7 +10,7 @@ namespace App\Domain\Project;
 final class RoomNameTaken extends ProjectError
 {
     /**
-     * The error for the name already in use.
+     * Creates the error for the name already in use.
      */
     public static function named(string $room): self
     {

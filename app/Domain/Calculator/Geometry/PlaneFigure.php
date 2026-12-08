@@ -14,17 +14,17 @@ use App\Domain\Quantity\Length;
 interface PlaneFigure
 {
     /**
-     * The area enclosed by the shape.
+     * Returns the area enclosed by the shape.
      */
     public function area(): Area;
 
     /**
-     * The length of the shape's outline.
+     * Returns the length of the shape's outline.
      */
     public function perimeter(): Length;
 
     /**
-     * The measures a person would write down on the way, such as a circle's diameter or a polygon's apothem.
+     * Returns the measures a person would write down on the way, such as a circle's diameter or a polygon's apothem.
      *
      * @return list<ResultValue>
      */

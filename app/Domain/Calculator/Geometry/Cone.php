@@ -26,7 +26,7 @@ final readonly class Cone implements SolidFigure
     ) {}
 
     /**
-     * The base and the lateral area, π × r × (r + g).
+     * Adds up the base and the lateral area, π × r × (r + g).
      */
     public function surfaceArea(): Area
     {
@@ -34,7 +34,7 @@ final readonly class Cone implements SolidFigure
     }
 
     /**
-     * One third of the base times the height.
+     * Returns one third of the base times the height.
      */
     public function volume(): Volume
     {
@@ -42,7 +42,7 @@ final readonly class Cone implements SolidFigure
     }
 
     /**
-     * The slant height and the lateral area.
+     * Returns the slant height and the lateral area.
      *
      * @return list<ResultValue>
      */

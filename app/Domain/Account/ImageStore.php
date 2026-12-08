@@ -19,7 +19,7 @@ interface ImageStore
     public function store(ImageKind $kind, string $contents): string;
 
     /**
-     * The bytes of a stored picture (JPEG), or null when the file is gone.
+     * Returns the bytes of a stored picture (JPEG), or null when the file is gone.
      */
     public function read(string $path): ?string;
 

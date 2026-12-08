@@ -18,7 +18,7 @@ final readonly class PersonalDetails
     ) {}
 
     /**
-     * The same person with a new name and phone; the CPF does not change.
+     * Returns the same person with a new name and phone; the CPF does not change.
      */
     public function withNameAndPhone(PersonName $name, ContactPhone $phone): self
     {

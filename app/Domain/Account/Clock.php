@@ -12,7 +12,7 @@ use DateTimeImmutable;
 interface Clock
 {
     /**
-     * Now.
+     * Returns the current moment.
      */
     public function now(): DateTimeImmutable;
 }

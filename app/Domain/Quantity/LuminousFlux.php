@@ -13,7 +13,7 @@ use Brick\Math\BigRational;
 final readonly class LuminousFlux extends Quantity
 {
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -21,7 +21,7 @@ final readonly class LuminousFlux extends Quantity
     }
 
     /**
-     * The luminous flux of a value in lumens.
+     * Creates the luminous flux from a value in lumens.
      */
     public static function fromLumens(BigNumber|int|string $lumens): self
     {

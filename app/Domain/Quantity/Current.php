@@ -13,7 +13,7 @@ use Brick\Math\BigRational;
 final readonly class Current extends Quantity
 {
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -21,7 +21,7 @@ final readonly class Current extends Quantity
     }
 
     /**
-     * The current of a value in amperes.
+     * Creates the current from a value in amperes.
      */
     public static function fromAmperes(BigNumber|int|string $amperes): self
     {
@@ -29,7 +29,7 @@ final readonly class Current extends Quantity
     }
 
     /**
-     * The exact value in amperes.
+     * Returns the exact value in amperes.
      */
     public function toAmperes(): BigRational
     {
@@ -37,7 +37,7 @@ final readonly class Current extends Quantity
     }
 
     /**
-     * The power a load takes at this current and voltage (P = V × I, for direct current or a resistive load).
+     * Returns the power a load takes at this current and voltage (P = V × I, for direct current or a resistive load).
      */
     public function timesVoltage(Voltage $voltage): Power
     {
@@ -45,7 +45,7 @@ final readonly class Current extends Quantity
     }
 
     /**
-     * The voltage this current develops across a resistance (Ohm's law, V = R × I).
+     * Returns the voltage this current develops across a resistance (Ohm's law, V = R × I).
      */
     public function timesResistance(Resistance $resistance): Voltage
     {
@@ -53,7 +53,7 @@ final readonly class Current extends Quantity
     }
 
     /**
-     * The conductance that lets this current through at a voltage (G = I / V).
+     * Returns the conductance that lets this current through at a voltage (G = I / V).
      *
      * @throws DivisionByZero
      */
@@ -63,7 +63,7 @@ final readonly class Current extends Quantity
     }
 
     /**
-     * The voltage that drives this current through a conductance (V = I / G).
+     * Returns the voltage that drives this current through a conductance (V = I / G).
      *
      * @throws DivisionByZero
      */

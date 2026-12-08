@@ -35,7 +35,7 @@ final readonly class ElectricalConsumption implements Calculator
     private const int HOURS_PER_DAY = 24;
 
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -43,7 +43,7 @@ final readonly class ElectricalConsumption implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -51,7 +51,7 @@ final readonly class ElectricalConsumption implements Calculator
     }
 
     /**
-     * The appliance's power, how long it runs per day, for how many days, and optionally the price per kWh.
+     * Lists the inputs: the appliance's power, how long it runs per day, for how many days, and optionally the price per kWh.
      *
      * @return non-empty-list<InputField>
      */
@@ -66,7 +66,7 @@ final readonly class ElectricalConsumption implements Calculator
     }
 
     /**
-     * The energy over the period and, when a tariff is given, its cost; the energy per day is the intermediate.
+     * Calculates the energy over the period and, when a tariff is given, its cost; the energy per day is the intermediate.
      *
      * @throws InvalidInput
      */

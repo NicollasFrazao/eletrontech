@@ -10,7 +10,7 @@ namespace App\Domain\Project;
 final class ProjectNotFound extends ProjectError
 {
     /**
-     * The error for the id.
+     * Creates the error for the id.
      */
     public static function withId(int $id): self
     {

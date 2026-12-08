@@ -19,7 +19,7 @@ final readonly class TurnCount
     ) {}
 
     /**
-     * The count of a whole number of turns; null when it is below one.
+     * Returns the count of a whole number of turns; null when it is below one.
      */
     public static function tryOf(int $turns): ?self
     {
@@ -27,7 +27,7 @@ final readonly class TurnCount
     }
 
     /**
-     * The number of turns.
+     * Returns the number of turns.
      *
      * @return positive-int
      */

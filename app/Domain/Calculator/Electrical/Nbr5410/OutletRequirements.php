@@ -65,7 +65,7 @@ final class OutletRequirements
     private const string LOAD_VOLT_AMPERES = '100';
 
     /**
-     * The minimum number of general-purpose outlets of the room.
+     * Returns the minimum number of general-purpose outlets of the room.
      */
     public static function count(RoomType $type, RoomDimensions $room): BigInteger
     {
@@ -81,7 +81,7 @@ final class OutletRequirements
     }
 
     /**
-     * How many of the outlets take the higher load of a wet room (600 VA); zero in other rooms.
+     * Tells how many of the outlets take the higher load of a wet room (600 VA); zero in other rooms.
      */
     public static function highLoadOutlets(RoomType $type, BigInteger $outlets): BigInteger
     {
@@ -93,7 +93,7 @@ final class OutletRequirements
     }
 
     /**
-     * The load assigned to the outlets: 600 VA for each high-load outlet, 100 VA for each of the others.
+     * Returns the load assigned to the outlets: 600 VA for each high-load outlet, 100 VA for each of the others.
      */
     public static function load(BigInteger $highLoadOutlets, BigInteger $otherOutlets): ApparentPower
     {

@@ -21,7 +21,7 @@ final class UnknownUnit extends QuantityError
     }
 
     /**
-     * The error for one identifier.
+     * Creates the error for one identifier.
      */
     public static function withId(string $id): self
     {

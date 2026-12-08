@@ -10,7 +10,7 @@ namespace App\Domain\Licensing;
 final class InvalidPrice extends LicensingError
 {
     /**
-     * The error for the text given.
+     * Creates the error for the text given.
      */
     public static function of(string $text): self
     {

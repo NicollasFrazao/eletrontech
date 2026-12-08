@@ -32,7 +32,7 @@ final readonly class ElectricalImpedance implements Calculator
     private const int PI_RADIANS_PER_TURN = 2;
 
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -40,7 +40,7 @@ final readonly class ElectricalImpedance implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -48,7 +48,7 @@ final readonly class ElectricalImpedance implements Calculator
     }
 
     /**
-     * The resistance, the frequency of the current and the capacitance.
+     * Lists the inputs: the resistance, the frequency of the current and the capacitance.
      *
      * @return non-empty-list<InputField>
      */
@@ -62,7 +62,7 @@ final readonly class ElectricalImpedance implements Calculator
     }
 
     /**
-     * The impedance, with the capacitive reactance as the intermediate value.
+     * Calculates the impedance, with the capacitive reactance as the intermediate value.
      *
      * @throws InvalidInput
      */

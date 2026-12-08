@@ -26,7 +26,7 @@ use App\Domain\Quantity\Power;
 final readonly class ElectricalCapacitance implements Calculator
 {
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -34,7 +34,7 @@ final readonly class ElectricalCapacitance implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -42,7 +42,7 @@ final readonly class ElectricalCapacitance implements Calculator
     }
 
     /**
-     * The charge, and the power and current the voltage is found from.
+     * Lists the inputs: the charge, and the power and current the voltage is found from.
      *
      * @return non-empty-list<InputField>
      */
@@ -56,7 +56,7 @@ final readonly class ElectricalCapacitance implements Calculator
     }
 
     /**
-     * The capacitance, with the voltage as the intermediate value.
+     * Calculates the capacitance, with the voltage as the intermediate value.
      *
      * @throws InvalidInput
      * @throws DivisionByZero

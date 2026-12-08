@@ -13,7 +13,7 @@ use Brick\Math\BigRational;
 final readonly class Power extends Quantity
 {
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -21,7 +21,7 @@ final readonly class Power extends Quantity
     }
 
     /**
-     * The power of a value in watts.
+     * Creates the power from a value in watts.
      */
     public static function fromWatts(BigNumber|int|string $watts): self
     {
@@ -29,7 +29,7 @@ final readonly class Power extends Quantity
     }
 
     /**
-     * The exact value in watts.
+     * Returns the exact value in watts.
      */
     public function toWatts(): BigRational
     {
@@ -37,7 +37,7 @@ final readonly class Power extends Quantity
     }
 
     /**
-     * The current a load of this power draws at a voltage (I = P / V).
+     * Returns the current a load of this power draws at a voltage (I = P / V).
      *
      * @throws DivisionByZero
      */
@@ -47,7 +47,7 @@ final readonly class Power extends Quantity
     }
 
     /**
-     * The voltage at which a load of this power draws a current (V = P / I).
+     * Returns the voltage at which a load of this power draws a current (V = P / I).
      *
      * @throws DivisionByZero
      */
@@ -57,7 +57,7 @@ final readonly class Power extends Quantity
     }
 
     /**
-     * The apparent power a load of this active power takes at a power factor (S = P / pf).
+     * Returns the apparent power a load of this active power takes at a power factor (S = P / pf).
      *
      * @api
      */
@@ -67,7 +67,7 @@ final readonly class Power extends Quantity
     }
 
     /**
-     * The energy a load of this power uses over a duration (E = P × t).
+     * Returns the energy a load of this power uses over a duration (E = P × t).
      */
     public function timesDuration(Duration $duration): Energy
     {

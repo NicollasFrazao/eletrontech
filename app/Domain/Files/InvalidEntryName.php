@@ -10,7 +10,7 @@ namespace App\Domain\Files;
 final class InvalidEntryName extends FilesError
 {
     /**
-     * The error for the text, without repeating it (it may hold anything).
+     * Creates the error for the text, without repeating it (it may hold anything).
      */
     public static function of(string $text): self
     {

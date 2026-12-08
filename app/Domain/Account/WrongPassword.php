@@ -10,7 +10,7 @@ namespace App\Domain\Account;
 final class WrongPassword extends AccountError
 {
     /**
-     * The error, without the typed text.
+     * Creates the error, without the typed text.
      */
     public static function create(): self
     {

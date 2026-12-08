@@ -45,7 +45,7 @@ final readonly class ResistorColourCode implements Calculator
     private const int PERCENT = 100;
 
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -53,7 +53,7 @@ final readonly class ResistorColourCode implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -61,7 +61,7 @@ final readonly class ResistorColourCode implements Calculator
     }
 
     /**
-     * Either the resistance or the first three bands, and optionally the tolerance band.
+     * Lists the inputs: either the resistance or the first three bands, and optionally the tolerance band.
      *
      * @return non-empty-list<InputField>
      */
@@ -77,7 +77,7 @@ final readonly class ResistorColourCode implements Calculator
     }
 
     /**
-     * The resistance, its three bands and the tolerance, with the lowest and highest resistance the tolerance allows.
+     * Calculates the resistance, its three bands and the tolerance, with the lowest and highest resistance the tolerance allows.
      *
      * @throws InvalidInput
      */

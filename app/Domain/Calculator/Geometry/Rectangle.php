@@ -21,7 +21,7 @@ final readonly class Rectangle implements PlaneFigure
     ) {}
 
     /**
-     * The area, l × w.
+     * Returns the area, l × w.
      */
     public function area(): Area
     {
@@ -29,7 +29,7 @@ final readonly class Rectangle implements PlaneFigure
     }
 
     /**
-     * The perimeter, 2 × (l + w).
+     * Returns the perimeter, 2 × (l + w).
      */
     public function perimeter(): Length
     {
@@ -37,7 +37,7 @@ final readonly class Rectangle implements PlaneFigure
     }
 
     /**
-     * Nothing: the area and the perimeter are one step each.
+     * Returns nothing: the area and the perimeter are one step each.
      *
      * @return list<ResultValue>
      */

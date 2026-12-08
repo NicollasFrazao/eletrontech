@@ -39,7 +39,7 @@ final readonly class EntryName
     }
 
     /**
-     * The extension after the last dot, lower-cased; empty when there is none.
+     * Returns the extension after the last dot, lower-cased; empty when there is none.
      */
     public function extension(): string
     {
