@@ -4,18 +4,16 @@ declare(strict_types=1);
 
 namespace App\Application\Calculation;
 
-use App\Application\UnitConversion\UnitOption;
 use App\Domain\Calculator\CalculatorCatalog;
 use App\Domain\Calculator\InputField;
 use App\Domain\Calculator\InputKind;
 use App\Domain\Calculator\InputProblem;
 use App\Domain\Calculator\Inputs;
 use App\Domain\Calculator\InvalidInput;
-use App\Domain\Calculator\ResultValue;
+use App\Domain\Calculator\Result;
 use App\Domain\Calculator\UnknownCalculator;
 use App\Domain\Quantity\InvalidNumber;
 use App\Domain\Quantity\NumberParser;
-use App\Domain\Quantity\Precision;
 use App\Domain\Quantity\Quantities;
 use App\Domain\Quantity\Quantity;
 use App\Domain\Quantity\QuantityError;
@@ -26,15 +24,10 @@ use Brick\Math\BigRational;
 
 /**
  * Runs any calculator: reads the typed values into quantities, numbers and options by the calculator's schema,
- * calculates, and rounds the result for display.
+ * calculates, and rounds the result for display; or runs one on values already read.
  */
 final readonly class Calculate
 {
-    /**
-     * The same rounding as the unit converter: enough for any reading, few enough to stay readable.
-     */
-    private const int SIGNIFICANT_DIGITS = 12;
-
     public function __construct(
         private CalculatorCatalog $calculators,
         private UnitCatalogue $units,
@@ -60,13 +53,28 @@ final readonly class Calculate
             }
         }
 
-        $result = $calculator->calculate(new Inputs($values));
+        $result = $this->result($calculator->id(), new Inputs($values));
 
         return new CalculationResult(
             $calculator->id(),
-            array_map($this->line(...), $result->values),
-            array_map($this->line(...), $result->intermediates),
+            array_map(ResultLine::of(...), $result->values),
+            array_map(ResultLine::of(...), $result->intermediates),
         );
+    }
+
+    /**
+     * Runs a calculator on values already read, such as the exact lengths of a project's room, and returns its
+     * exact result; ResultLine::of() rounds each value for display as handle() does.
+     *
+     * @param  string  $calculator  The calculator's identifier, such as "outlet-count".
+     *
+     * @throws UnknownCalculator
+     * @throws InvalidInput When the calculator refuses a value, or one it needs is missing.
+     * @throws QuantityError When the values lead to an impossible operation, such as a division by zero.
+     */
+    public function result(string $calculator, Inputs $inputs): Result
+    {
+        return $this->calculators->find($calculator)->calculate($inputs);
     }
 
     /**
@@ -115,24 +123,5 @@ final readonly class Calculate
         }
 
         return $unit;
-    }
-
-    /**
-     * One value of the result, rounded for display.
-     */
-    private function line(ResultValue $value): ResultLine
-    {
-        if (is_string($value->value)) {
-            return new ResultLine($value->name, $value->value, null, true);
-        }
-
-        $shown = Precision::significantDigits(self::SIGNIFICANT_DIGITS)->apply($value->value);
-
-        return new ResultLine(
-            $value->name,
-            $shown->toString(),
-            $value->unit instanceof Unit ? UnitOption::of($value->unit) : null,
-            $shown->isEqualTo($value->value),
-        );
     }
 }

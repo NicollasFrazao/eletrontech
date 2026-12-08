@@ -1,8 +1,9 @@
 {{--
-    The floor-plan editor (E6, #119, #120 and #133, ADR 0014): resources/js/project-editor.js reads the saved project from
+    The floor-plan editor (E6, #119, #120, #133 and #134, ADR 0014): resources/js/project-editor.js reads the saved project from
     the JSON API, draws it with Konva.js and sends every change made on the canvas, in the forms beside it or with
     the keyboard back to the API. The canvas is a focusable application region whose selection is announced; the
-    outline below says the plan in text and is refreshed after every change.
+    outline below says the plan in text and is refreshed after every change. Each room carries what the calculators
+    find for it (MeasureRooms): the panel beside the plan shows the selected room's, and the outline every room's.
 --}}
 <x-layouts.account :title="$project['name']" :wide="true">
     <style>
@@ -14,6 +15,8 @@
         .editor form { margin-top: 1.5rem; }
         .editor h3 { margin: 0; font-size: 1rem; }
         .actions { display: flex; flex-wrap: wrap; gap: 0 .75rem; }
+        .results dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; }
+        .results dd { margin: 0; }
         @media (max-width: 40rem) {
             .editor { grid-template-columns: minmax(0, 1fr); }
         }
@@ -37,6 +40,11 @@
                 <button type="button" id="plan-redo" disabled>{{ __('projects.editing.redo') }}</button>
                 <button type="button" id="plan-remove" disabled>{{ __('projects.editing.remove') }}</button>
             </div>
+            <section class="results" aria-labelledby="room-results-heading">
+                <h3 id="room-results-heading">{{ __('projects.results.heading') }}</h3>
+                <p id="room-results-name" role="status">{{ __('projects.results.none_selected') }}</p>
+                <dl id="room-results-values"></dl>
+            </section>
         </section>
 
         <section aria-labelledby="add-heading">
@@ -183,6 +191,9 @@
         </ul>
     </section>
 
+    @php
+        $shown = static fn (array $line): string => ($line['is_exact'] ? '' : '≈ ').$line['value'].($line['unit'] === null ? '' : ' '.$line['unit']);
+    @endphp
     <section aria-labelledby="outline-heading">
         <h2 id="outline-heading">{{ __('projects.editor.outline') }}</h2>
         <ul id="plan-outline">
@@ -190,6 +201,7 @@
                 <li>
                     {{ __('projects.editor.room', ['name' => $room['name'], 'type' => __('calculators.options.'.$room['type']), 'width' => $room['width'], 'depth' => $room['depth'], 'left' => $room['left'], 'top' => $room['top']]) }}
                     <ul>
+                        <li>{{ __('projects.results.outline', array_map($shown, $room['results'])) }}</li>
                         @forelse ($room['frames'] as $frame)
                             <li>{{ __('projects.editor.frame', ['kind' => __('projects.frame_kinds.'.$frame['kind']), 'wall' => __('projects.walls.'.$frame['wall']), 'width' => $frame['width'], 'offset' => $frame['offset']]) }}</li>
                         @empty
@@ -214,6 +226,7 @@
             'frame_kinds' => trans('projects.frame_kinds'),
             'walls' => trans('projects.walls'),
             'point_kinds' => trans('projects.point_kinds'),
+            'results' => trans('projects.results'),
             'room_types' => array_combine($roomTypes, array_map(static fn (string $type): string => __('calculators.options.'.$type), $roomTypes)),
         ];
     @endphp

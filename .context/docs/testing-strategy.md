@@ -214,12 +214,17 @@ a service. Unit tests never touch the database.
   refusing another person's project with `ProjectNotFound`, the project left as it was.
   `tests/Support/Project/ProjectKit.php` builds the house through the use cases and describes a project as
   plain values, so two projects compare element by element.
+- `tests/Unit/Application/Project/MeasureRoomsTest.php` — `MeasureRooms` (#134): a 3.5 m by 4 m kitchen gives what
+  `Calculate::handle` gives for the same values typed into `area-and-perimeter`, `outlet-count` and
+  `lighting-power`; the room type read for the outlets; a room of fractional metres computed exactly, and a third
+  of a metre kept exact until the display rounding; every room in order; a calculator missing from the catalogue a
+  `LogicException`.
 - `tests/Feature/Project/ProjectRepositoryTest.php` — `EloquentProjectRepository` on MySQL (#103): a project
   with a length of a third of a metre saved and reopened element by element unchanged; every change of the use
   cases saved and reopened; the list by name; another person's project neither read, updated nor deleted;
   deletion taking the rooms, frames and points with it; rows the rules refuse not read back.
 - `tests/Feature/Project/ProjectApiTest.php` — the floor-plan editor's JSON API (#104) on MySQL: the house
-  opened with every element in centimetres, a third of a metre rounded to four places; each of the nine change
+  opened with every element in centimetres and each room's `results` (#134), following a change of type, a third of a metre rounded to four places; each of the nine change
   routes accepted and seen in the project; a change the domain refuses on each route that can refuse one
   answering 422 with the rule on its field and changing nothing; a change of the wrong shape refused by its
   request; a room, frame or point the project lacks, and the id 0, answering 404; another account's project
@@ -231,7 +236,8 @@ a service. Unit tests never touch the database.
   typed values kept and nothing stored; the editor of the house with the API's address, its legend and its
   text outline in order; the editing controls (#120) with the CSRF meta tag, the focusable canvas with its
   label, the alert and selection regions, the undo, redo and remove buttons, the three forms with every field
-  labelled, the room lists, the keyboard shortcuts and the script's strings; another person's project, a missing one and the id 0 answering 404. The pages are
+  labelled, the room lists, the keyboard shortcuts and the script's strings; each room's results in the outline with the
+  empty results panel (#134), a rounded one marked `≈`; another person's project, a missing one and the id 0 answering 404. The pages are
   rendered with `withoutVite()`, since CI does not build the editor's script; `AccessibilityTest` and
   `PhoneLayoutTest` include both pages the same way. The drawing itself is checked by hand in a browser.
 - `tests/Support/Results.php` reads a calculator's result by name: `exact()` (the fraction),

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Project;
 
+use App\Application\Calculation\ResultLine;
+use App\Application\Project\RoomResults;
 use App\Domain\Project\ElectricalPoint;
 use App\Domain\Project\Frame;
 use App\Domain\Project\Project;
@@ -14,8 +16,8 @@ use Brick\Math\RoundingMode;
 
 /**
  * A project as the floor-plan editor reads it: every room with its NBR 5410 room type, its doors, windows and
- * points, each frame and point with the position the editor sends back to change it, and every measure in
- * centimetres as text, the unit and the form the editor sends.
+ * points, each frame and point with the position the editor sends back to change it, every measure in
+ * centimetres as text, the unit and the form the editor sends, and what the calculators find for each room.
  */
 final class ProjectDocument
 {
@@ -28,11 +30,13 @@ final class ProjectDocument
     private const int DECIMAL_PLACES = 4;
 
     /**
-     * Turns the project with its id into plain values for a JSON answer.
+     * Turns the project with its id into plain values for a JSON answer, each room with its results.
+     *
+     * @param  list<RoomResults>  $results  What MeasureRooms found, one per room in the order of the rooms.
      *
      * @return array<string, mixed>
      */
-    public static function of(int $id, Project $project): array
+    public static function of(int $id, Project $project, array $results): array
     {
         return [
             'id' => $id,
@@ -41,16 +45,16 @@ final class ProjectDocument
                 'width' => self::centimetres($project->plan->width),
                 'depth' => self::centimetres($project->plan->depth),
             ],
-            'rooms' => array_map(self::room(...), $project->rooms),
+            'rooms' => array_map(self::room(...), $project->rooms, $results),
         ];
     }
 
     /**
-     * One room with its room type, footprint, frames and points.
+     * One room with its room type, footprint, frames, points and results.
      *
      * @return array<string, mixed>
      */
-    private static function room(Room $room): array
+    private static function room(Room $room, RoomResults $results): array
     {
         return [
             'name' => $room->name,
@@ -80,7 +84,24 @@ final class ProjectDocument
                 $room->points,
                 array_keys($room->points),
             ),
+            'results' => [
+                'area' => self::line($results->area),
+                'perimeter' => self::line($results->perimeter),
+                'outlets' => self::line($results->outlets),
+                'outlet_load' => self::line($results->outletLoad),
+                'lighting_load' => self::line($results->lightingLoad),
+            ],
         ];
+    }
+
+    /**
+     * One result: its value as text, the symbol of its unit (null for a count) and whether rounding changed it.
+     *
+     * @return array{value: string, unit: string|null, is_exact: bool}
+     */
+    private static function line(ResultLine $line): array
+    {
+        return ['value' => $line->value, 'unit' => $line->unit?->symbol, 'is_exact' => $line->isExact];
     }
 
     /**

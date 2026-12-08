@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Project;
 
 use App\Application\Project\ManageProjects;
+use App\Application\Project\MeasureRooms;
 use App\Application\Project\ShowProjects;
 use App\Domain\Calculator\Electrical\RoomType;
 use App\Domain\Project\InvalidProjectData;
@@ -27,6 +28,7 @@ final readonly class ProjectPageController
     public function __construct(
         private ShowProjects $projects,
         private ManageProjects $manage,
+        private MeasureRooms $measure,
     ) {}
 
     /**
@@ -57,8 +59,8 @@ final readonly class ProjectPageController
     }
 
     /**
-     * Shows the editor of one of the person's projects, which draws its saved plan, with the NBR 5410 room types
-     * a room can have.
+     * Shows the editor of one of the person's projects, which draws its saved plan with each room's results, and
+     * the NBR 5410 room types a room can have.
      *
      * @throws AuthenticationException When nobody is signed in.
      * @throws NotFoundHttpException When the project is not the person's, or not there.
@@ -72,7 +74,7 @@ final readonly class ProjectPageController
         }
 
         return view('projects.editor', [
-            'project' => ProjectDocument::of($project, $opened),
+            'project' => ProjectDocument::of($project, $opened, $this->measure->handle($opened)),
             'roomTypes' => array_column(RoomType::cases(), 'value'),
         ]);
     }

@@ -5,14 +5,21 @@ declare(strict_types=1);
 use App\Application\Project\ManageProjects;
 use App\Application\Project\ProjectInput;
 use App\Domain\Account\AccountId;
+use App\Domain\Calculator\Electrical\RoomType;
+use App\Domain\Project\Footprint;
+use App\Domain\Project\PlanSize;
+use App\Domain\Project\Project;
 use App\Domain\Project\ProjectRepository;
+use App\Domain\Project\Room;
+use App\Domain\Quantity\Length;
+use Brick\Math\BigRational;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\Support\Account\SignedUp;
 use Tests\Support\Project\ProjectKit;
 
 /*
- * E6 (#119): the list of a person's projects with the form that creates one, and the editor that draws a saved
+ * E6 (#119, #134): the list of a person's projects with the form that creates one, and the editor that draws a saved
  * plan. The editor's script is a Vite asset, which CI does not build, so the pages are rendered without Vite.
  */
 uses(RefreshDatabase::class);
@@ -134,6 +141,42 @@ it('draws the saved plan for the owner, with a legend and a text outline', funct
             'Window on the bottom wall, 60 cm wide, starting 100 cm along it.',
             'No electrical points.',
         ]);
+});
+
+it("shows each room's area, perimeter, outlets and lighting load, with the panel for the selected room", function (): void {
+    $this->actingAs($this->ana)->get("/projects/{$this->project}/editor")
+        ->assertOk()
+        ->assertSeeInOrder([
+            '<h3 id="room-results-heading">Results of the room</h3>',
+            '<p id="room-results-name" role="status">Select a room, or a door, window or point in it, to see its results.</p>',
+            '<dl id="room-results-values"></dl>',
+        ], false)
+        ->assertSeeInOrder([
+            'Living room (Living room)',
+            'Results: floor area 20 m², perimeter 18 m, minimum general-purpose outlets 4 (400 VA), minimum lighting load 280 VA.',
+            'Kitchen (Kitchen)',
+            'Results: floor area 20 m², perimeter 18 m, minimum general-purpose outlets 6 (2100 VA), minimum lighting load 280 VA.',
+            'Bathroom (Bathroom)',
+            'Results: floor area 10.02 m², perimeter 13.01 m, minimum general-purpose outlets 1 (600 VA), minimum lighting load 160 VA.',
+        ])
+        ->assertSee('"results":{"heading":"Results of the room",', false)
+        ->assertSee('"lighting_load":"Minimum lighting load"', false);
+});
+
+it('marks a result that rounding changed as approximate', function (): void {
+    $third = Length::fromMetres(BigRational::of('1/3'));
+    $shed = Project::start('Shed', new AccountId($this->ana->id), PlanSize::of(Length::fromMetres(2), Length::fromMetres(1)))
+        ->withRoom(Room::named('Store', RoomType::Pantry, Footprint::of(
+            Length::zero(),
+            Length::zero(),
+            $third,
+            Length::fromMetres('0.5'),
+        )));
+    $id = app(ProjectRepository::class)->add($shed)->value;
+
+    $this->actingAs($this->ana)->get("/projects/{$id}/editor")
+        ->assertOk()
+        ->assertSee('Results: floor area ≈ 0.166666666667 m², perimeter ≈ 1.66666666667 m,');
 });
 
 it('gives the owner the editing controls, each labelled, and lists the keyboard shortcuts', function (): void {

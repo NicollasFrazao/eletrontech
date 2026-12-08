@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Project;
 
+use App\Application\Project\MeasureRooms;
 use App\Application\Project\ShowProjects;
 use App\Domain\Project\ProjectNotFound;
 use App\Http\Controllers\Account\SignedInAccount;
@@ -20,10 +21,11 @@ final readonly class ProjectController
 {
     public function __construct(
         private ShowProjects $projects,
+        private MeasureRooms $measure,
     ) {}
 
     /**
-     * Returns the project with its rooms, frames and points, every measure in centimetres.
+     * Returns the project with its rooms, frames and points, every measure in centimetres, and each room's results.
      *
      * @throws AuthenticationException When nobody is signed in.
      * @throws NotFoundHttpException When the project is not the person's.
@@ -36,6 +38,6 @@ final readonly class ProjectController
             throw new NotFoundHttpException($projectNotFound->getMessage(), $projectNotFound);
         }
 
-        return response()->json(['data' => ProjectDocument::of($project, $opened)]);
+        return response()->json(['data' => ProjectDocument::of($project, $opened, $this->measure->handle($opened))]);
     }
 }
