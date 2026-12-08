@@ -104,14 +104,23 @@ final readonly class EloquentProjectRepository implements ProjectRepository
     }
 
     /**
-     * Lists the owner's projects, by name then by id.
+     * Lists the owner's projects, by name then by id, each with its rooms read through the aggregate; the rooms,
+     * frames and points of all of them are loaded eagerly, one query each.
      *
      * @return list<ProjectSummary>
+     *
+     * @throws UnexpectedValueException When the rows hold a project the rules refuse.
      */
     public function summaries(AccountId $owner): array
     {
         return array_values(
-            $this->owned($owner)->orderBy('name')->orderBy('id')->get(['id', 'name'])->map($this->summary(...))->all(),
+            $this->owned($owner)
+                ->with(['rooms.frames', 'rooms.points'])
+                ->orderBy('name')
+                ->orderBy('id')
+                ->get()
+                ->map($this->summary(...))
+                ->all(),
         );
     }
 
@@ -278,13 +287,13 @@ final readonly class EloquentProjectRepository implements ProjectRepository
     }
 
     /**
-     * The line of the list a row stands for.
+     * The line of the list a row stands for, with its rooms.
      *
-     * @throws UnexpectedValueException When the row's id is below 1.
+     * @throws UnexpectedValueException When the row's id is below 1, or the rows hold a project the rules refuse.
      */
     private function summary(ProjectRecord $record): ProjectSummary
     {
-        return new ProjectSummary($this->id($record), $record->name);
+        return new ProjectSummary($this->id($record), $record->name, $this->project($record)->rooms);
     }
 
     /**

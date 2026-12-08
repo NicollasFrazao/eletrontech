@@ -301,8 +301,12 @@ page, the unit converter and the account layout) ends with `<x-site-footer />`
   `MeasureRooms` (#134) runs `Calculate::result()` on each room, its footprint's width as the length and its depth
   as the width: `area-and-perimeter` as a rectangle, `outlet-count` with the room's type, and `lighting-power`;
   it answers one `RoomResults` per room (area, perimeter, minimum outlets, their load and the lighting load as
-  `ResultLine`s). `AppServiceProvider` builds it with `Calculate`.
-- The port `ProjectRepository` (with `ProjectId`, `ProjectSummary` and `ProjectNotFound`) is implemented by
+  `ResultLine`s). Its `total()` (#135) adds the exact results of a project's rooms value by value
+  (`ResultValue::plus`) and rounds only the sums, into one `RoomResults`, or null for a project without rooms;
+  `ShowProjects::list` answers one `ProjectOverview` per project, its `ProjectSummary` and these totals.
+  `AppServiceProvider` builds it with `Calculate`, and `ProjectServiceProvider` gives it to `ShowProjects`.
+- The port `ProjectRepository` (with `ProjectId`, `ProjectSummary` and `ProjectNotFound`; a summary carries its
+  project's rooms, read with eager loading in one query per table, #135) is implemented by
   `Infrastructure/Persistence/EloquentProjectRepository` over `projects`, `project_rooms`, `project_frames` and
   `project_points`; lengths are stored as exact fractions of metres, and a project is read back through the
   aggregate. Another person's project is not found. `ProjectServiceProvider` binds it.
@@ -320,7 +324,7 @@ page, the unit converter and the account layout) ends with `<x-site-footer />`
   name with a `/`, or `.` or `..` alone, that no `{room}` segment could carry.
 - The editor's pages (#119, [ADR 0014](/.context/docs/adr/0014-floor-plan-editor-on-konva.md)), behind `auth`
   and `verified`, in `ProjectPageController`: `GET /projects` (`projects.index`) lists the person's projects
-  (`ShowProjects::list`) with a link to each editor and the form that creates one; `POST /projects`
+  (`ShowProjects::list`), each with the totals of its rooms' results or "No rooms yet" (#135), with a link to each editor and the form that creates one; `POST /projects`
   (`projects.store`) takes a `ProjectRequest` (name, plan width and depth in centimetres, shape only), calls
   `ManageProjects::create` and opens the new project's editor, a refused field mapped by `ProjectRefusal`;
   `GET /projects/{project}/editor` (`projects.editor`) renders `projects/editor` from the `ProjectDocument`,

@@ -123,3 +123,55 @@ it('treats a calculator the catalogue lacks as a bug, not as a refusal of the ro
 
     $measure->handle(projectOfOneRoom(RoomType::Kitchen, '2', '3'));
 })->throws(LogicException::class, 'The calculator "outlet-count" refused a room of a project.');
+
+describe('the totals of a project (#135)', function (): void {
+    it("adds up the calculators' exact results over the rooms, and rounds only the sums", function (): void {
+        // Three rooms of a third of a metre by 1 m: each room's area rounds to 0.333333333333 m², whose sum would
+        // be 0.999999999999 m²; the exact sum is 1 m².
+        $plan = PlanSize::of(Length::fromMetres(10), Length::fromMetres(10));
+        $third = Length::fromMetres(BigRational::of('1/3'));
+        $project = Project::start('Closets', new AccountId(1), $plan);
+
+        foreach (['A', 'B', 'C'] as $index => $name) {
+            $left = Length::fromMetres(BigRational::of($index)->dividedBy(3));
+            $footprint = Footprint::of($left, Length::zero(), $third, Length::fromMetres(1));
+            $project = $project->withRoom(Room::named($name, RoomType::Pantry, $footprint));
+        }
+
+        $rooms = $this->measure->handle($project);
+        $total = $this->measure->total($project->rooms);
+
+        expect(seen($rooms[0]->area))->toBe(['0.333333333333', 'm²', false])
+            ->and(seen($total->area))->toBe(['1', 'm²', true])
+            ->and(seen($total->perimeter))->toBe(['8', 'm', true]);
+    });
+
+    it("equals the sum of each room's calculator results", function (): void {
+        $hall = Footprint::of(Length::fromMetres('3.5'), Length::zero(), Length::fromMetres('2.505'), Length::fromMetres('3.335'));
+        $project = projectOfOneRoom(RoomType::Kitchen, '3.5', '4')->withRoom(Room::named('Hall', RoomType::Bedroom, $hall));
+        $kitchen = ['length' => '3.5', 'width' => '4'];
+        $bedroom = ['length' => '2.505', 'width' => '3.335'];
+        $sum = function (string $calculator, string $name, array $extra) use ($kitchen, $bedroom): string {
+            $first = typed($this->calculate, $calculator, [...$extra[0], ...$kitchen], $name)[0];
+            $second = typed($this->calculate, $calculator, [...$extra[1], ...$bedroom], $name)[0];
+
+            return BigRational::of($first)->plus($second)->toBigDecimal()->toString();
+        };
+        $rectangle = [['shape' => 'rectangle'], ['shape' => 'rectangle']];
+        $types = [['room_type' => 'kitchen'], ['room_type' => 'bedroom']];
+
+        $total = $this->measure->total($project->rooms);
+
+        expect($total->area->value)->toBe($sum('area-and-perimeter', 'area', $rectangle))
+            ->and($total->area->value)->toBe('22.354175')
+            ->and($total->perimeter->value)->toBe($sum('area-and-perimeter', 'perimeter', $rectangle))
+            ->and($total->outlets->value)->toBe($sum('outlet-count', 'outlets', $types))
+            ->and($total->outletLoad->value)->toBe($sum('outlet-count', 'total_load', $types))
+            ->and($total->lightingLoad->value)->toBe($sum('lighting-power', 'lighting_load', [[], []]))
+            ->and($total->outletLoad->unit?->symbol)->toBe('VA');
+    });
+
+    it('has no totals for a project without rooms', function (): void {
+        expect($this->measure->total([]))->toBeNull();
+    });
+});

@@ -65,6 +65,17 @@ it("lists only the owner's projects, each with a link to its editor", function (
         ->assertDontSee('You have no projects yet.');
 });
 
+it("shows on each project's line the totals of its rooms' results, or that it has no rooms (#135)", function (): void {
+    app(ManageProjects::class)->create(new AccountId($this->ana->id), new ProjectInput('Shed', '300', '200'));
+
+    // The house's rooms: a 5 m by 4 m living room and kitchen, and a 2.505 m by 4 m bathroom.
+    $this->actingAs($this->ana)->get('/projects')
+        ->assertOk()
+        ->assertSeeText('3 rooms: floor area 50.02 m², perimeter 49.01 m, ')
+        ->assertSeeText('minimum general-purpose outlets 11 (3100 VA), minimum lighting load 720 VA')
+        ->assertSeeInOrder(['<strong>House</strong>', '3 rooms', '<strong>Shed</strong>', 'No rooms yet'], false);
+});
+
 it('says so when the person has no projects', function (): void {
     $this->actingAs(SignedUp::verified('bruno@example.com', '111.444.777-35'))->get('/projects')
         ->assertOk()

@@ -35,6 +35,7 @@ use App\Infrastructure\Persistence\Eloquent\ProjectRecord;
 use App\Infrastructure\Persistence\Eloquent\RoomRecord;
 use Brick\Math\BigRational;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\Support\Account\SignedUp;
 use Tests\Support\Project\ProjectKit;
 
@@ -80,7 +81,7 @@ it('saves every change made through the use cases, and reopens the same project'
     new EditPoints($this->projects)->remove($this->ana, new ElementReference($id, 'Kitchen', 0));
     new ManageProjects($this->projects)->rename($this->ana, $id, 'Town house');
 
-    $reopened = new ShowProjects($this->projects)->open($this->ana, $id);
+    $reopened = new ShowProjects($this->projects, ProjectKit::measure())->open($this->ana, $id);
     $livingRoom = $reopened->room('Living room');
 
     expect($reopened->name)->toBe('Town house')
@@ -106,7 +107,7 @@ it('saves the type of each room, and reads a room saved before room types as a l
         'depth' => '1',
     ]);
 
-    $reopened = new ShowProjects($this->projects)->open($this->ana, $id);
+    $reopened = new ShowProjects($this->projects, ProjectKit::measure())->open($this->ana, $id);
 
     expect(array_map(static fn (Room $room): RoomType => $room->type, $reopened->rooms))
         ->toBe([RoomType::LivingRoom, RoomType::Pantry, RoomType::Bathroom, RoomType::LivingRoom])
@@ -138,6 +139,35 @@ it("lists the owner's projects by name, and finds, changes and deletes none of a
     $this->projects->update($house, $theirs);
 
     expect($this->projects->get($this->ana, $house)->rooms)->toHaveCount(2);
+});
+
+it("lists each of the owner's projects with its rooms whole, none of another person's, in a fixed number of queries", function (): void {
+    $house = ProjectKit::house($this->projects, $this->ana);
+    $beach = new ManageProjects($this->projects)->create($this->ana, new ProjectInput('Beach house', '800', '600'))->value;
+    ProjectKit::house($this->projects, $this->bruno);
+    $brunos = new ManageProjects($this->projects)->create($this->bruno, new ProjectInput('Office', '800', '600'))->value;
+
+    DB::enableQueryLog();
+    $summaries = $this->projects->summaries($this->ana);
+    $queries = count(DB::getQueryLog());
+    DB::disableQueryLog();
+
+    $listed = array_map(
+        static fn (ProjectSummary $summary): array => [$summary->id->value, $summary->name, count($summary->rooms)],
+        $summaries,
+    );
+    $reopened = $this->projects->get($this->ana, new ProjectId($house));
+
+    expect($listed)->toBe([[$beach, 'Beach house', 0], [$house, 'House', 3]])
+        ->and($listed)->not->toContain([$brunos, 'Office', 0])
+        ->and(ProjectKit::described(array_reduce(
+            $summaries[1]->rooms,
+            static fn (Project $project, Room $room): Project => $project->withRoom($room),
+            Project::start('House', $this->ana, $reopened->plan),
+        )))
+        ->toBe(ProjectKit::described($reopened))
+        // The projects, their rooms, the rooms' frames and the rooms' points: one query each, however many projects.
+        ->and($queries)->toBe(4);
 });
 
 it('deletes a project with its rooms, frames and points', function (): void {

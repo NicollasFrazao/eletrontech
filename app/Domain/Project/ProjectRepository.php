@@ -40,7 +40,7 @@ interface ProjectRepository
     public function delete(AccountId $owner, ProjectId $id): void;
 
     /**
-     * Returns the owner's projects, by name.
+     * Returns the owner's projects, by name, each with its rooms.
      *
      * @return list<ProjectSummary>
      */

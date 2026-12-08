@@ -7,6 +7,13 @@ return [
     'empty' => 'You have no projects yet.',
     'open' => 'Open the editor',
     'new' => 'New project',
+
+    // The totals of a project's rooms on its line of the list (#135): each total already carries its unit.
+    'totals' => [
+        'rooms' => '{1} :count room|[2,*] :count rooms',
+        'line' => ':rooms: floor area :area, perimeter :perimeter, minimum general-purpose outlets :outlets (:outlet_load), minimum lighting load :lighting_load',
+        'no_rooms' => 'No rooms yet',
+    ],
     'fields' => [
         'name' => 'Name',
         'plan_width' => 'Plan width (cm)',

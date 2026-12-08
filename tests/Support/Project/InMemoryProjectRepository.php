@@ -60,7 +60,7 @@ final class InMemoryProjectRepository implements ProjectRepository
 
         foreach ($this->projects as $id => $project) {
             if ($project->owner->value === $owner->value) {
-                $summaries[] = new ProjectSummary(new ProjectId($id), $project->name);
+                $summaries[] = new ProjectSummary(new ProjectId($id), $project->name, $project->rooms);
             }
         }
 

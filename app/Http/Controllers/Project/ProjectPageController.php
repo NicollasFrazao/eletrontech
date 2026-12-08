@@ -32,7 +32,8 @@ final readonly class ProjectPageController
     ) {}
 
     /**
-     * Lists the person's projects, by name, each with a link to its editor, and the form that creates one.
+     * Lists the person's projects, by name, each with the totals of its rooms' results and a link to its editor,
+     * and the form that creates one.
      *
      * @throws AuthenticationException When nobody is signed in.
      */
