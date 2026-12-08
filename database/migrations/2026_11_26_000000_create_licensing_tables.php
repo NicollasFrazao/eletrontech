@@ -9,8 +9,9 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Tools, packages and the tools of each, licences (one per person) and the record of tool uses
-     * (the 2015 `tb_ferramenta`, `tb_pacote`, `pacote_ferramenta`, `usuario_pacote`, `tb_utilizacao`).
+     * Creates the tables for tools, packages and the tools of each, licences (one per person) and the
+     * record of tool uses (the 2015 `tb_ferramenta`, `tb_pacote`, `pacote_ferramenta`, `usuario_pacote`,
+     * `tb_utilizacao`).
      */
     public function up(): void
     {
