@@ -77,11 +77,38 @@ it('returns the project with every element, each measure in centimetres', functi
             'depth' => '400',
             'frames' => [['position' => 0, 'kind' => 'window', 'wall' => 'bottom', 'offset' => '100', 'width' => '60']],
             'points' => [],
+            'results' => [
+                'area' => ['value' => '10.02', 'unit' => 'm²', 'is_exact' => true],
+                'perimeter' => ['value' => '13.01', 'unit' => 'm', 'is_exact' => true],
+                'outlets' => ['value' => '1', 'unit' => null, 'is_exact' => true],
+                'outlet_load' => ['value' => '600', 'unit' => 'VA', 'is_exact' => true],
+                'lighting_load' => ['value' => '160', 'unit' => 'VA', 'is_exact' => true],
+            ],
         ])
         ->assertJsonPath('data.rooms.0.frames.1', [
             'position' => 1, 'kind' => 'window', 'wall' => 'left', 'offset' => '100', 'width' => '150',
         ])
         ->assertJsonPath('data.rooms.0.points.1', ['position' => 1, 'kind' => 'switch', 'from_left' => '300', 'from_top' => '0']);
+});
+
+it("carries each room's area, perimeter, outlets and lighting load, as the calculators give them", function (): void {
+    $this->actingAs($this->ana)->getJson("/projects/{$this->project}")
+        ->assertOk()
+        ->assertJsonPath('data.rooms.1.results', [
+            'area' => ['value' => '20', 'unit' => 'm²', 'is_exact' => true],
+            'perimeter' => ['value' => '18', 'unit' => 'm', 'is_exact' => true],
+            'outlets' => ['value' => '6', 'unit' => null, 'is_exact' => true],
+            'outlet_load' => ['value' => '2100', 'unit' => 'VA', 'is_exact' => true],
+            'lighting_load' => ['value' => '280', 'unit' => 'VA', 'is_exact' => true],
+        ]);
+
+    $this->actingAs($this->ana)
+        ->putJson("/projects/{$this->project}/rooms/Kitchen", ['room_type' => 'bedroom'])
+        ->assertSuccessful();
+
+    $this->actingAs($this->ana)->getJson("/projects/{$this->project}")
+        ->assertJsonPath('data.rooms.1.results.outlets.value', '4')
+        ->assertJsonPath('data.rooms.1.results.outlet_load.value', '400');
 });
 
 it('rounds to four decimal places a measure that has no exact decimal form', function (): void {
@@ -98,7 +125,8 @@ it('rounds to four decimal places a measure that has no exact decimal form', fun
     $this->actingAs($this->ana)->getJson("/projects/{$id}")
         ->assertOk()
         ->assertJsonPath('data.rooms.0.width', '33.3333')
-        ->assertJsonPath('data.rooms.0.depth', '50');
+        ->assertJsonPath('data.rooms.0.depth', '50')
+        ->assertJsonPath('data.rooms.0.results.perimeter', ['value' => '1.66666666667', 'unit' => 'm', 'is_exact' => false]);
 });
 
 it('makes every change of the editor', function (
@@ -115,7 +143,13 @@ it('makes every change of the editor', function (
 })->with([
     'add a room' => [...validChanges()['add a room'], 201, 'rooms.3', [
         'name' => 'Bedroom', 'type' => 'bedroom', 'left' => '500', 'top' => '400', 'width' => '500', 'depth' => '400',
-        'frames' => [], 'points' => [],
+        'frames' => [], 'points' => [], 'results' => [
+            'area' => ['value' => '20', 'unit' => 'm²', 'is_exact' => true],
+            'perimeter' => ['value' => '18', 'unit' => 'm', 'is_exact' => true],
+            'outlets' => ['value' => '4', 'unit' => null, 'is_exact' => true],
+            'outlet_load' => ['value' => '400', 'unit' => 'VA', 'is_exact' => true],
+            'lighting_load' => ['value' => '280', 'unit' => 'VA', 'is_exact' => true],
+        ],
     ]],
     'move a room' => [...validChanges()['move a room'], 204, 'rooms.2.width', '300'],
     'retype a room' => [...validChanges()['retype a room'], 204, 'rooms.*.type', ['living_room', 'pantry', 'bathroom']],

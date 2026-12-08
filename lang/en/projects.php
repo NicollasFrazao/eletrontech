@@ -86,6 +86,21 @@ return [
         'not_found' => 'The project or that element no longer exists. Reload the page to see the saved plan.',
         'failed' => 'The change could not be sent. Check the connection and try again.',
     ],
+
+    // What the calculators find for each room (#134), in the panel beside the plan, in the outline and under the
+    // room's name on the plan. `:name`, `:type` and each result, already with its unit, are filled in.
+    'results' => [
+        'heading' => 'Results of the room',
+        'none_selected' => 'Select a room, or a door, window or point in it, to see its results.',
+        'room' => ':name (:type)',
+        'area' => 'Floor area',
+        'perimeter' => 'Perimeter',
+        'outlets' => 'Minimum general-purpose outlets',
+        'outlet_load' => 'Load of the general-purpose outlets',
+        'lighting_load' => 'Minimum lighting load',
+        'compact' => ':area, :perimeter · outlets: :outlets (:outlet_load) · lighting: :lighting_load',
+        'outline' => 'Results: floor area :area, perimeter :perimeter, minimum general-purpose outlets :outlets (:outlet_load), minimum lighting load :lighting_load.',
+    ],
     'frame_kinds' => [
         'door' => 'Door',
         'window' => 'Window',

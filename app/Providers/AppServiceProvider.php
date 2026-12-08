@@ -7,6 +7,7 @@ namespace App\Providers;
 use App\Application\Calculation\Calculate;
 use App\Application\Calculation\DescribeCalculator;
 use App\Application\Calculation\ListCalculators;
+use App\Application\Project\MeasureRooms;
 use App\Application\UnitConversion\ConvertQuantity;
 use App\Application\UnitConversion\ListConvertibleUnits;
 use App\Console\ContextBase\AgentSurfaces;
@@ -104,6 +105,10 @@ final class AppServiceProvider extends ServiceProvider
         $this->app->bind(ListCalculators::class, fn (Application $app): ListCalculators => new ListCalculators(
             $app->make(CalculatorCatalog::class),
             $app->make(DescribeCalculator::class),
+        ));
+        // A project's rooms are measured by the same calculators as the calculator pages.
+        $this->app->bind(MeasureRooms::class, fn (Application $app): MeasureRooms => new MeasureRooms(
+            $app->make(Calculate::class),
         ));
     }
 }

@@ -207,22 +207,26 @@ function pointGroup(context, room, point) {
 }
 
 /**
- * One room: its floor and walls, its name, its doors and windows, and its points, dragged together.
+ * One room: its floor and walls, its name with its results in one line, its doors and windows, and its points,
+ * dragged together.
  */
 function roomGroup(context, room) {
     const { view, handlers } = context;
     const [x, y] = [view.x(room.left), view.y(room.top)];
     const width = Number(room.width) * view.scale;
+    const height = Number(room.depth) * view.scale;
     const group = new Konva.Group({ x, y, draggable: true });
     const key = keyOf('room', room.name);
 
     group.add(
-        new Konva.Rect({ width, height: Number(room.depth) * view.scale, fill: ROOM_FILL, stroke: WALL, strokeWidth: 2 }),
+        new Konva.Rect({ width, height, fill: ROOM_FILL, stroke: WALL, strokeWidth: 2 }),
         new Konva.Text({
             x: LABEL_PADDING,
             y: LABEL_PADDING,
             width: Math.max(width - 2 * LABEL_PADDING, 0),
-            text: room.name,
+            height: Math.max(height - 2 * LABEL_PADDING, 0),
+            ellipsis: true,
+            text: `${room.name}\n${handlers.summary(room)}`,
             fontSize: LABEL_SIZE,
             fill: WALL,
             wrap: 'char',
@@ -266,7 +270,8 @@ function selectionMark(layer, node) {
 /**
  * Draws the whole project in the box, replacing what was drawn before, and marks the selected element.
  * `handlers.onSelect(key, redraw)` hears a click on an element (null on the paper) or the start of a drag, which
- * must not draw again; `handlers.onMove(change)` hears a drop; `handlers.selected()` answers the selected key.
+ * must not draw again; `handlers.onMove(change)` hears a drop; `handlers.selected()` answers the selected key;
+ * `handlers.summary(room)` answers the line of a room's results under its name.
  */
 export function draw(stage, box, project, handlers) {
     const view = viewport(project.plan, box.clientWidth);

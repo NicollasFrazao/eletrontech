@@ -117,8 +117,12 @@ at `POST /tools/unit-converter/conversions`, answered with the page, or JSON for
   (`BernoulliEquation` with `FlowPoint`) and `Construction/` (`FloorAndWallTiles` and `BlockCount`
   sharing `MaterialCount` and `WasteAllowance`; `BtuSizing`).
 
-`App\Application\Calculation\Calculate` runs any of them: it reads the typed values by the schema, calls
-the calculator and rounds each number to 12 significant digits; `DescribeCalculator` describes one schema
+`App\Application\Calculation\Calculate` runs any of them: `handle()` reads the typed values by the schema, calls
+the calculator and rounds each number to 12 significant digits with `ResultLine::of()`; `result()` is the
+entry point for values already read (exact `Length`s, an option's identifier), which runs the calculator
+through the `CalculatorCatalog` and returns its exact `Result`, so another use case (the project's
+`MeasureRooms`, #134) can run a calculator without copying its rule and round as the calculator pages do;
+`DescribeCalculator` describes one schema
 and `ListCalculators` all of them, each with the `CalculatorGroup` its calculator declares.
 `App\Http\Controllers\Tools\CalculatorController` serves them as pages (E9, #65: the list by group at
 `GET /tools/calculators`, a form built from the schema at `GET /tools/calculators/{id}`, the result lines
@@ -294,13 +298,18 @@ page, the unit converter and the account layout) ends with `<x-site-footer />`
   `ManageProjects` (create, rename, delete), `ShowProjects` (list, open), and `EditRooms`, `EditFrames` and
   `EditPoints` (add, move, remove; `EditRooms` also retypes, and adds from a `RoomInput`). Measures arrive in centimetres as text and `Centimetres` reads them
   exactly. Each change loads the owner's project, applies one change of the aggregate and stores it.
+  `MeasureRooms` (#134) runs `Calculate::result()` on each room, its footprint's width as the length and its depth
+  as the width: `area-and-perimeter` as a rectangle, `outlet-count` with the room's type, and `lighting-power`;
+  it answers one `RoomResults` per room (area, perimeter, minimum outlets, their load and the lighting load as
+  `ResultLine`s). `AppServiceProvider` builds it with `Calculate`.
 - The port `ProjectRepository` (with `ProjectId`, `ProjectSummary` and `ProjectNotFound`) is implemented by
   `Infrastructure/Persistence/EloquentProjectRepository` over `projects`, `project_rooms`, `project_frames` and
   `project_points`; lengths are stored as exact fractions of metres, and a project is read back through the
   aggregate. Another person's project is not found. `ProjectServiceProvider` binds it.
 - The editor's JSON API (#104), behind `auth` and `verified`, in `Http/Controllers/Project/`:
   `GET /projects/{project}` (`ProjectController`) answers the project with every element, each frame and point
-  with its position and every measure in centimetres as text (`ProjectDocument`); `RoomController`,
+  with its position, every measure in centimetres as text and a `results` block per room from `MeasureRooms`
+  (`ProjectDocument`; each result its value, its unit's symbol and whether rounding changed it); `RoomController`,
   `FrameController` and `PointController` take one change each under `/projects/{project}/rooms/{room}`
   (`POST` adds, `PUT` moves, or retypes a room when it carries `room_type` alone, `DELETE` removes; frames and
   points by `/{position}`), each calling one use case
@@ -322,8 +331,10 @@ page, the unit converter and the account layout) ends with `<x-site-footer />`
   `drawing.js` (the plan as draggable groups: a room carries its doors, windows and points, and a drop hands
   the move to the editor), `elements.js` (the elements in keyboard order, their words, the arrow-key move),
   `changes.js` (a change as data, its opposite, and the position of a frame or point found again by what it
-  is), `history.js` (undo and redo) and `keyboard.js`. Every change, undo and redo is sent to the API, then
-  the project is read and drawn again, and the text outline is replaced with the server's; a 422 shows its
+  is), `history.js` (undo and redo), `keyboard.js` and `results.js` (the selected room's results in the panel
+  beside the plan, and each room's in one line under its name). Every change, undo and redo is sent to the API, then
+  the project is read and drawn again with its rooms' results, and the text outline (which gives each room's
+  results too) is replaced with the server's; a 422 shows its
   rule in the alert region. The forms beside the canvas add a room, a door or window, or a point; the canvas is
   a focusable `application` region whose selection is announced, and a legend, the shortcuts and the text
   outline describe it. The account layout takes an optional `wide` flag for a page that draws, and carries

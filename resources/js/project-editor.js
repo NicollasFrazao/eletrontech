@@ -1,7 +1,8 @@
 // The floor-plan editor (E6, #119, #120 and #133, ADR 0014). The saved project is the truth: the page reads it
 // from the JSON API and draws it whole. Every change (a form's addition, a room's new type, a drag, an arrow key, a
 // removal, an undo or a redo) is sent to the API, and then the project is read and drawn again, so a change the API
-// refuses disappears from the canvas and its rule is shown in the alert region.
+// refuses disappears from the canvas and its rule is shown in the alert region, and each room's results (#134), which
+// come with the project, stay current.
 import Konva from 'konva';
 import { ApiError, projectApi } from './project-editor/api.js';
 import { opposite, send, withCurrentRoom } from './project-editor/changes.js';
@@ -9,6 +10,7 @@ import { draw } from './project-editor/drawing.js';
 import { describe, elementsOf, nudged, removal, translated } from './project-editor/elements.js';
 import { createHistory } from './project-editor/history.js';
 import { listen } from './project-editor/keyboard.js';
+import { showResults, summary } from './project-editor/results.js';
 
 /**
  * The words of an API refusal: the rule of a 422, or the page's line for a 404 or a failed call.
@@ -128,6 +130,7 @@ function createEditor(page, project) {
         page.selection.textContent = state.selected === null
             ? page.text.nothing_selected
             : translated(page.text.selected, { element: describe(selectedItem(), page.text) });
+        showResults(page.results, state.project, selectedItem(), page.text);
     };
 
     // Sends one piece of work, then reads the saved project and draws it, whether the API took the work or not.
@@ -202,6 +205,7 @@ function createEditor(page, project) {
             }
         },
         showRoomType: () => showRoomType(page, state.project),
+        summary: (room) => summary(room, page.text),
         onSelect: (key, redraw) => editor.select(key, redraw),
         onMove: (change) => editor.change(change),
         render,
@@ -277,5 +281,6 @@ if (box !== null) {
         forms: document.querySelectorAll('form[data-adds]'),
         retype: document.getElementById('edit-room'),
         roomLists: document.querySelectorAll('select[data-rooms]'),
+        results: { name: document.getElementById('room-results-name'), values: document.getElementById('room-results-values') },
     });
 }
