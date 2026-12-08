@@ -25,7 +25,7 @@ final readonly class ViewProfile
     ) {}
 
     /**
-     * The profile.
+     * Returns the profile.
      *
      * @throws AccountNotFound When the account is not open.
      */

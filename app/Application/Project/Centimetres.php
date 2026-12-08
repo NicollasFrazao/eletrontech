@@ -18,7 +18,7 @@ final class Centimetres
     private const int PER_METRE = 100;
 
     /**
-     * The exact length of the text, in centimetres; a text that is not a number is refused on its field.
+     * Returns the exact length of the text, in centimetres; a text that is not a number is refused on its field.
      *
      * @throws InvalidProjectData When the text is not a number.
      */

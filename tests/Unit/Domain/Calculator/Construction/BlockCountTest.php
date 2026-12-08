@@ -15,7 +15,7 @@ use Tests\Support\Results;
 // n = ⌈A_wall × blocks per m² × (1 + waste)⌉, 10% waste unless said otherwise.
 
 /**
- * The blocks for a wall in metres and a block and joint in centimetres, with an optional waste percentage.
+ * Counts the blocks for a wall in metres and a block and joint in centimetres, with an optional waste percentage.
  */
 function blocks(string $length, string $height, string $blockLength, string $blockHeight, string $joint, ?string $waste = null): Result
 {

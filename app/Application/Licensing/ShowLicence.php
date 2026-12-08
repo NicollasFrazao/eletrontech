@@ -22,7 +22,7 @@ final readonly class ShowLicence
     ) {}
 
     /**
-     * The licence, or null when the person never had one.
+     * Returns the licence, or null when the person never had one.
      */
     public function handle(AccountId $account): ?LicenceView
     {

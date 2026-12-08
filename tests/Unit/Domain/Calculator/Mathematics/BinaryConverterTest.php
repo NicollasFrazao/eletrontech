@@ -12,7 +12,7 @@ use Tests\Support\Results;
 // (decimal) and 0–9, A–F (hexadecimal). 255 = 11111111₂ = 377₈ = FF₁₆; 2⁶⁴ = 10000000000000000₁₆.
 
 /**
- * The number in the four bases, as the converter writes it.
+ * Returns the number in the four bases, as the converter writes it.
  *
  * @return array{string, string, string, string}
  */

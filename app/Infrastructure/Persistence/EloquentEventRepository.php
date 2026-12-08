@@ -38,7 +38,7 @@ final readonly class EloquentEventRepository implements EventRepository
     }
 
     /**
-     * The owner's event with that id.
+     * Finds the owner's event with that id.
      *
      * @throws EventNotFound When it is not the owner's.
      */
@@ -68,7 +68,7 @@ final readonly class EloquentEventRepository implements EventRepository
     }
 
     /**
-     * The owner's events in the period, by moment.
+     * Finds the owner's events in the period, by moment.
      *
      * @return list<Event>
      */
@@ -78,7 +78,7 @@ final readonly class EloquentEventRepository implements EventRepository
     }
 
     /**
-     * The owner's events whose title or description holds the term, by moment.
+     * Finds the owner's events whose title or description holds the term, by moment.
      *
      * @return list<Event>
      */
@@ -92,7 +92,7 @@ final readonly class EloquentEventRepository implements EventRepository
     }
 
     /**
-     * Every event of the owner, by moment.
+     * Lists every event of the owner, by moment.
      *
      * @return list<Event>
      */

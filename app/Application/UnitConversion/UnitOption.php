@@ -23,7 +23,7 @@ final readonly class UnitOption
     ) {}
 
     /**
-     * The option for a domain unit.
+     * Creates the option for a domain unit.
      */
     public static function of(Unit $unit): self
     {

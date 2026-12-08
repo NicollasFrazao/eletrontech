@@ -16,7 +16,7 @@ use Tests\Support\Results;
 // d come from the 2015 tables (LuminaireTables).
 
 /**
- * The inputs of a 6 × 4 m room, 2.75 m high, work plane at 0.75 m, luminaires hanging 0.8 m: h = 1.2 m and K = 2.
+ * Returns the inputs of a 6 × 4 m room, 2.75 m high, work plane at 0.75 m, luminaires hanging 0.8 m: h = 1.2 m and K = 2.
  *
  * @param  array<string, mixed>  $overrides
  */

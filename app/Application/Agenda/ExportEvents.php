@@ -25,7 +25,7 @@ final readonly class ExportEvents
     ) {}
 
     /**
-     * The document, named `events-<date>-<time>` with the format's extension.
+     * Returns the document, named `events-<date>-<time>` with the format's extension.
      */
     public function handle(AccountId $owner, ExportFormat $format): Download
     {

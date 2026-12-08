@@ -17,7 +17,7 @@ final readonly class ListCalculators
     ) {}
 
     /**
-     * Every calculator, in catalogue order, with its inputs in the order a form shows them.
+     * Lists every calculator, in catalogue order, with its inputs in the order a form shows them.
      */
     public function handle(): CalculatorList
     {

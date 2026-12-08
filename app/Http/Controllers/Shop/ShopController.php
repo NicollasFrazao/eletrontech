@@ -21,7 +21,7 @@ final readonly class ShopController
     ) {}
 
     /**
-     * Every ready-made package and the custom package.
+     * Lists every ready-made package and the custom package.
      */
     public function index(): View
     {
@@ -29,7 +29,7 @@ final readonly class ShopController
     }
 
     /**
-     * One package with its tools and the purchase form.
+     * Shows one package with its tools and the purchase form.
      *
      * @throws NotFoundHttpException When no ready-made package has the id.
      */
@@ -45,7 +45,7 @@ final readonly class ShopController
     }
 
     /**
-     * The custom package: every tool to pick from, and the purchase form.
+     * Shows the custom package: every tool to pick from, and the purchase form.
      */
     public function custom(): View
     {

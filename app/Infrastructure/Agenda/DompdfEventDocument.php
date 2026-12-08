@@ -20,7 +20,7 @@ final readonly class DompdfEventDocument implements EventDocument
     ) {}
 
     /**
-     * The document's bytes.
+     * Renders the events and returns the document's bytes.
      *
      * @param  list<Event>  $events
      */

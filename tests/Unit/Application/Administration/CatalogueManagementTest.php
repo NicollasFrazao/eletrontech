@@ -26,7 +26,7 @@ use Tests\Support\Licensing\InMemoryToolRepository;
  */
 
 /**
- * The tool identifiers of a package.
+ * Lists the tool identifiers of a package.
  *
  * @return list<string>
  */

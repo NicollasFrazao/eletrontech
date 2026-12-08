@@ -26,7 +26,7 @@ final class UploadRequest extends FormRequest
     private const int KILOBYTE = 1024;
 
     /**
-     * The shape of the input.
+     * Returns the rules the input is validated against.
      *
      * @return array<string, list<string>>
      */
@@ -39,7 +39,7 @@ final class UploadRequest extends FormRequest
     }
 
     /**
-     * The folder, or null for the root.
+     * Returns the folder, or null for the root.
      */
     public function folder(): ?int
     {
@@ -58,7 +58,7 @@ final class UploadRequest extends FormRequest
     }
 
     /**
-     * The input of the upload use case, with the media type read from the content.
+     * Builds the input of the upload use case, with the media type read from the content.
      *
      * @throws AuthenticationException When nobody is signed in.
      * @throws UnexpectedValueException When the validated file is missing.

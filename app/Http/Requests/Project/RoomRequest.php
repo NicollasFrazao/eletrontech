@@ -19,7 +19,7 @@ final class RoomRequest extends FormRequest
     private const int MAX_LENGTH = 255;
 
     /**
-     * The shape of the input; the name is sent only when the room is added.
+     * Returns the rules the input is validated against; the name is sent only when the room is added.
      *
      * @return array<string, list<string>>
      */
@@ -32,7 +32,7 @@ final class RoomRequest extends FormRequest
     }
 
     /**
-     * The name of the room being added.
+     * Returns the name of the room being added.
      */
     public function name(): string
     {
@@ -40,7 +40,7 @@ final class RoomRequest extends FormRequest
     }
 
     /**
-     * Where the room lies in the plan.
+     * Tells where the room lies in the plan.
      */
     public function footprint(): FootprintInput
     {

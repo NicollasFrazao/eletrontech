@@ -28,7 +28,7 @@ use Illuminate\Validation\ValidationException;
 final readonly class ProfileController
 {
     /**
-     * The use cases of the page, grouped so the controller takes one dependency per concern.
+     * Takes the use cases of the page, grouped so the controller takes one dependency per concern.
      */
     public function __construct(
         private ViewProfile $view,
@@ -36,7 +36,7 @@ final readonly class ProfileController
     ) {}
 
     /**
-     * The profile page.
+     * Shows the profile page.
      *
      * @throws AuthenticationException When nobody is signed in.
      * @throws AccountNotFound When the account was closed meanwhile.

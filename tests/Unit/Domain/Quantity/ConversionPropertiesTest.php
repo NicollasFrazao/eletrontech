@@ -15,7 +15,7 @@ use Eris\Generators;
 use Tests\Support\Property;
 
 /**
- * Decimal numbers from about 10^-21 to 10^24, positive and negative, as a person could type them.
+ * Generates decimal numbers from about 10^-21 to 10^24, positive and negative, as a person could type them.
  */
 function decimals(): Generator
 {
@@ -27,7 +27,7 @@ function decimals(): Generator
 }
 
 /**
- * Non-zero decimal numbers.
+ * Generates non-zero decimal numbers.
  */
 function nonZeroDecimals(): Generator
 {
@@ -35,7 +35,7 @@ function nonZeroDecimals(): Generator
 }
 
 /**
- * Three units of one dimension, drawn from the whole catalogue.
+ * Picks three units of one dimension, drawn from the whole catalogue.
  */
 function unitsOfOneDimension(): Generator
 {

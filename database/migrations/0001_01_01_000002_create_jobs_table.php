@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Creates the jobs, job batches and failed jobs tables.
      */
     public function up(): void
     {
@@ -50,7 +50,7 @@ return new class extends Migration
     }
 
     /**
-     * Reverse the migrations.
+     * Drops the jobs, job batches and failed jobs tables.
      */
     public function down(): void
     {

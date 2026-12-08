@@ -42,7 +42,7 @@ final class User extends Authenticatable implements FilamentUser, MustVerifyEmai
     use Notifiable;
 
     /**
-     * Whether this account may enter the admin panel; Filament answers 403 when it may not.
+     * Tells whether this account may enter the admin panel; Filament answers 403 when it may not.
      *
      * The decision is AuthoriseAdministration's, so the panel and any later check share one rule.
      *

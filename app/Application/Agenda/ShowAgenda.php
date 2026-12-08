@@ -22,7 +22,7 @@ final readonly class ShowAgenda
     ) {}
 
     /**
-     * The events of a month ("YYYY-MM"), by date and time.
+     * Returns the events of a month ("YYYY-MM"), by date and time.
      *
      * @return list<Event>
      *
@@ -40,7 +40,7 @@ final readonly class ShowAgenda
     }
 
     /**
-     * The events whose title or description holds the term; none for a blank term.
+     * Finds the events whose title or description holds the term; none for a blank term.
      *
      * @return list<Event>
      */
@@ -52,7 +52,7 @@ final readonly class ShowAgenda
     }
 
     /**
-     * One of the owner's events.
+     * Returns one of the owner's events.
      *
      * @throws EventNotFound When it is not the owner's.
      */

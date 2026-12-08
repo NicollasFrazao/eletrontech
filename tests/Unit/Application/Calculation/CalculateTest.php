@@ -23,7 +23,7 @@ use App\Domain\Calculator\UnknownCalculator;
 use App\Domain\Quantity\UnitCatalogue;
 
 /**
- * The use case over a small catalogue.
+ * Creates the use case over a small catalogue.
  */
 function calculate(CalculationInput $input): array
 {
@@ -140,7 +140,7 @@ it('refuses to describe an unknown calculator', function (): void {
 })->throws(UnknownCalculator::class);
 
 /**
- * The list use case over a catalogue of these calculators.
+ * Creates the list use case over a catalogue of these calculators.
  */
 function listCalculators(Calculator ...$calculators): ListCalculators
 {

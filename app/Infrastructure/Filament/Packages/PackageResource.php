@@ -39,7 +39,7 @@ final class PackageResource extends FilamentResource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     /**
-     * "Package", as the panel names one.
+     * Returns "Package", as the panel names one.
      */
     #[Override]
     public static function getModelLabel(): string
@@ -48,7 +48,7 @@ final class PackageResource extends FilamentResource
     }
 
     /**
-     * "Packages", as the navigation and the list name them.
+     * Returns "Packages", as the navigation and the list name them.
      */
     #[Override]
     public static function getPluralModelLabel(): string
@@ -57,7 +57,7 @@ final class PackageResource extends FilamentResource
     }
 
     /**
-     * The free and the ready-made packages, not the custom ones people made.
+     * Narrows the query to the free and the ready-made packages, not the custom ones people made.
      *
      * @return Builder<PackageRecord>
      */
@@ -68,7 +68,7 @@ final class PackageResource extends FilamentResource
     }
 
     /**
-     * The name, the tools, and the price and days of a package that is sold.
+     * Defines the form: the name, the tools, and the price and days of a package that is sold.
      */
     #[Override]
     public static function form(Schema $schema): Schema
@@ -77,7 +77,7 @@ final class PackageResource extends FilamentResource
     }
 
     /**
-     * The list: each package with its kind, how many tools it has, its price and its days.
+     * Defines the list: each package with its kind, how many tools it has, its price and its days.
      */
     #[Override]
     public static function table(Table $table): Table
@@ -101,7 +101,7 @@ final class PackageResource extends FilamentResource
     }
 
     /**
-     * The list, the create page and the edit page.
+     * Lists the pages: the list, the create page and the edit page.
      */
     #[Override]
     public static function getPages(): array

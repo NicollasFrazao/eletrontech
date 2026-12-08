@@ -33,7 +33,7 @@ final class FeedbackResource extends FilamentResource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChatBubbleLeftEllipsis;
 
     /**
-     * "Feedback message", as the panel names one.
+     * Returns "Feedback message", as the panel names one.
      */
     #[Override]
     public static function getModelLabel(): string
@@ -42,7 +42,7 @@ final class FeedbackResource extends FilamentResource
     }
 
     /**
-     * "Feedback", as the navigation and the list name them.
+     * Returns "Feedback", as the navigation and the list name them.
      */
     #[Override]
     public static function getPluralModelLabel(): string
@@ -51,7 +51,7 @@ final class FeedbackResource extends FilamentResource
     }
 
     /**
-     * No message is written here: a person sends it from the feedback form.
+     * Refuses to write a message here: a person sends it from the feedback form.
      */
     #[Override]
     public static function canCreate(): bool
@@ -60,7 +60,7 @@ final class FeedbackResource extends FilamentResource
     }
 
     /**
-     * The list: the date, the author, the subject and the whole message, searched by author or text.
+     * Defines the list: the date, the author, the subject and the whole message, searched by author or text.
      */
     #[Override]
     public static function table(Table $table): Table
@@ -82,7 +82,7 @@ final class FeedbackResource extends FilamentResource
     }
 
     /**
-     * The list only.
+     * Lists the pages: the list only.
      */
     #[Override]
     public static function getPages(): array

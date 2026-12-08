@@ -29,7 +29,7 @@ final readonly class SignIn
     ) {}
 
     /**
-     * The account signed in to; opening the session is the caller's.
+     * Signs in and returns the account; opening the session is the caller's.
      *
      * @throws InvalidCredentials When the email has no open account, the password is wrong, or the account expired.
      */

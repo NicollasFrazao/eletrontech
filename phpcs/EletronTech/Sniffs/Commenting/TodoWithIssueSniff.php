@@ -18,7 +18,7 @@ final class TodoWithIssueSniff implements Sniff
     private const string UNTRACKED_MARKER = '/\b(TODO|FIXME)\b(?!\(#\d+\))/';
 
     /**
-     * Comment tokens this sniff reads.
+     * Lists the comment tokens this sniff reads.
      *
      * @return list<int|string>
      */

@@ -53,7 +53,7 @@ final readonly class EloquentFileIndex implements FileIndex
     }
 
     /**
-     * The owner's folder with that id.
+     * Finds the owner's folder with that id.
      *
      * @throws FolderNotFound When it is not the owner's.
      */
@@ -63,7 +63,7 @@ final readonly class EloquentFileIndex implements FileIndex
     }
 
     /**
-     * The folders, then the files, of the folder, each by name.
+     * Lists the folders, then the files, of the folder, each by name.
      *
      * @throws FolderNotFound When the folder is not the owner's.
      */
@@ -107,7 +107,7 @@ final readonly class EloquentFileIndex implements FileIndex
     }
 
     /**
-     * The owner's file with that id.
+     * Finds the owner's file with that id.
      *
      * @throws FileNotFound When it is not the owner's.
      */
@@ -146,7 +146,7 @@ final readonly class EloquentFileIndex implements FileIndex
     }
 
     /**
-     * Every file under the folder, keyed by its path inside it.
+     * Lists every file under the folder, keyed by its path inside it.
      *
      * @return array<string, StoredFile>
      *
@@ -174,7 +174,7 @@ final readonly class EloquentFileIndex implements FileIndex
     }
 
     /**
-     * The sum of the sizes of the owner's files.
+     * Adds up the sizes of the owner's files.
      */
     public function usage(AccountId $owner): int
     {

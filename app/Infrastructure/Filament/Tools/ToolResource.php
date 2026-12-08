@@ -37,7 +37,7 @@ final class ToolResource extends FilamentResource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedWrenchScrewdriver;
 
     /**
-     * "Tool", as the panel names one.
+     * Returns "Tool", as the panel names one.
      */
     #[Override]
     public static function getModelLabel(): string
@@ -46,7 +46,7 @@ final class ToolResource extends FilamentResource
     }
 
     /**
-     * "Tools", as the navigation and the list name them.
+     * Returns "Tools", as the navigation and the list name them.
      */
     #[Override]
     public static function getPluralModelLabel(): string
@@ -55,7 +55,7 @@ final class ToolResource extends FilamentResource
     }
 
     /**
-     * No tool is made here: it would have no code behind it.
+     * Refuses to make a tool here: it would have no code behind it.
      */
     #[Override]
     public static function canCreate(): bool
@@ -64,7 +64,7 @@ final class ToolResource extends FilamentResource
     }
 
     /**
-     * The name; the identifier is the code's and is shown fixed.
+     * Defines the form: the name; the identifier is the code's and is shown fixed.
      */
     #[Override]
     public static function form(Schema $schema): Schema
@@ -76,7 +76,7 @@ final class ToolResource extends FilamentResource
     }
 
     /**
-     * The list: each tool with its identifier and how many packages hold it.
+     * Defines the list: each tool with its identifier and how many packages hold it.
      */
     #[Override]
     public static function table(Table $table): Table
@@ -94,7 +94,7 @@ final class ToolResource extends FilamentResource
     }
 
     /**
-     * The list and the edit page; there is no create page.
+     * Lists the pages: the list and the edit page; there is no create page.
      */
     #[Override]
     public static function getPages(): array

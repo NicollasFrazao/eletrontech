@@ -19,7 +19,7 @@ use UnexpectedValueException;
 final readonly class EloquentToolRepository implements ToolRepository
 {
     /**
-     * Every tool, by name.
+     * Lists every tool, by name.
      *
      * @return list<Tool>
      */
@@ -29,7 +29,7 @@ final readonly class EloquentToolRepository implements ToolRepository
     }
 
     /**
-     * The tools with these identifiers, in the order given; unknown ones are left out.
+     * Finds the tools with these identifiers, in the order given; unknown ones are left out.
      *
      * @param  list<ToolId>  $ids
      *
@@ -51,7 +51,7 @@ final readonly class EloquentToolRepository implements ToolRepository
     }
 
     /**
-     * Whether a row has the identifier.
+     * Tells whether a row has the identifier.
      */
     public function exists(ToolId $id): bool
     {

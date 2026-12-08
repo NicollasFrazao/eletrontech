@@ -16,7 +16,7 @@ use App\Domain\Account\PhoneType;
 final class ContactPhones
 {
     /**
-     * The phone, checked.
+     * Checks the phone and returns it.
      *
      * @throws InvalidAccountData When the number is not a phone number, the type is unknown, or a mobile type has a landline.
      */

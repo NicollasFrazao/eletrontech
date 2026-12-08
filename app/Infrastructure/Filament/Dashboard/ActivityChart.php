@@ -14,7 +14,7 @@ use Override;
 final class ActivityChart extends ChartWidget
 {
     /**
-     * "Activity in the last 30 days".
+     * Returns "Activity in the last 30 days".
      */
     #[Override]
     public function getHeading(): string
@@ -23,7 +23,7 @@ final class ActivityChart extends ChartWidget
     }
 
     /**
-     * Each type with its count in words, for those who cannot see the chart.
+     * Describes each type with its count in words, for those who cannot see the chart.
      */
     #[Override]
     public function getChartAssistiveContent(): string

@@ -40,7 +40,7 @@ final class AccountSearch
     }
 
     /**
-     * ACTIVE, or DEACTIVATED while the account has a reactivation deadline.
+     * Returns ACTIVE, or DEACTIVATED while the account has a reactivation deadline.
      */
     public static function status(User $user): string
     {

@@ -14,7 +14,7 @@ use Tests\Support\Results;
 // S = 2πr(r + h), V = πr²h.
 
 /**
- * The result for a solid, its dimensions given in metres.
+ * Calculates the result for a solid, its dimensions given in metres.
  *
  * @param  array<string, int|string>  $metres
  */

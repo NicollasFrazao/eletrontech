@@ -15,7 +15,7 @@ use Tests\Support\Results;
 // apothem a = s / (2 tan(180°/n)), so a = s√3/2 for the hexagon and 0.688190960236 × s for the pentagon.
 
 /**
- * The result for a shape, its dimensions given in metres.
+ * Calculates the result for a shape, its dimensions given in metres.
  *
  * @param  array<string, int|string>  $metres
  */

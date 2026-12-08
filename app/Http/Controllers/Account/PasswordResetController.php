@@ -28,7 +28,7 @@ final readonly class PasswordResetController
     ) {}
 
     /**
-     * The form that asks for a link.
+     * Shows the form that asks for a link.
      */
     public function request(): View
     {
@@ -47,7 +47,7 @@ final readonly class PasswordResetController
     }
 
     /**
-     * The form a link opens.
+     * Shows the form a link opens.
      */
     public function edit(string $token): View
     {

@@ -21,7 +21,7 @@ final class PointRequest extends FormRequest
     private const int MAX_LENGTH = 255;
 
     /**
-     * The shape of the input; the kind is sent only when the point is added.
+     * Returns the rules the input is validated against; the kind is sent only when the point is added.
      *
      * @return array<string, list<mixed>>
      */
@@ -36,7 +36,7 @@ final class PointRequest extends FormRequest
     }
 
     /**
-     * The kind of the point being added.
+     * Returns the kind of the point being added.
      */
     public function kind(): ElectricalPointKind
     {
@@ -44,7 +44,7 @@ final class PointRequest extends FormRequest
     }
 
     /**
-     * Where the point lies in its room.
+     * Tells where the point lies in its room.
      */
     public function placement(): PointPlacement
     {

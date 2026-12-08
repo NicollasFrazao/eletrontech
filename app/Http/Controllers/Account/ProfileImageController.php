@@ -47,7 +47,7 @@ final readonly class ProfileImageController
     }
 
     /**
-     * The picture of that kind, as JPEG.
+     * Returns the picture of that kind, as JPEG.
      *
      * @throws AuthenticationException When nobody is signed in.
      * @throws AccountNotFound When the account was closed meanwhile.

@@ -23,7 +23,7 @@ final readonly class ShowProjects
     ) {}
 
     /**
-     * The owner's projects, by name.
+     * Lists the owner's projects, by name.
      *
      * @return list<ProjectSummary>
      */
@@ -33,7 +33,7 @@ final readonly class ShowProjects
     }
 
     /**
-     * One of the owner's projects with its rooms, frames and points.
+     * Returns one of the owner's projects with its rooms, frames and points.
      *
      * @throws ProjectNotFound When it is not the owner's.
      */

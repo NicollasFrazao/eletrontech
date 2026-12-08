@@ -19,7 +19,7 @@ final class ProjectRequest extends FormRequest
     private const int MAX_LENGTH = 255;
 
     /**
-     * The shape of the input.
+     * Returns the rules the input is validated against.
      *
      * @return array<string, list<string>>
      */
@@ -31,7 +31,7 @@ final class ProjectRequest extends FormRequest
     }
 
     /**
-     * The input of the use case that creates the project.
+     * Builds the input of the use case that creates the project.
      */
     public function toInput(): ProjectInput
     {

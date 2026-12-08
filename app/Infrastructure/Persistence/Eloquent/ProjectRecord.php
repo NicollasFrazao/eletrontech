@@ -25,7 +25,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 final class ProjectRecord extends Model
 {
     /**
-     * The project's rooms, in their order.
+     * Relates the project's rooms, in their order.
      *
      * @return HasMany<RoomRecord, $this>
      */

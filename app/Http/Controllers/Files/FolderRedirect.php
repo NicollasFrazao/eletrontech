@@ -12,7 +12,7 @@ use Illuminate\Http\RedirectResponse;
 final class FolderRedirect
 {
     /**
-     * The redirect to the folder (null for the root), with a status line when one is given.
+     * Builds the redirect to the folder (null for the root), with a status line when one is given.
      */
     public static function to(?int $folder, ?string $status = null): RedirectResponse
     {

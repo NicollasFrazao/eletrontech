@@ -62,7 +62,7 @@ final readonly class EloquentProjectRepository implements ProjectRepository
     }
 
     /**
-     * The owner's project with its rooms, frames and points.
+     * Finds the owner's project with its rooms, frames and points.
      *
      * @throws ProjectNotFound When it is not the owner's.
      * @throws UnexpectedValueException When the rows hold a project the rules refuse.
@@ -103,7 +103,7 @@ final readonly class EloquentProjectRepository implements ProjectRepository
     }
 
     /**
-     * The owner's projects, by name then by id.
+     * Lists the owner's projects, by name then by id.
      *
      * @return list<ProjectSummary>
      */

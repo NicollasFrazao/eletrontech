@@ -24,7 +24,7 @@ final readonly class AuthoriseToolUse
     ) {}
 
     /**
-     * Allowed when the person's licence is running and its package includes the tool.
+     * Tells whether the person may use the tool: allowed when the person's licence is running and its package includes the tool.
      */
     public function handle(AccountId $account, string $tool): ToolAccess
     {

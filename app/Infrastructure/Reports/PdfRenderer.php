@@ -18,7 +18,7 @@ final readonly class PdfRenderer
     ) {}
 
     /**
-     * The PDF's bytes for the view with its data.
+     * Renders the view with its data and returns the PDF's bytes.
      *
      * @param  view-string  $view
      * @param  array<string, mixed>  $data

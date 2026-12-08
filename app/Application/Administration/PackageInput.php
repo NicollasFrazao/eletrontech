@@ -36,7 +36,7 @@ final readonly class PackageInput
     ) {}
 
     /**
-     * The name and the tools, with the everyday tools added.
+     * Returns the name and the tools, with the everyday tools added.
      *
      * @throws InvalidCatalogueName When the name is blank or too long.
      * @throws UnknownTool When an identifier cannot be a tool's.
@@ -48,7 +48,7 @@ final readonly class PackageInput
     }
 
     /**
-     * The price and the days.
+     * Returns the price and the days.
      *
      * @throws InvalidPrice When the price is not an amount from 0.00 to 99,999.99.
      * @throws InvalidUsageDays When the days are outside 7 to 365.

@@ -16,8 +16,8 @@ final readonly class AuthoriseAdministration
     public function __construct(private AccountRepository $accounts) {}
 
     /**
-     * Allowed for an open account whose role administers and whose email is confirmed; a closed or
-     * unknown account is refused, not an error.
+     * Tells whether the account may administer: allowed for an open account whose role administers and whose
+     * email is confirmed; a closed or unknown account is refused, not an error.
      */
     public function handle(AccountId $id): bool
     {

@@ -64,7 +64,7 @@ final readonly class FileController
     }
 
     /**
-     * The file's properties.
+     * Shows the file's properties.
      *
      * @throws AuthenticationException When nobody is signed in.
      * @throws NotFoundHttpException When the file is not the person's.
@@ -81,7 +81,7 @@ final readonly class FileController
     }
 
     /**
-     * The file's content as an attachment.
+     * Sends the file's content as an attachment.
      *
      * @throws AuthenticationException When nobody is signed in.
      * @throws NotFoundHttpException When the file is not the person's.

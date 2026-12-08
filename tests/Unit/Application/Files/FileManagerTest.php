@@ -43,7 +43,7 @@ function uploadText(InMemoryFileIndex $index, InMemoryFileStore $store, int $own
 }
 
 /**
- * A recorder that writes into the given log, at a fixed time.
+ * Creates a recorder that writes into the given log, at a fixed time.
  */
 function downloadRecorder(InMemoryActivityLog $log = new InMemoryActivityLog): ActivityRecorder
 {

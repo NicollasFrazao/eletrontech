@@ -22,7 +22,7 @@ use Tests\Support\Account\SignedUp;
 uses(RefreshDatabase::class);
 
 /**
- * Ana, a confirmed administrator signed in to the panel, and Bia, a member; the log holds only the
+ * Creates Ana, a confirmed administrator signed in to the panel, and Bia, a member; the log holds only the
  * entries written here, so each test knows every row.
  *
  * @return array{User, User}
@@ -62,7 +62,7 @@ function capturedReport(string $view): ArrayObject
 }
 
 /**
- * The export of a list page, called the way the header button does it.
+ * Downloads the export of a list page, called the way the header button does it.
  */
 function exportPdf(Testable $page): Testable
 {

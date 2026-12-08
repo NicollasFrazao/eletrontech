@@ -29,7 +29,7 @@ final readonly class EloquentActivityLog implements ActivityLog
     }
 
     /**
-     * The latest rows of the account, newest first (by time, then by insertion).
+     * Returns the latest rows of the account, newest first (by time, then by insertion).
      *
      * @param  positive-int  $limit
      *

@@ -17,7 +17,7 @@ final class CreateFolderRequest extends FormRequest
     private const int MAX_LENGTH = 255;
 
     /**
-     * The shape of the input.
+     * Returns the rules the input is validated against.
      *
      * @return array<string, list<string>>
      */
@@ -30,7 +30,7 @@ final class CreateFolderRequest extends FormRequest
     }
 
     /**
-     * The parent folder, or null for the root.
+     * Returns the parent folder, or null for the root.
      */
     public function parent(): ?int
     {

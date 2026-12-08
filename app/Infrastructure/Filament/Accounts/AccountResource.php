@@ -41,7 +41,7 @@ final class AccountResource extends FilamentResource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
 
     /**
-     * "Account", as the panel names one.
+     * Returns "Account", as the panel names one.
      */
     #[Override]
     public static function getModelLabel(): string
@@ -50,7 +50,7 @@ final class AccountResource extends FilamentResource
     }
 
     /**
-     * "Accounts", as the navigation and the list name them.
+     * Returns "Accounts", as the navigation and the list name them.
      */
     #[Override]
     public static function getPluralModelLabel(): string
@@ -59,7 +59,7 @@ final class AccountResource extends FilamentResource
     }
 
     /**
-     * The open accounts only.
+     * Narrows the query to the open accounts.
      *
      * @return Builder<User>
      */
@@ -70,7 +70,7 @@ final class AccountResource extends FilamentResource
     }
 
     /**
-     * No account is made here: a person signs up, and gets the initial licence that way.
+     * Refuses to make an account here: a person signs up, and gets the initial licence that way.
      */
     #[Override]
     public static function canCreate(): bool
@@ -79,7 +79,7 @@ final class AccountResource extends FilamentResource
     }
 
     /**
-     * The details an administrator may change, the name and the phone, as on the owner's profile; the
+     * Defines the details an administrator may change, the name and the phone, as on the owner's profile; the
      * CPF and the email are shown and fixed.
      */
     #[Override]
@@ -98,7 +98,7 @@ final class AccountResource extends FilamentResource
     }
 
     /**
-     * The list: who, how they are reached, the role and whether the account is in use.
+     * Defines the list: who, how they are reached, the role and whether the account is in use.
      */
     #[Override]
     public static function table(Table $table): Table
@@ -131,7 +131,7 @@ final class AccountResource extends FilamentResource
     }
 
     /**
-     * The list and the edit page; there is no create page.
+     * Lists the pages: the list and the edit page; there is no create page.
      */
     #[Override]
     public static function getPages(): array

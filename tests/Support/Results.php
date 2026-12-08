@@ -16,7 +16,7 @@ use OutOfBoundsException;
 final class Results
 {
     /**
-     * The exact value, as a fraction in the unit it is shown in ("1/1200"), or the text, of a named value; the
+     * Returns the exact value, as a fraction in the unit it is shown in ("1/1200"), or the text, of a named value; the
      * answers are searched first, then the intermediate values.
      */
     public static function exact(Result $result, string $name): string
@@ -27,7 +27,7 @@ final class Results
     }
 
     /**
-     * The value rounded as the application shows it, to 12 significant digits.
+     * Returns the value rounded as the application shows it, to 12 significant digits.
      */
     public static function shown(Result $result, string $name): string
     {
@@ -37,7 +37,7 @@ final class Results
     }
 
     /**
-     * The symbol of the unit a named value is shown in.
+     * Returns the symbol of the unit a named value is shown in.
      */
     public static function unit(Result $result, string $name): ?string
     {
@@ -45,7 +45,7 @@ final class Results
     }
 
     /**
-     * The names of the answers, in order.
+     * Lists the names of the answers, in order.
      *
      * @return list<string>
      */

@@ -25,7 +25,7 @@ final readonly class FeedbackController
     ) {}
 
     /**
-     * The form, with the subjects to choose from.
+     * Shows the form, with the subjects to choose from.
      */
     public function create(): View
     {

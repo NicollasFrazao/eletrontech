@@ -57,7 +57,7 @@ final class AccountKit
     }
 
     /**
-     * A valid sign-up, with any field replaced.
+     * Returns a valid sign-up, with any field replaced.
      */
     public static function input(
         string $email = 'ana@example.com',

@@ -35,7 +35,7 @@ final class PackageForm
     private const int TOOL_COLUMNS = 2;
 
     /**
-     * The fields: the name, the tools besides the everyday ones, and the price and the days, which the
+     * Defines the fields: the name, the tools besides the everyday ones, and the price and the days, which the
      * free package has not since it is not sold.
      *
      * @return list<Component>
@@ -63,7 +63,7 @@ final class PackageForm
     }
 
     /**
-     * The values as the use cases take them; a missing or unreadable value becomes one they refuse.
+     * Returns the values as the use cases take them; a missing or unreadable value becomes one they refuse.
      *
      * @param  array<string, mixed>  $data
      */
@@ -81,7 +81,7 @@ final class PackageForm
     }
 
     /**
-     * The tools of the package to tick, without the everyday ones every package carries.
+     * Lists the tools of the package to tick, without the everyday ones every package carries.
      *
      * @return list<string>
      */
@@ -91,7 +91,7 @@ final class PackageForm
     }
 
     /**
-     * The error of the form for a refused value, on the field that holds it.
+     * Returns the error of the form for a refused value, on the field that holds it.
      */
     public static function refused(LicensingError $error): ValidationException
     {

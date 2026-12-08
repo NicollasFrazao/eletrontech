@@ -18,7 +18,7 @@ use Tests\Support\Results;
 // (Torricelli).
 
 /**
- * The water flow of the example, with one value left out.
+ * Describes the water flow of the example, with one value left out.
  *
  * @return array<string, Density|Pressure|Velocity|Length>
  */

@@ -18,7 +18,7 @@ final readonly class ManifestController
     public const string THEME_COLOUR = '#0f172a';
 
     /**
-     * The manifest as `application/manifest+json`.
+     * Returns the manifest as `application/manifest+json`.
      */
     public function show(): JsonResponse
     {

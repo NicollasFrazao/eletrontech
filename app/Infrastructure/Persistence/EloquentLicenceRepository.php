@@ -23,7 +23,7 @@ final readonly class EloquentLicenceRepository implements LicenceRepository
     ) {}
 
     /**
-     * The person's licence with its package, or null.
+     * Finds the person's licence with its package, or null.
      *
      * @throws UnexpectedValueException When the row's package is gone, which the foreign key prevents.
      */

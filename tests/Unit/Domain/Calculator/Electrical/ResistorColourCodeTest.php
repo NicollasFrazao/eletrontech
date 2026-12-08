@@ -14,7 +14,7 @@ use Tests\Support\Results;
 // ±20% without one. Yellow, violet, red, gold is 4.7 kΩ ±5%.
 
 /**
- * The inputs of a resistor's bands, the tolerance band only when given.
+ * Returns the inputs of a resistor's bands, the tolerance band only when given.
  *
  * @return array<string, string>
  */

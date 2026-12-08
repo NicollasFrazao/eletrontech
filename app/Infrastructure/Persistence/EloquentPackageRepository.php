@@ -35,7 +35,7 @@ final readonly class EloquentPackageRepository implements PackageRepository
     ) {}
 
     /**
-     * The package with its tools.
+     * Finds the package with its tools.
      *
      * @throws UnknownPackage When no row has the id.
      */
@@ -47,7 +47,7 @@ final readonly class EloquentPackageRepository implements PackageRepository
     }
 
     /**
-     * The one package of the free kind.
+     * Finds the one package of the free kind.
      *
      * @throws UnexpectedValueException When the migrations did not insert it.
      */
@@ -60,7 +60,7 @@ final readonly class EloquentPackageRepository implements PackageRepository
     }
 
     /**
-     * The ready-made packages, by name.
+     * Lists the ready-made packages, by name.
      *
      * @return list<Package>
      */

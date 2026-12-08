@@ -13,7 +13,7 @@ use Illuminate\Foundation\Http\FormRequest;
 final class UpdatePreferencesRequest extends FormRequest
 {
     /**
-     * The shape of the input.
+     * Returns the rules the input is validated against.
      *
      * @return array<string, list<string>>
      */
@@ -23,7 +23,7 @@ final class UpdatePreferencesRequest extends FormRequest
     }
 
     /**
-     * The preferences the form holds.
+     * Returns the preferences the form holds.
      */
     public function toPreferences(): Preferences
     {

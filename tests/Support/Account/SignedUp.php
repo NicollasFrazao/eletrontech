@@ -15,7 +15,7 @@ use App\Infrastructure\Persistence\Eloquent\User;
 final class SignedUp
 {
     /**
-     * An account whose email is confirmed: ana@example.com, password "correct horse".
+     * Creates an account whose email is confirmed: ana@example.com, password "correct horse".
      */
     public static function verified(string $email = 'ana@example.com', string $cpf = '529.982.247-25'): User
     {
@@ -26,7 +26,7 @@ final class SignedUp
     }
 
     /**
-     * An account that has not confirmed its email yet.
+     * Creates an account that has not confirmed its email yet.
      */
     public static function unverified(string $email = 'ana@example.com', string $cpf = '529.982.247-25'): User
     {

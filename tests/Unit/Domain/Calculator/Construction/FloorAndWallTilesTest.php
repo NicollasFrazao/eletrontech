@@ -14,7 +14,7 @@ use Tests\Support\Results;
 // A 4 m × 3 m floor in 60 cm × 60 cm tiles: 12 × 1.1 / 0.36 = 36.67, so 37 tiles.
 
 /**
- * The tiles for a surface in metres and a tile in centimetres, with an optional waste percentage.
+ * Counts the tiles for a surface in metres and a tile in centimetres, with an optional waste percentage.
  */
 function tiles(string $length, string $width, string $tileLength, string $tileWidth, ?string $waste = null): Result
 {

@@ -16,7 +16,7 @@ use Tests\Support\Results;
 // dissipate 24 W.
 
 /**
- * The four values as the calculator answers them.
+ * Calculates the four values as the calculator answers them.
  *
  * @return array{string, string, string, string}
  */

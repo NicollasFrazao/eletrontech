@@ -18,7 +18,7 @@ use Tests\Support\Account\SignedUp;
 uses(RefreshDatabase::class);
 
 /**
- * A confirmed account made an administrator: bia@example.com.
+ * Creates a confirmed account and makes it an administrator: bia@example.com.
  */
 function feedbackAdministrator(): User
 {

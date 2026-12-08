@@ -22,7 +22,7 @@ final readonly class CreateFolder
     ) {}
 
     /**
-     * The new folder.
+     * Creates the folder and returns it.
      *
      * @throws InvalidEntryName When the name cannot be a folder's.
      * @throws FolderNotFound When the parent is not the owner's.

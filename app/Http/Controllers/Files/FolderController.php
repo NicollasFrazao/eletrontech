@@ -37,7 +37,7 @@ final readonly class FolderController
     ) {}
 
     /**
-     * The root, or one folder, with what it holds.
+     * Shows the root, or one folder, with what it holds.
      *
      * @throws AuthenticationException When nobody is signed in.
      * @throws NotFoundHttpException When the folder is not the person's.
@@ -75,7 +75,7 @@ final readonly class FolderController
     }
 
     /**
-     * The folder and everything in it as a zip archive.
+     * Sends the folder and everything in it as a zip archive.
      *
      * @throws AuthenticationException When nobody is signed in.
      * @throws NotFoundHttpException When the folder is not the person's, or a file's content is gone.

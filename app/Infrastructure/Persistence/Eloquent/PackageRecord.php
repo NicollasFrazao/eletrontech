@@ -26,7 +26,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 final class PackageRecord extends Model
 {
     /**
-     * The tools of the package.
+     * Relates the tools of the package.
      *
      * @return BelongsToMany<ToolRecord, $this>
      */

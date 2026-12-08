@@ -38,7 +38,7 @@ final class InMemoryActivityLog implements ActivityLog
     }
 
     /**
-     * The types recorded for an account, in the order they were recorded.
+     * Lists the types recorded for an account, in the order they were recorded.
      *
      * @return list<ActivityType>
      */
