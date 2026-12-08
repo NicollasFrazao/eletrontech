@@ -82,8 +82,9 @@ export function projectApi(projectUrl) {
 
     return {
         load: async () => (await send('GET', projectUrl)).data,
-        addRoom: (place) => send('POST', `${projectUrl}/rooms`, { room_name: place.name, ...footprint(place) }),
+        addRoom: (place) => send('POST', `${projectUrl}/rooms`, { room_name: place.name, room_type: place.type, ...footprint(place) }),
         moveRoom: (name, place) => send('PUT', room(name), footprint(place)),
+        retypeRoom: (name, type) => send('PUT', room(name), { room_type: type }),
         removeRoom: (name) => send('DELETE', room(name)),
         addFrame: (name, frame) => send('POST', `${room(name)}/frames`, {
             kind: frame.kind,

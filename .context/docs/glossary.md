@@ -23,7 +23,8 @@ from one to the other. Add a term here before using it in code.
 | Electrical project | Projeto elétrico (`tb_projeto`) | A floor plan with its rooms and electrical points, owned by a user |
 | Floor plan | Planta baixa | The top view of the building the project is drawn on |
 | Project diagramming | Diagramação de projetos | The floor-plan editor (screen F17) |
-| Room | Cômodo (`tb_comodo`) | A rectangle of the plan, with length, width, wall thickness, area and perimeter |
+| Room | Cômodo (`tb_comodo`) | A named rectangle of the plan, of one room type, with length, width, wall thickness, area and perimeter (`Room`) |
+| Room type | Tipo de cômodo | The kind of room as NBR 5410 groups it for the outlet count (kitchen, bathroom, bedroom, living room...): `RoomType`, shared by the calculators and the rooms of a project; a room drawn before room types is a living room |
 | Door or window frame | Esquadria (`tb_esquadria`) | A door or window on a room's wall: type, orientation, width, height |
 | Frame | Esquadria | The code's name for a door or window frame (`Frame`, `FrameKind`) |
 | Plan size | Dimensões da planta | The width and depth of the floor plan (`PlanSize`) |

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Project;
 
 use App\Domain\Account\AccountId;
+use App\Domain\Calculator\Electrical\RoomType;
 use App\Domain\Quantity\Length;
 
 /**
@@ -141,6 +142,18 @@ final readonly class Project
         }
 
         return $this->replacing($index, $renamed);
+    }
+
+    /**
+     * Returns the project with a room of another NBR 5410 room type.
+     *
+     * @throws RoomNotFound
+     */
+    public function withRoomTyped(string $room, RoomType $type): self
+    {
+        $index = $this->indexOf($room);
+
+        return $this->replacing($index, $this->rooms[$index]->ofType($type));
     }
 
     /**

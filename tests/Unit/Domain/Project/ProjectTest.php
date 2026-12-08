@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Domain\Account\AccountId;
+use App\Domain\Calculator\Electrical\RoomType;
 use App\Domain\Project\ElectricalPoint;
 use App\Domain\Project\ElectricalPointKind;
 use App\Domain\Project\Footprint;
@@ -39,7 +40,7 @@ function cm(int $centimetres): Length
  */
 function roomAt(string $name, int $left, int $top, int $width, int $depth): Room
 {
-    return Room::named($name, Footprint::of(cm($left), cm($top), cm($width), cm($depth)));
+    return Room::named($name, RoomType::LivingRoom, Footprint::of(cm($left), cm($top), cm($width), cm($depth)));
 }
 
 /**
@@ -288,6 +289,33 @@ describe('moving, renaming and removing a room', function (): void {
         expectChangeRefused(fn (): Project => $plan->withRoomRenamed('Kitchen', 'Living Room'), RoomNameTaken::class);
     });
 
+    it('gives a room its NBR 5410 type, and retypes it keeping its name, footprint, frames and points', function (): void {
+        $plan = planWithLivingRoom()
+            ->withFrame('Living room', Frame::of(FrameKind::Door, Wall::Top, cm(200), cm(90)))
+            ->withPoint('Living room', new ElectricalPoint(ElectricalPointKind::LightPoint, cm(250), cm(200)));
+        $retyped = $plan->withRoomTyped('living ROOM', RoomType::Bedroom);
+        $bedroom = $retyped->room('Living room');
+
+        expect($plan->room('Living room')->type)->toBe(RoomType::LivingRoom)
+            ->and($bedroom->type)->toBe(RoomType::Bedroom)
+            ->and($bedroom->name)->toBe('Living room')
+            ->and($bedroom->footprint)->toBe($plan->room('Living room')->footprint)
+            ->and($bedroom->frames)->toBe($plan->room('Living room')->frames)
+            ->and($bedroom->points)->toBe($plan->room('Living room')->points);
+    });
+
+    it('keeps the type of a room that is moved or renamed, and of one given a frame or a point', function (): void {
+        $plan = planWithLivingRoom()->withRoomTyped('Living room', RoomType::Kitchen)
+            ->withRoomPlacedOn('Living room', Footprint::of(cm(100), cm(100), cm(500), cm(400)))
+            ->withRoomRenamed('Living room', 'Kitchen')
+            ->withFrame('Kitchen', Frame::of(FrameKind::Window, Wall::Left, cm(100), cm(150)))
+            ->withPoint('Kitchen', new ElectricalPoint(ElectricalPointKind::Switch, cm(0), cm(0)));
+
+        expect($plan->room('Kitchen')->type)->toBe(RoomType::Kitchen)
+            ->and(Room::named('Hall', RoomType::ServiceArea, Footprint::of(cm(0), cm(0), cm(1), cm(1)))->type)
+            ->toBe(RoomType::ServiceArea);
+    });
+
     it('removes a room with its frames and points, freeing its place', function (): void {
         $plan = planWithLivingRoom()
             ->withPoint('Living room', new ElectricalPoint(ElectricalPointKind::LightPoint, cm(250), cm(200)))
@@ -303,6 +331,7 @@ describe('moving, renaming and removing a room', function (): void {
         'read' => [fn (Project $plan): Project => $plan->withRoom($plan->room('Kitchen'))],
         'move' => [fn (Project $plan): Project => $plan->withRoomPlacedOn('Kitchen', Footprint::of(cm(0), cm(0), cm(1), cm(1)))],
         'rename' => [fn (Project $plan): Project => $plan->withRoomRenamed('Kitchen', 'Pantry')],
+        'retype' => [fn (Project $plan): Project => $plan->withRoomTyped('Kitchen', RoomType::Pantry)],
         'remove' => [fn (Project $plan): Project => $plan->withoutRoom('Kitchen')],
         'frame' => [fn (Project $plan): Project => $plan->withFrame('Kitchen', Frame::of(FrameKind::Door, Wall::Top, cm(0), cm(80)))],
         'point' => [fn (Project $plan): Project => $plan->withPoint(

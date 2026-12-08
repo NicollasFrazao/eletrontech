@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace App\Domain\Project;
 
+use App\Domain\Calculator\Electrical\RoomType;
 use App\Domain\Quantity\Length;
 
 /**
- * A room (cômodo) of the floor plan: a named rectangle with the doors and windows on its walls and the
- * electrical points inside it.
+ * A room (cômodo) of the floor plan: a named rectangle of one NBR 5410 room type, with the doors and windows on its
+ * walls and the electrical points inside it.
  *
  * A room checks what concerns only itself (its name, its frames, its points); where it lies among the other
  * rooms is the project's rule.
@@ -33,22 +34,25 @@ final readonly class Room
      *
      * @param  list<Frame>  $frames  The doors and windows on its walls.
      * @param  list<ElectricalPoint>  $points  The electrical points placed in it.
+     *
+     * @SuppressWarnings("PHPMD.ExcessiveParameterList") Private: only this class builds a room, from all its parts.
      */
     private function __construct(
         public string $name,
+        public RoomType $type,
         public Footprint $footprint,
         public array $frames,
         public array $points,
     ) {}
 
     /**
-     * Creates an empty room with a name and its footprint.
+     * Creates an empty room with a name, its NBR 5410 type and its footprint.
      *
      * @throws InvalidProjectData When the name is empty, longer than 50 characters, has a slash or is a dot or two.
      */
-    public static function named(string $name, Footprint $footprint): self
+    public static function named(string $name, RoomType $type, Footprint $footprint): self
     {
-        return new self(self::validName($name), $footprint, [], []);
+        return new self(self::validName($name), $type, $footprint, [], []);
     }
 
     /**
@@ -66,7 +70,15 @@ final readonly class Room
      */
     public function renamed(string $name): self
     {
-        return new self(self::validName($name), $this->footprint, $this->frames, $this->points);
+        return new self(self::validName($name), $this->type, $this->footprint, $this->frames, $this->points);
+    }
+
+    /**
+     * Returns the room as another NBR 5410 room type, with its footprint, frames and points.
+     */
+    public function ofType(RoomType $type): self
+    {
+        return new self($this->name, $type, $this->footprint, $this->frames, $this->points);
     }
 
     /**
@@ -77,7 +89,7 @@ final readonly class Room
      */
     public function placedOn(Footprint $footprint): self
     {
-        $moved = new self($this->name, $footprint, [], []);
+        $moved = new self($this->name, $this->type, $footprint, [], []);
 
         foreach ($this->frames as $frame) {
             $moved = $moved->withFrame($frame);
@@ -101,7 +113,7 @@ final readonly class Room
             throw FrameDoesNotFit::on($this->name, $frame->wall);
         }
 
-        return new self($this->name, $this->footprint, [...$this->frames, $frame], $this->points);
+        return new self($this->name, $this->type, $this->footprint, [...$this->frames, $frame], $this->points);
     }
 
     /**
@@ -115,7 +127,7 @@ final readonly class Room
             throw PointOutsideRoom::in($this->name);
         }
 
-        return new self($this->name, $this->footprint, $this->frames, [...$this->points, $point]);
+        return new self($this->name, $this->type, $this->footprint, $this->frames, [...$this->points, $point]);
     }
 
     /**
@@ -136,7 +148,7 @@ final readonly class Room
         $frames = $this->frames;
         $frames[$position] = $moved;
 
-        return new self($this->name, $this->footprint, array_values($frames), $this->points);
+        return new self($this->name, $this->type, $this->footprint, array_values($frames), $this->points);
     }
 
     /**
@@ -150,7 +162,7 @@ final readonly class Room
         $frames = $this->frames;
         unset($frames[$position]);
 
-        return new self($this->name, $this->footprint, array_values($frames), $this->points);
+        return new self($this->name, $this->type, $this->footprint, array_values($frames), $this->points);
     }
 
     /**
@@ -171,7 +183,7 @@ final readonly class Room
         $points = $this->points;
         $points[$position] = $moved;
 
-        return new self($this->name, $this->footprint, $this->frames, array_values($points));
+        return new self($this->name, $this->type, $this->footprint, $this->frames, array_values($points));
     }
 
     /**
@@ -185,7 +197,7 @@ final readonly class Room
         $points = $this->points;
         unset($points[$position]);
 
-        return new self($this->name, $this->footprint, $this->frames, array_values($points));
+        return new self($this->name, $this->type, $this->footprint, $this->frames, array_values($points));
     }
 
     /**

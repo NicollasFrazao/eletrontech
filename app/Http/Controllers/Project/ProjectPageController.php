@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Project;
 
 use App\Application\Project\ManageProjects;
 use App\Application\Project\ShowProjects;
+use App\Domain\Calculator\Electrical\RoomType;
 use App\Domain\Project\InvalidProjectData;
 use App\Domain\Project\ProjectNotFound;
 use App\Http\Controllers\Account\SignedInAccount;
@@ -56,7 +57,8 @@ final readonly class ProjectPageController
     }
 
     /**
-     * Shows the editor of one of the person's projects, which draws its saved plan.
+     * Shows the editor of one of the person's projects, which draws its saved plan, with the NBR 5410 room types
+     * a room can have.
      *
      * @throws AuthenticationException When nobody is signed in.
      * @throws NotFoundHttpException When the project is not the person's, or not there.
@@ -69,6 +71,9 @@ final readonly class ProjectPageController
             throw new NotFoundHttpException($projectNotFound->getMessage(), $projectNotFound);
         }
 
-        return view('projects.editor', ['project' => ProjectDocument::of($project, $opened)]);
+        return view('projects.editor', [
+            'project' => ProjectDocument::of($project, $opened),
+            'roomTypes' => array_column(RoomType::cases(), 'value'),
+        ]);
     }
 }

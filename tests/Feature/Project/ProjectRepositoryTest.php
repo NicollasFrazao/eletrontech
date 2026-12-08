@@ -14,6 +14,7 @@ use App\Application\Project\ProjectInput;
 use App\Application\Project\RoomReference;
 use App\Application\Project\ShowProjects;
 use App\Domain\Account\AccountId;
+use App\Domain\Calculator\Electrical\RoomType;
 use App\Domain\Project\ElectricalPoint;
 use App\Domain\Project\ElectricalPointKind;
 use App\Domain\Project\Footprint;
@@ -48,8 +49,8 @@ beforeEach(function (): void {
 it('saves a project and reopens it unchanged, element by element', function (): void {
     $third = Length::fromMetres(BigRational::of('1/3'));
     $project = Project::start('Studio', $this->ana, PlanSize::of(Length::fromMetres('12.5'), Length::fromMetres(8)))
-        ->withRoom(Room::named('Hall', Footprint::of(Length::zero(), Length::zero(), Length::fromMetres(1), $third)))
-        ->withRoom(Room::named('Studio', Footprint::of(
+        ->withRoom(Room::named('Hall', RoomType::ServiceArea, Footprint::of(Length::zero(), Length::zero(), Length::fromMetres(1), $third)))
+        ->withRoom(Room::named('Studio', RoomType::Bedroom, Footprint::of(
             Length::fromMetres(1),
             Length::zero(),
             Length::fromMetres('11.5'),
@@ -90,6 +91,27 @@ it('saves every change made through the use cases, and reopens the same project'
         ->and($reopened->room('Kitchen')->points)->toBe([])
         ->and(FrameRecord::query()->count())->toBe(2)
         ->and(PointRecord::query()->count())->toBe(2);
+});
+
+it('saves the type of each room, and reads a room saved before room types as a living room', function (): void {
+    $id = ProjectKit::house($this->projects, $this->ana);
+    new EditRooms($this->projects)->retype($this->ana, new RoomReference($id, 'Kitchen'), 'pantry');
+    RoomRecord::query()->insert([
+        'project_id' => $id,
+        'position' => 3,
+        'name' => 'Old room',
+        'from_left' => '5',
+        'from_top' => '4',
+        'width' => '1',
+        'depth' => '1',
+    ]);
+
+    $reopened = new ShowProjects($this->projects)->open($this->ana, $id);
+
+    expect(array_map(static fn (Room $room): RoomType => $room->type, $reopened->rooms))
+        ->toBe([RoomType::LivingRoom, RoomType::Pantry, RoomType::Bathroom, RoomType::LivingRoom])
+        ->and(RoomRecord::query()->orderBy('position')->pluck('room_type')->all())
+        ->toBe(['living_room', 'pantry', 'bathroom', 'living_room']);
 });
 
 it("lists the owner's projects by name, and finds, changes and deletes none of another person's", function (): void {

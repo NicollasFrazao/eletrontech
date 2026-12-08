@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Infrastructure\Persistence;
 
 use App\Domain\Account\AccountId;
+use App\Domain\Calculator\Electrical\RoomType;
 use App\Domain\Project\ElectricalPoint;
 use App\Domain\Project\ElectricalPointKind;
 use App\Domain\Project\Footprint;
@@ -157,6 +158,7 @@ final readonly class EloquentProjectRepository implements ProjectRepository
             $roomRecord = $record->rooms()->create([
                 'position' => $position,
                 'name' => $room->name,
+                'room_type' => $room->type->value,
                 'from_left' => self::metres($room->footprint->left),
                 'from_top' => self::metres($room->footprint->top),
                 'width' => self::metres($room->footprint->width),
@@ -207,11 +209,11 @@ final readonly class EloquentProjectRepository implements ProjectRepository
      *
      * @throws ProjectError When the rows hold a room the rules refuse.
      * @throws MathException When a length is not a number.
-     * @throws ValueError When a kind or a wall is unknown.
+     * @throws ValueError When the room type, a kind or a wall is unknown.
      */
     private function room(RoomRecord $record): Room
     {
-        $room = Room::named($record->name, Footprint::of(
+        $room = Room::named($record->name, RoomType::from($record->room_type), Footprint::of(
             $this->length($record->from_left),
             $this->length($record->from_top),
             $this->length($record->width),

@@ -279,18 +279,20 @@ page, the unit converter and the account layout) ends with `<x-site-footer />`
 [ADR 0012](/.context/docs/adr/0012-project-domain-and-plan-geometry.md):
 
 - `Project`, the aggregate: a name, the owner's `AccountId`, a `PlanSize` and its `Room`s. Every change
-  (`withRoom`, `withRoomPlacedOn`, `withRoomRenamed`, `withoutRoom`, `withFrame`, `withPoint`,
+  (`withRoom`, `withRoomPlacedOn`, `withRoomRenamed`, `withRoomTyped`, `withoutRoom`, `withFrame`, `withPoint`,
   `resized`, `renamed`) returns a new project after checking the geometry.
-- `Room` (a name, a `Footprint`, its `Frame`s and `ElectricalPoint`s), `Frame` (a `FrameKind` on a
+- `Room` (a name, a `RoomType`, a `Footprint`, its `Frame`s and `ElectricalPoint`s), `Frame` (a `FrameKind` on a
   `Wall`, an offset and a width), `ElectricalPoint` (an `ElectricalPointKind` measured from its room's
-  corner). Every measure is a `Length`.
+  corner). Every measure is a `Length`. A room's type reuses `App\Domain\Calculator\Electrical\RoomType`,
+  the NBR 5410 list the outlet count already knows, rather than a copy of it (#133), so the count of a room
+  can be run on the project's rooms.
 - Refusals are `ProjectError`s: `RoomOutsidePlan`, `RoomsOverlap`, `FrameDoesNotFit`,
   `PointOutsideRoom`, `RoomNameTaken`, `RoomNotFound` and `InvalidProjectData` with its `ProjectField`.
 - Each frame and point is addressed by its position in its room: `withFrameMoved`, `withoutFrame`,
   `withPointMoved` and `withoutPoint` refuse an empty position with `FrameNotFound` or `PointNotFound`.
 - `app/Application/Project/` holds the use cases of [ADR 0013](/.context/docs/adr/0013-project-persistence.md):
   `ManageProjects` (create, rename, delete), `ShowProjects` (list, open), and `EditRooms`, `EditFrames` and
-  `EditPoints` (add, move, remove). Measures arrive in centimetres as text and `Centimetres` reads them
+  `EditPoints` (add, move, remove; `EditRooms` also retypes, and adds from a `RoomInput`). Measures arrive in centimetres as text and `Centimetres` reads them
   exactly. Each change loads the owner's project, applies one change of the aggregate and stores it.
 - The port `ProjectRepository` (with `ProjectId`, `ProjectSummary` and `ProjectNotFound`) is implemented by
   `Infrastructure/Persistence/EloquentProjectRepository` over `projects`, `project_rooms`, `project_frames` and
@@ -300,7 +302,8 @@ page, the unit converter and the account layout) ends with `<x-site-footer />`
   `GET /projects/{project}` (`ProjectController`) answers the project with every element, each frame and point
   with its position and every measure in centimetres as text (`ProjectDocument`); `RoomController`,
   `FrameController` and `PointController` take one change each under `/projects/{project}/rooms/{room}`
-  (`POST` adds, `PUT` moves, `DELETE` removes; frames and points by `/{position}`), each calling one use case
+  (`POST` adds, `PUT` moves, or retypes a room when it carries `room_type` alone, `DELETE` removes; frames and
+  points by `/{position}`), each calling one use case
   with a `RoomRequest`, `FrameRequest` or `PointRequest` that checks only the shape. `ProjectRefusal` maps a
   `ProjectError`: a broken rule is a 422 with its words from `lang/en/projects.php` on the field it concerns
   (`room`, `frame`, `point` or the `ProjectField`), a project, room, frame or point not found a 404, and a

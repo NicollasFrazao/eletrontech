@@ -1,11 +1,11 @@
-// The changes the editor makes, as plain data, each with its opposite (ADR 0014): add ↔ remove, and a move ↔ the
-// move back. A change names its room by name and its door, window or point by what it is (kind and place), not by
+// The changes the editor makes, as plain data, each with its opposite (ADR 0014): add ↔ remove, a move ↔ the
+// move back, and a room's retype ↔ the retype back. A change names its room by name and its door, window or point by what it is (kind and place), not by
 // position: removing renumbers the elements of a room and adding appends, so the position is found again in the
 // project as it was last read, right before the change is sent.
 //
-// A change is { action: 'add' | 'remove' | 'move', target: 'room' | 'frame' | 'point', room, element, to }:
-// `element` is the room (with its frames and points), the frame or the point as the API describes it, and `to`
-// the element after a move.
+// A change is { action: 'add' | 'remove' | 'move' | 'retype', target: 'room' | 'frame' | 'point', room, element,
+// to }: `element` is the room (with its frames and points), the frame or the point as the API describes it, and `to`
+// the element after a move; a retype, only of a room, has `element` and `to` as `{ type }` before and after.
 import { ApiError } from './api.js';
 
 const MEASURES = {
@@ -63,7 +63,7 @@ function positionOf(project, change, described) {
  * The opposite of a change: what undoes it.
  */
 export function opposite(change) {
-    if (change.action === 'move') {
+    if (change.action === 'move' || change.action === 'retype') {
         return { ...change, element: change.to, to: change.element };
     }
 
@@ -107,6 +107,7 @@ const SENDERS = {
     room: {
         add: (api, project, change) => addRoom(api, change.element),
         move: (api, project, change) => api.moveRoom(change.room, change.to),
+        retype: (api, project, change) => api.retypeRoom(change.room, change.to.type),
         remove: (api, project, change) => api.removeRoom(change.room),
     },
     frame: {

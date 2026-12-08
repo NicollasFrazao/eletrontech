@@ -122,15 +122,15 @@ it('draws the saved plan for the owner, with a legend and a text outline', funct
         ->assertSee('Plan of 1000 cm by 800 cm.')
         ->assertSeeInOrder(['Legend', 'Door', 'Window', 'General-purpose outlet', 'Specific-purpose outlet', 'Switch', 'Light point'])
         ->assertSeeInOrder([
-            'Living room: 500 cm by 400 cm, 0 cm from the left and 0 cm from the top of the plan.',
+            'Living room (Living room): 500 cm by 400 cm, 0 cm from the left and 0 cm from the top of the plan.',
             'Door on the top wall, 90 cm wide, starting 200 cm along it.',
             'Window on the left wall, 150 cm wide, starting 100 cm along it.',
             'Light point, 250 cm from the left wall and 200 cm from the top wall.',
             'Switch, 300 cm from the left wall and 0 cm from the top wall.',
-            'Kitchen: 500 cm by 400 cm, 500 cm from the left and 0 cm from the top of the plan.',
+            'Kitchen (Kitchen): 500 cm by 400 cm, 500 cm from the left and 0 cm from the top of the plan.',
             'No doors or windows.',
             'Specific-purpose outlet, 500 cm from the left wall and 400 cm from the top wall.',
-            'Bathroom: 250.5 cm by 400 cm, 0 cm from the left and 400 cm from the top of the plan.',
+            'Bathroom (Bathroom): 250.5 cm by 400 cm, 0 cm from the left and 400 cm from the top of the plan.',
             'Window on the bottom wall, 60 cm wide, starting 100 cm along it.',
             'No electrical points.',
         ]);
@@ -149,9 +149,11 @@ it('gives the owner the editing controls, each labelled, and lists the keyboard 
         ->assertSee('<button type="button" id="plan-redo" disabled>Redo</button>', false)
         ->assertSee('<button type="button" id="plan-remove" disabled>Remove the selected element</button>', false)
         ->assertSeeInOrder([
-            'Add a room', 'for="room-name">Room name', 'for="room-left">Distance from the left of the plan (cm)',
+            'Add a room', 'for="room-name">Room name', 'for="room-type">Room type',
+            'for="room-left">Distance from the left of the plan (cm)',
             'for="room-top">Distance from the top of the plan (cm)', 'for="room-width">Room width (cm)',
             'for="room-depth">Room depth (cm)', 'Add the room',
+            'Change a room', 'for="edit-room-name">Room to change', 'for="edit-room-type">Room type', 'Change the room type',
             'Add a door or window', 'for="frame-room">Room of the door or window', 'for="frame-kind">Door or window',
             'for="frame-wall">Wall', 'for="frame-offset">Distance along the wall (cm)',
             'for="frame-width">Width of the door or window (cm)', 'Add the door or window',
@@ -162,6 +164,11 @@ it('gives the owner the editing controls, each labelled, and lists the keyboard 
         ->assertSee('<option value="Living room">Living room</option>', false)
         ->assertSee('<option value="light_point">Light point</option>', false)
         ->assertSeeInOrder([
+            '<select id="room-type" name="type">', '<option value="service_area">Service area</option>',
+            '<option value="living_room">Living room</option>', '<option value="veranda">Veranda</option>', '</select>',
+            '<select id="edit-room-type" name="type">', '<option value="living_room" selected>Living room</option>',
+        ], false)
+        ->assertSeeInOrder([
             'Keyboard shortcuts',
             'Tab and Shift+Tab, on the plan: select the next or the previous element.',
             'Arrow keys: move the selected element by 10 cm',
@@ -171,7 +178,8 @@ it('gives the owner the editing controls, each labelled, and lists the keyboard 
             'Ctrl+Shift+Z or Ctrl+Y: redo the last undone change.',
         ])
         ->assertSee('<ul id="plan-outline">', false)
-        ->assertSee('"element_frame":":kind on the :wall wall of :room"', false);
+        ->assertSee('"element_frame":":kind on the :wall wall of :room"', false)
+        ->assertSee('"room_types":{"service_area":"Service area",', false);
 });
 
 it('says so when the plan has no rooms yet', function (): void {

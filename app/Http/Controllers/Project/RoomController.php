@@ -16,7 +16,7 @@ use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * The floor-plan editor adding, moving and removing the rooms of one of the signed-in person's projects. A
+ * The floor-plan editor adding, moving, retyping and removing the rooms of one of the signed-in person's projects. A
  * change the project refuses answers 422 with the rule; another person's project, or a room it lacks, 404.
  */
 final readonly class RoomController
@@ -26,7 +26,7 @@ final readonly class RoomController
     ) {}
 
     /**
-     * Adds an empty room to the plan.
+     * Adds an empty room of an NBR 5410 room type to the plan.
      *
      * @throws AuthenticationException When nobody is signed in.
      * @throws ValidationException When the project refuses the room.
@@ -35,7 +35,7 @@ final readonly class RoomController
     public function store(RoomRequest $request, int $project): Response
     {
         try {
-            $this->rooms->add(SignedInAccount::id($request), $project, $request->name(), $request->footprint());
+            $this->rooms->add(SignedInAccount::id($request), $project, $request->room());
         } catch (ProjectError $projectError) {
             throw ProjectRefusal::of($projectError);
         }
@@ -44,16 +44,24 @@ final readonly class RoomController
     }
 
     /**
-     * Moves or resizes a room, its doors, windows and points along with it.
+     * Gives a room another NBR 5410 room type when one is sent; otherwise moves or resizes it, its doors, windows
+     * and points along with it.
      *
      * @throws AuthenticationException When nobody is signed in.
-     * @throws ValidationException When the project refuses the new footprint.
+     * @throws ValidationException When the project refuses the room type or the new footprint.
      * @throws NotFoundHttpException When the project is not the person's or has no such room.
      */
     public function update(RoomRequest $request, int $project, string $room): Response
     {
+        $owner = SignedInAccount::id($request);
+        $reference = new RoomReference($project, $room);
+
         try {
-            $this->rooms->place(SignedInAccount::id($request), new RoomReference($project, $room), $request->footprint());
+            if ($request->isRetype()) {
+                $this->rooms->retype($owner, $reference, $request->type());
+            } else {
+                $this->rooms->place($owner, $reference, $request->footprint());
+            }
         } catch (ProjectError $projectError) {
             throw ProjectRefusal::of($projectError);
         }

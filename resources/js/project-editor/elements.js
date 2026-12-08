@@ -32,7 +32,7 @@ export function translated(line, values = {}) {
  */
 export function describe(item, text) {
     const descriptions = {
-        room: () => translated(text.element_room, { name: item.room }),
+        room: () => translated(text.element_room, { name: item.room, type: text.room_types[item.element.type] }),
         frame: () => translated(text.element_frame, {
             kind: text.frame_kinds[item.element.kind],
             wall: text.walls[item.element.wall],

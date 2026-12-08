@@ -12,6 +12,7 @@ use App\Application\Project\FrameInput;
 use App\Application\Project\ManageProjects;
 use App\Application\Project\PointPlacement;
 use App\Application\Project\ProjectInput;
+use App\Application\Project\RoomInput;
 use App\Application\Project\RoomReference;
 use App\Domain\Account\AccountId;
 use App\Domain\Project\ElectricalPoint;
@@ -31,16 +32,16 @@ use App\Domain\Quantity\Length;
 final class ProjectKit
 {
     /**
-     * Creates a house of 10 m by 8 m with three rooms, their doors and windows and their points, every measure
-     * in centimetres; returns its id.
+     * Creates a house of 10 m by 8 m with three rooms (a living room, a kitchen and a bathroom), their doors and
+     * windows and their points, every measure in centimetres; returns its id.
      */
     public static function house(ProjectRepository $projects, AccountId $owner): int
     {
         $id = new ManageProjects($projects)->create($owner, new ProjectInput('House', '1000', '800'))->value;
         $rooms = new EditRooms($projects);
-        $rooms->add($owner, $id, 'Living room', new FootprintInput('0', '0', '500', '400'));
-        $rooms->add($owner, $id, 'Kitchen', new FootprintInput('500', '0', '500', '400'));
-        $rooms->add($owner, $id, 'Bathroom', new FootprintInput('0', '400', '250.5', '400'));
+        $rooms->add($owner, $id, new RoomInput('Living room', 'living_room', new FootprintInput('0', '0', '500', '400')));
+        $rooms->add($owner, $id, new RoomInput('Kitchen', 'kitchen', new FootprintInput('500', '0', '500', '400')));
+        $rooms->add($owner, $id, new RoomInput('Bathroom', 'bathroom', new FootprintInput('0', '400', '250.5', '400')));
 
         $frames = new EditFrames($projects);
         $frames->add($owner, new RoomReference($id, 'Living room'), new FrameInput(FrameKind::Door, Wall::Top, '200', '90'));
@@ -74,6 +75,7 @@ final class ProjectKit
             'plan' => [self::metres($project->plan->width), self::metres($project->plan->depth)],
             'rooms' => array_map(static fn (Room $room): array => [
                 'name' => $room->name,
+                'type' => $room->type,
                 'footprint' => [
                     self::metres($room->footprint->left),
                     self::metres($room->footprint->top),

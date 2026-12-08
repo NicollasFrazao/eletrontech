@@ -1,7 +1,7 @@
-// The floor-plan editor (E6, #119 and #120, ADR 0014). The saved project is the truth: the page reads it from the
-// JSON API and draws it whole. Every change (a form's addition, a drag, an arrow key, a removal, an undo or a redo)
-// is sent to the API, and then the project is read and drawn again, so a change the API refuses disappears from
-// the canvas and its rule is shown in the alert region.
+// The floor-plan editor (E6, #119, #120 and #133, ADR 0014). The saved project is the truth: the page reads it
+// from the JSON API and draws it whole. Every change (a form's addition, a room's new type, a drag, an arrow key, a
+// removal, an undo or a redo) is sent to the API, and then the project is read and drawn again, so a change the API
+// refuses disappears from the canvas and its rule is shown in the alert region.
 import Konva from 'konva';
 import { ApiError, projectApi } from './project-editor/api.js';
 import { opposite, send, withCurrentRoom } from './project-editor/changes.js';
@@ -32,6 +32,19 @@ function fillRoomLists(page, project) {
         list.value = project.rooms.some((room) => room.name === chosen) ? chosen : (project.rooms[0]?.name ?? '');
         list.form.querySelector('button').disabled = project.rooms.length === 0;
     }
+
+    showRoomType(page, project);
+}
+
+/**
+ * Sets the type list of the form that changes a room to the type the chosen room has now.
+ */
+function showRoomType(page, project) {
+    const room = project.rooms.find((candidate) => candidate.name === page.retype.elements.room.value);
+
+    if (room !== undefined) {
+        page.retype.elements.type.value = room.type;
+    }
 }
 
 /**
@@ -58,13 +71,37 @@ function formChange(form) {
     const changes = {
         room: () => ({
             room: values.name,
-            element: { name: values.name, left: values.left, top: values.top, width: values.width, depth: values.depth, frames: [], points: [] },
+            element: {
+                name: values.name,
+                type: values.type,
+                left: values.left,
+                top: values.top,
+                width: values.width,
+                depth: values.depth,
+                frames: [],
+                points: [],
+            },
         }),
         frame: () => ({ room: values.room, element: { kind: values.kind, wall: values.wall, offset: values.offset, width: values.width } }),
         point: () => ({ room: values.room, element: { kind: values.kind, from_left: values.from_left, from_top: values.from_top } }),
     };
 
     return { action: 'add', target: form.dataset.adds, ...changes[form.dataset.adds]() };
+}
+
+/**
+ * The change the form that changes a room describes: the chosen room's type, from the one it has now to the one
+ * chosen; null when they are the same.
+ */
+function retypeChange(form, project) {
+    const values = Object.fromEntries(new FormData(form));
+    const room = project.rooms.find((candidate) => candidate.name === values.room);
+
+    if (room === undefined || room.type === values.type) {
+        return null;
+    }
+
+    return { action: 'retype', target: 'room', room: room.name, element: { type: room.type }, to: { type: values.type } };
 }
 
 /**
@@ -157,6 +194,14 @@ function createEditor(page, project) {
                 editor.change(removal(selectedItem()));
             }
         },
+        retype() {
+            const change = retypeChange(page.retype, state.project);
+
+            if (change !== null) {
+                editor.change(change);
+            }
+        },
+        showRoomType: () => showRoomType(page, state.project),
         onSelect: (key, redraw) => editor.select(key, redraw),
         onMove: (change) => editor.change(change),
         render,
@@ -179,6 +224,12 @@ function wire(page, editor) {
             editor.change(formChange(form));
         });
     }
+
+    page.retype.addEventListener('submit', (event) => {
+        event.preventDefault();
+        editor.retype();
+    });
+    page.retype.elements.room.addEventListener('change', () => editor.showRoomType());
 
     const sizeOf = () => `${page.box.clientWidth}x${window.innerHeight}`;
     let drawnSize = sizeOf();
@@ -224,6 +275,7 @@ if (box !== null) {
         redo: document.getElementById('plan-redo'),
         remove: document.getElementById('plan-remove'),
         forms: document.querySelectorAll('form[data-adds]'),
+        retype: document.getElementById('edit-room'),
         roomLists: document.querySelectorAll('select[data-rooms]'),
     });
 }
