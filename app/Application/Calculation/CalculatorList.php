@@ -10,6 +10,8 @@ namespace App\Application\Calculation;
 final readonly class CalculatorList
 {
     /**
+     * Holds every calculator the catalogue offers.
+     *
      * @param  list<CalculatorDescription>  $calculators  In catalogue order.
      */
     public function __construct(

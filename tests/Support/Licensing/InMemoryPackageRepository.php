@@ -24,16 +24,22 @@ use LogicException;
 final class InMemoryPackageRepository implements PackageRepository
 {
     /**
+     * The stored packages.
+     *
      * @var array<int, Package> Keyed by id.
      */
     private array $packages = [];
 
     /**
+     * Which custom package belongs to whom.
+     *
      * @var array<int, int> The custom package id of each owner.
      */
     private array $customOf = [];
 
     /**
+     * What each save wrote, so a test can check it.
+     *
      * @var array<int, PackageTerms|null> The terms of each package added or changed, keyed by id.
      */
     public array $terms = [];
@@ -100,7 +106,9 @@ final class InMemoryPackageRepository implements PackageRepository
     }
 
     /**
-     * @param  list<ToolId>  $tools
+     * Refuses a tool the tool repository does not have.
+     *
+     * @param  list<ToolId>  $tools  The tools a package is given.
      */
     private function checkTools(array $tools): void
     {

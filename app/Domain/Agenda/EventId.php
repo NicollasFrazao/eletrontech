@@ -10,6 +10,8 @@ namespace App\Domain\Agenda;
 final readonly class EventId
 {
     /**
+     * Wraps the identifier of a stored event.
+     *
      * @throws EventNotFound When the value is not positive, so no event can have it.
      */
     public function __construct(public int $value)

@@ -23,7 +23,11 @@ function sniffErrors(string $fixture): array
         "phpcs/tests/fixtures/{$fixture}",
     ]);
 
-    /** @var array{files: array<string, array{messages: list<array{line: int, source: string}>}>} $report */
+    /**
+     * The phpcs JSON report, decoded.
+     *
+     * @var array{files: array<string, array{messages: list<array{line: int, source: string}>}>} $report
+     */
     $report = json_decode($result->output(), true, flags: JSON_THROW_ON_ERROR);
     $messages = array_merge(...array_column(array_values($report['files']), 'messages'));
 
@@ -33,15 +37,17 @@ function sniffErrors(string $fixture): array
     );
 }
 
-it('reports undocumented public API and untracked TODOs', function (): void {
+it('reports undocumented public API, summaries without a full stop and untracked TODOs', function (): void {
     expect(sniffErrors('violations.php'))->toBe([
         '7:EletronTech.Commenting.RequirePublicDocComment.Missing',
         '11:EletronTech.Commenting.RequirePublicDocComment.MissingSummary',
         '17:EletronTech.Commenting.RequirePublicDocComment.Missing',
         '19:EletronTech.Commenting.TodoWithIssue.MissingIssue',
+        '29:EletronTech.Commenting.SummarySentence.MissingFullStop',
+        '35:EletronTech.Commenting.SummarySentence.MissingFullStop',
     ]);
 });
 
-it('accepts documented API, constructors, {@inheritDoc} and tracked TODOs', function (): void {
+it('accepts documented API, constructors, {@inheritDoc}, tag-only comments, wrapped summaries and tracked TODOs', function (): void {
     expect(sniffErrors('compliant.php'))->toBe([]);
 });

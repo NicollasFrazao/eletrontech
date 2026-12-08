@@ -18,6 +18,8 @@ use DateTimeImmutable;
 final class InMemoryEventRepository implements EventRepository
 {
     /**
+     * The stored events.
+     *
      * @var array<int, array{int, Event}> Owner and event, keyed by id.
      */
     private array $events = [];

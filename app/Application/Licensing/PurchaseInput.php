@@ -13,6 +13,8 @@ use App\Domain\Account\AccountId;
 final readonly class PurchaseInput
 {
     /**
+     * Carries a purchase: who buys, and a ready-made package or the tools of a custom one.
+     *
      * @param  int|null  $packageId  The ready-made package; null for a custom package.
      * @param  list<string>  $customTools  The tools of a custom package; ignored for a ready-made one.
      */

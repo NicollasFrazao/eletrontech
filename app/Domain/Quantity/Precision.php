@@ -21,6 +21,8 @@ final readonly class Precision
     private const RoundingMode ROUNDING = RoundingMode::HalfUp;
 
     /**
+     * Builds a precision of either kind; the named constructors check the count.
+     *
      * @param  int<0, max>  $digits  Significant digits (at least 1) or decimal places.
      */
     private function __construct(

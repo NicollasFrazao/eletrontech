@@ -18,6 +18,8 @@ use LogicException;
 final readonly class ResultValue
 {
     /**
+     * Keeps a value built by one of the named constructors.
+     *
      * @param  BigRational|string  $value  The exact number, in $unit when there is one, or the text.
      */
     private function __construct(

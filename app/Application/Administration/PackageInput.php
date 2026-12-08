@@ -22,6 +22,8 @@ use App\Domain\Licensing\UsageDays;
 final readonly class PackageInput
 {
     /**
+     * Carries a ready-made package as the administrator typed it.
+     *
      * @param  list<string>  $tools  The identifiers of the tools chosen besides the everyday ones.
      * @param  string  $price  In reais, with a dot before the cents ("49.90").
      * @param  int  $days  The days of use the price is for.

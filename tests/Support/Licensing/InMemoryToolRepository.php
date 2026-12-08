@@ -18,6 +18,8 @@ use App\Domain\Licensing\UnknownTool;
 final class InMemoryToolRepository implements ToolRepository
 {
     /**
+     * The tools on offer.
+     *
      * @var array<string, Tool> Keyed by identifier.
      */
     private array $tools = [];

@@ -25,8 +25,10 @@ scaffoldVersion: "2.0.0"
 3. **A formula ported from v1 without checking it** against the technical documentation and NBR 5410.
    v1 has known mistakes; the PR must say which were fixed.
 4. **Ownership not checked**: a route that loads a user's file, event or project by id without a policy.
-5. **Doc comments that lie**: the sniff checks presence, not accuracy. Read the summary against the code,
-   and the `@throws` list against what the method can throw.
+5. **Doc comments that repeat the signature.** The summary says what the code does for the caller,
+   starting with a verb in the third person, and does not restate the name; parameter and return
+   tags only add what the type does not say. The lint catches a summary made only of the name's
+   words, not one that paraphrases it. Read the `@throws` list against what the method can throw.
 6. **Names off the glossary**: a Portuguese identifier, or an English synonym the glossary does not use.
 
 ## Tests to ask for

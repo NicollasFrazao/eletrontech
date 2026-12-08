@@ -22,6 +22,8 @@ use InvalidArgumentException;
 abstract readonly class Quantity
 {
     /**
+     * Holds the exact value of a quantity, so subclasses share one representation.
+     *
      * @param  BigRational  $value  The value in the coherent SI unit of the dimension.
      */
     final protected function __construct(

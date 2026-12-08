@@ -13,6 +13,8 @@ use DateTimeImmutable;
 final readonly class Access
 {
     /**
+     * Holds how an account signs in and whether it is open.
+     *
      * @param  ?DateTimeImmutable  $emailVerifiedAt  Null until the owner confirms the email address.
      * @param  ?DateTimeImmutable  $reactivationDeadline  Null while the account is active.
      */

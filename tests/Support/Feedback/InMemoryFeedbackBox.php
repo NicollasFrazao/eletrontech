@@ -15,6 +15,8 @@ use DateTimeImmutable;
 final class InMemoryFeedbackBox implements FeedbackBox
 {
     /**
+     * The feedback sent, so a test can check it.
+     *
      * @var list<array{author: AccountId, feedback: Feedback, sentAt: DateTimeImmutable}>
      */
     public array $messages = [];

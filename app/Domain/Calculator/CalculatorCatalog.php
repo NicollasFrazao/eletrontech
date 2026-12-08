@@ -12,6 +12,8 @@ use InvalidArgumentException;
 final readonly class CalculatorCatalog
 {
     /**
+     * Every calculator offered, by identifier.
+     *
      * @var array<string, Calculator> Keyed by calculator identifier, in the order they were registered.
      */
     private array $calculators;

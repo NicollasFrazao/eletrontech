@@ -10,6 +10,8 @@ namespace App\Application\UnitConversion;
 final readonly class ConversionInput
 {
     /**
+     * Carries a value to convert, the unit it is in and the unit wanted.
+     *
      * @param  string  $value  The number as typed, with a decimal point: "1.5", "4.7e-6".
      * @param  string  $fromUnit  Identifier of the unit the value is in, such as "kilowatt".
      * @param  string  $toUnit  Identifier of the unit to convert to, of the same dimension.

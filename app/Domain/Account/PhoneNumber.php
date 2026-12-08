@@ -11,6 +11,8 @@ namespace App\Domain\Account;
 final readonly class PhoneNumber
 {
     /**
+     * Keeps the digits of a phone number already checked by the named constructor.
+     *
      * @param  string  $digits  The area code and the number, 10 or 11 digits.
      */
     private function __construct(public string $digits) {}

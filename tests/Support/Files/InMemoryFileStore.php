@@ -13,6 +13,8 @@ use App\Domain\Files\FileStore;
 final class InMemoryFileStore implements FileStore
 {
     /**
+     * The stored contents, so a test can read them back.
+     *
      * @var array<string, string> Keyed by content key.
      */
     public array $contents = [];

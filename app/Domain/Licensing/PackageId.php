@@ -10,6 +10,8 @@ namespace App\Domain\Licensing;
 final readonly class PackageId
 {
     /**
+     * Wraps the identifier of a stored package.
+     *
      * @throws UnknownPackage When the value is not positive, so no package can have it.
      */
     public function __construct(public int $value)

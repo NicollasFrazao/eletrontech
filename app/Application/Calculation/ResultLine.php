@@ -12,6 +12,8 @@ use App\Application\UnitConversion\UnitOption;
 final readonly class ResultLine
 {
     /**
+     * Holds one answer or step of a calculation, ready to display.
+     *
      * @param  string  $value  A number with a decimal point, rounded for display, or a text such as "yellow".
      * @param  UnitOption|null  $unit  The unit of a quantity; null for a pure number or a text.
      * @param  bool  $isExact  False when the rounding for display changed the value.

@@ -14,6 +14,8 @@ use App\Domain\Licensing\LicenceRepository;
 final class InMemoryLicenceRepository implements LicenceRepository
 {
     /**
+     * The stored licences.
+     *
      * @var array<int, Licence> Keyed by holder id.
      */
     private array $licences = [];

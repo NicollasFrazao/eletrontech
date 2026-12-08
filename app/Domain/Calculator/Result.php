@@ -10,6 +10,8 @@ namespace App\Domain\Calculator;
 final readonly class Result
 {
     /**
+     * Holds what a calculator found.
+     *
      * @param  non-empty-list<ResultValue>  $values  The answers.
      * @param  list<ResultValue>  $intermediates  The steps a person would write down: an area, a factor read from a table.
      */

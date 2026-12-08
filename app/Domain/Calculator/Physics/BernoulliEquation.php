@@ -22,11 +22,11 @@ use App\Domain\Quantity\Pressure;
 use App\Domain\Quantity\Velocity;
 
 /**
- * Bernoulli's equation for an ideal fluid (incompressible, without friction) along a pipe, between two points:
+ * Bernoulli's equation for an ideal fluid (incompressible, without friction) along a pipe, between two points.
  *
  *     p₁ + ½ × ρ × v₁² + ρ × g₀ × h₁ = p₂ + ½ × ρ × v₂² + ρ × g₀ × h₂
  *
- * solved for whichever of the six values is left empty, with standard gravity g₀ = 9.80665 m/s².
+ * It is solved for whichever of the six values is left empty, with standard gravity g₀ = 9.80665 m/s².
  *
  * The side with the unknown must make up the other side's total: the unknown term is that total minus the side's
  * known terms. A pressure may be negative (a gauge pressure below the atmosphere) and so may a height (below the

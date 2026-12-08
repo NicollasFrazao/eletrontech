@@ -12,6 +12,8 @@ use App\Domain\Quantity\Unit;
 final readonly class UnitOption
 {
     /**
+     * Describes a unit as a person picks it: its identifier, name and symbol.
+     *
      * @param  string  $id  The identifier the converter takes back, such as "kilowatt".
      */
     public function __construct(

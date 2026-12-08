@@ -26,7 +26,9 @@ final readonly class Project
     private const int NAME_LENGTH = 100;
 
     /**
-     * @param  list<Room>  $rooms
+     * Builds a project from parts already checked; start() and the editing methods call it.
+     *
+     * @param  list<Room>  $rooms  The rooms on the plan.
      */
     private function __construct(
         public string $name,

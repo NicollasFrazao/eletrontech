@@ -10,6 +10,8 @@ namespace App\Domain\Files;
 final readonly class FileId
 {
     /**
+     * Wraps the identifier of a stored file.
+     *
      * @throws FileNotFound When the value is not positive, so no file can have it.
      */
     public function __construct(public int $value)

@@ -39,7 +39,7 @@ It is exactly the CI, one job per check, every one of them a required check on `
 | CI job | Command | Catches |
 | --- | --- | --- |
 | `pint` | `composer pint` | Code style (Laravel preset, strict types, strict comparison, final classes) |
-| `phpcs` | `composer phpcs` | Missing doc comments, doc-comment shape, commented-out code, untracked `TODO`, nesting, multi-line conditions |
+| `phpcs` | `composer phpcs` | Missing or malformed doc comments, a summary that is not a sentence, nesting, multi-line conditions, commented-out code, a `TODO` without an issue number |
 | `phpstan` | `composer phpstan` | Larastan at max level, strict rules, cognitive complexity, dead code, undeclared checked exceptions |
 | `phpmd` | `composer phpmd` | Unused parameters, variables and private members; more than 4 parameters; size and cyclomatic limits |
 | `phpmnd` | `composer phpmnd` | Magic numbers |
@@ -77,24 +77,48 @@ Enforced by Deptrac (`deptrac.yaml`). Reasoning in [architecture.md](architectur
 - `app/Providers/` is the only place that binds an interface to an implementation.
 - Controllers hold no business rule; a rule in a controller is a bug in review.
 
-## Doc comments (PHPDoc)
+## Doc comments
 
-Enforced by the local sniff `EletronTech.Commenting.RequirePublicDocComment`, Slevomat's docblock
-sniffs and PHPStan.
+A doc comment is written for the caller, who reads it in the editor without opening the file. It
+says what the symbol does for them and what can go wrong; the code already says how.
 
-- **Every class, interface, trait, enum and public method has a doc comment** that starts with one
-  summary sentence saying what it does for the caller. Constructors are exempt; document their
+Enforced by PHP_CodeSniffer (`phpcs.xml`: the local sniffs in `phpcs/EletronTech/`
+(`EletronTech.Commenting.RequirePublicDocComment`, `EletronTech.Commenting.SummarySentence`,
+`EletronTech.Commenting.TodoWithIssue`), `Generic.Commenting.DocComment.MissingShort` and
+`ShortNotCapital`, and the Slevomat commenting sniffs `DocCommentSpacing`, `EmptyComment`,
+`UselessInheritDocComment`, `ForbiddenAnnotations` and `DisallowCommentAfterCode`) and PHPStan.
+
+- **Every class, interface, trait and enum, and every public method, has a doc comment**
+  (`EletronTech.Commenting.RequirePublicDocComment`). Constructors are exempt; document their
   parameters with `@param` when the type does not say enough. `{@inheritDoc}` is accepted on an
-  implementation of an interface method.
-- `@param` and `@return` only when they add something the type does not say (a unit, a range, a
-  generic: `@return list<SurfaceDrift>`). Use PHPDoc generics wherever Larastan needs them.
-- `@throws` for every exception defined in `App\` that the method throws or lets escape. PHPStan
-  treats them as checked exceptions and fails when one is missing or the declaration is too wide.
-- One blank line after the summary and between tag groups; tag groups in this order: generics,
-  `@property`/`@method`, `@var`/`@param`, `@return`, `@throws`, `@see`/`@deprecated`. No `@author`,
-  `@package`, `@version`, `@copyright`, `@license`.
-- Comments explain **why**, not what. No commented-out code (`Squiz.PHP.CommentedOutCode`, error). A
-  `TODO` or `FIXME` names its issue: `TODO(#12): ...` (`EletronTech.Commenting.TodoWithIssue`).
+  implementation of an interface method. Properties and constants that carry a doc comment follow
+  the same summary rules.
+- **The summary is one complete sentence**, and every doc comment has one
+  (`Generic.Commenting.DocComment.MissingShort`): a capital first letter
+  (`Generic.Commenting.DocComment.ShortNotCapital`) and a full stop at the end (local sniff
+  `EletronTech.Commenting.SummarySentence`). A method's summary starts with a verb in the third
+  person ("Converts the value…", "Returns…"); a type's or a constant's is a noun phrase ("A room
+  of the floor plan…"). It does not repeat the name: `/** The account id. */` on `$accountId` says
+  nothing.
+- `@param` and `@return` only when they add something the type does not say (units, ranges, what
+  `null` means, array shapes and generics Larastan needs: `@return list<SurfaceDrift>`). When
+  present, `@param` has a description.
+- **`@throws` for every exception the application defines that the method throws or lets escape**,
+  with "when ...": `@throws MissingContextSource when the index does not exist.` PHPStan treats them
+  as checked exceptions (`exceptions.checkedExceptionRegexes: ['#^App\\#']`,
+  `missingCheckedExceptionInThrows`, `tooWideThrowType`), so a missing or too wide `@throws` fails
+  the gate.
+- Tag groups, separated by one blank line, in this order: generics (`@template`, `@extends`,
+  `@implements`, `@use`), then `@property` / `@method`, then `@var` / `@param`, then `@return`, then
+  `@throws`, then `@see` / `@link` / `@deprecated` (`SlevomatCodingStandard.Commenting.DocCommentSpacing`).
+  One blank line after the summary. No `@author`, `@package`, `@category`, `@version`, `@copyright`
+  or `@license` (`SlevomatCodingStandard.Commenting.ForbiddenAnnotations`): git and the LICENSE file
+  say it.
+- Private and protected code needs no doc comment. When it carries a comment, the comment says why.
+- Comments explain **why**, not what. No commented-out code (`Squiz.PHP.CommentedOutCode`).
+- **`TODO` and `FIXME` name their issue**: `TODO(#12): ...` (local sniff
+  `EletronTech.Commenting.TodoWithIssue`). Deferred work without an issue is invisible to planning;
+  larger gaps go to [tech-debt.md](tech-debt.md) with their number.
 
 ## Readability rules
 

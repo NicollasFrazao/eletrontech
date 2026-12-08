@@ -15,7 +15,11 @@ use DateTimeImmutable;
  */
 final class InMemoryActivityLog implements ActivityLog
 {
-    /** @var list<array{int, Activity}> */
+    /**
+     * The activity recorded, with the account id of each entry.
+     *
+     * @var list<array{int, Activity}>
+     */
     private array $entries = [];
 
     public function record(AccountId $account, ActivityType $type, DateTimeImmutable $at): void

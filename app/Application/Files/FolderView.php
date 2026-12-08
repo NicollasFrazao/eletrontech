@@ -13,6 +13,8 @@ use App\Domain\Files\FolderContents;
 final readonly class FolderView
 {
     /**
+     * Shows a folder: the path that leads to it and what it holds.
+     *
      * @param  list<Folder>  $path  The folders from the root down to this one; empty for the root.
      */
     public function __construct(

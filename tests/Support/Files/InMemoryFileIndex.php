@@ -24,11 +24,15 @@ use DateTimeImmutable;
 final class InMemoryFileIndex implements FileIndex
 {
     /**
+     * The stored folders.
+     *
      * @var array<int, array{int, Folder}> Owner and folder, keyed by id.
      */
     private array $folders = [];
 
     /**
+     * The stored files.
+     *
      * @var array<int, array{int, StoredFile}> Owner and file, keyed by id.
      */
     private array $files = [];
@@ -127,6 +131,8 @@ final class InMemoryFileIndex implements FileIndex
     }
 
     /**
+     * Refuses a name already used in the folder, or a folder the owner does not have.
+     *
      * @throws FolderNotFound
      * @throws NameTaken
      */
@@ -144,6 +150,8 @@ final class InMemoryFileIndex implements FileIndex
     }
 
     /**
+     * Returns the owner's folders directly inside the parent, or at the root.
+     *
      * @return list<Folder>
      */
     private function foldersIn(AccountId $owner, ?FolderId $parent): array
@@ -162,6 +170,8 @@ final class InMemoryFileIndex implements FileIndex
     }
 
     /**
+     * Returns the owner's files directly inside the folder, or at the root.
+     *
      * @return list<StoredFile>
      */
     private function filesIn(AccountId $owner, ?FolderId $folder): array

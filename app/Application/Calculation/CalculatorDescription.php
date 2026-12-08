@@ -10,8 +10,10 @@ namespace App\Application\Calculation;
 final readonly class CalculatorDescription
 {
     /**
+     * Describes a calculator for its form: its group and the fields it reads.
+     *
      * @param  string  $group  The group it is listed under, such as "electrical".
-     * @param  list<InputDescription>  $inputs
+     * @param  list<InputDescription>  $inputs  The fields of its form.
      */
     public function __construct(
         public string $id,

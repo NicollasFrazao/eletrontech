@@ -17,6 +17,8 @@ use App\Domain\Project\ProjectSummary;
 final class InMemoryProjectRepository implements ProjectRepository
 {
     /**
+     * The stored projects.
+     *
      * @var array<int, Project>
      */
     private array $projects = [];

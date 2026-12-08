@@ -15,7 +15,8 @@ final readonly class Documented
     }
 
     /**
-     * Returns the value given to the constructor.
+     * Returns the value given to the constructor, in a summary that wraps
+     * over two lines and ends with a full stop.
      */
     public function value(): int
     {
@@ -28,5 +29,18 @@ final readonly class Documented
     public function __toString(): string
     {
         return (string) $this->value;
+    }
+
+    /**
+     * Returns the value in a list, to show a tag-only doc comment.
+     *
+     * @return list<int>
+     */
+    public function asList(): array
+    {
+        /** @var list<int> $values */
+        $values = [$this->value];
+
+        return $values;
     }
 }

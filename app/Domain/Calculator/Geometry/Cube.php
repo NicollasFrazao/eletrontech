@@ -29,7 +29,7 @@ final readonly class Cube implements SolidFigure
     }
 
     /**
-     * a³.
+     * Returns the volume, a³.
      */
     public function volume(): Volume
     {

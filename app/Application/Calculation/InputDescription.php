@@ -10,6 +10,8 @@ namespace App\Application\Calculation;
 final readonly class InputDescription
 {
     /**
+     * Describes one field of a calculator's form and the values it accepts.
+     *
      * @param  string  $kind  "quantity", "number", "choice" or "text".
      */
     public function __construct(

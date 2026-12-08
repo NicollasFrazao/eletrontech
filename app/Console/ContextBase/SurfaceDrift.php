@@ -12,6 +12,8 @@ final readonly class SurfaceDrift
     private const string END_OF_FILE = '(end of file)';
 
     /**
+     * Records the first line where a surface stops matching the context index.
+     *
      * @param  string  $surface  Path of the surface, relative to the repository root.
      * @param  int  $line  One-based number of the first different line.
      * @param  string  $expected  That line in the source.

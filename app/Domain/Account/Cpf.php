@@ -32,6 +32,8 @@ final readonly class Cpf
     private const int TEN = 10;
 
     /**
+     * Keeps the digits of a CPF already checked by the named constructor.
+     *
      * @param  string  $digits  Eleven digits.
      */
     private function __construct(public string $digits) {}

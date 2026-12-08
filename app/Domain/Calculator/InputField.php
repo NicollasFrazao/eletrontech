@@ -25,6 +25,8 @@ final readonly class InputField
     public array $options;
 
     /**
+     * Builds a field; the named constructors set its kind.
+     *
      * @param  Unit|list<string>|null  $accepts  A quantity's default unit, a choice's options, or nothing.
      */
     private function __construct(

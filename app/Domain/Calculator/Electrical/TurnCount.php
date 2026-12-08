@@ -10,7 +10,9 @@ namespace App\Domain\Calculator\Electrical;
 final readonly class TurnCount
 {
     /**
-     * @param  positive-int  $turns
+     * Keeps a count already checked by tryOf().
+     *
+     * @param  positive-int  $turns  At least one turn.
      */
     private function __construct(
         private int $turns,
