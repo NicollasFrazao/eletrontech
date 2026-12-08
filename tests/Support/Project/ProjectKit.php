@@ -4,17 +4,23 @@ declare(strict_types=1);
 
 namespace Tests\Support\Project;
 
+use App\Application\Calculation\Calculate;
 use App\Application\Project\EditFrames;
 use App\Application\Project\EditPoints;
 use App\Application\Project\EditRooms;
 use App\Application\Project\FootprintInput;
 use App\Application\Project\FrameInput;
 use App\Application\Project\ManageProjects;
+use App\Application\Project\MeasureRooms;
 use App\Application\Project\PointPlacement;
 use App\Application\Project\ProjectInput;
 use App\Application\Project\RoomInput;
 use App\Application\Project\RoomReference;
 use App\Domain\Account\AccountId;
+use App\Domain\Calculator\CalculatorCatalog;
+use App\Domain\Calculator\Electrical\LightingPower;
+use App\Domain\Calculator\Electrical\OutletCount;
+use App\Domain\Calculator\Geometry\AreaAndPerimeter;
 use App\Domain\Project\ElectricalPoint;
 use App\Domain\Project\ElectricalPointKind;
 use App\Domain\Project\Frame;
@@ -24,6 +30,7 @@ use App\Domain\Project\ProjectRepository;
 use App\Domain\Project\Room;
 use App\Domain\Project\Wall;
 use App\Domain\Quantity\Length;
+use App\Domain\Quantity\UnitCatalogue;
 
 /**
  * A small house built through the use cases, and the comparison of two projects element by element, for the
@@ -59,6 +66,17 @@ final class ProjectKit
         );
 
         return $id;
+    }
+
+    /**
+     * Builds the use case that measures rooms, on the three calculators it runs.
+     */
+    public static function measure(): MeasureRooms
+    {
+        return new MeasureRooms(new Calculate(
+            new CalculatorCatalog(new AreaAndPerimeter, new OutletCount, new LightingPower),
+            new UnitCatalogue,
+        ));
     }
 
     /**

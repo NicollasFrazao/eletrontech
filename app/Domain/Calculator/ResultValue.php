@@ -57,4 +57,35 @@ final readonly class ResultValue
     {
         return new self($name, $text, null);
     }
+
+    /**
+     * Adds another value of the same name and unit, exactly, such as the areas of two rooms.
+     *
+     * @throws LogicException When either is a text, or the two differ in name or unit: adding them is a bug.
+     */
+    public function plus(self $other): self
+    {
+        if (
+            is_string($this->value)
+            || is_string($other->value)
+            || $this->name !== $other->name
+            || ! $this->hasUnitOf($other)
+        ) {
+            throw new LogicException("The result \"{$this->name}\" cannot be added to \"{$other->name}\".");
+        }
+
+        return new self($this->name, $this->value->plus($other->value), $this->unit);
+    }
+
+    /**
+     * Whether both are in the same unit, or both are pure numbers.
+     */
+    private function hasUnitOf(self $other): bool
+    {
+        if ($this->unit instanceof Unit && $other->unit instanceof Unit) {
+            return $this->unit->isEqualTo($other->unit);
+        }
+
+        return $this->unit === $other->unit;
+    }
 }

@@ -8,6 +8,7 @@ use App\Application\Calculation\Calculate;
 use App\Domain\Calculator\CalculatorError;
 use App\Domain\Calculator\Inputs;
 use App\Domain\Calculator\Result;
+use App\Domain\Calculator\ResultValue;
 use App\Domain\Project\Project;
 use App\Domain\Project\Room;
 use App\Domain\Quantity\Quantity;
@@ -21,7 +22,10 @@ use LogicException;
  * The room's footprint goes to the calculators as exact lengths (the width as the length, the depth as the
  * width), so no rule of a calculator is repeated here and a project shows what the calculator pages show.
  *
- * @api The floor-plan editor of E6 (#9) shows each room's results.
+ * A project's totals add up the exact results of its rooms and round only the sums, so a total is not thrown off
+ * by the rounding of each room.
+ *
+ * @api The floor-plan editor of E6 (#9) shows each room's results, and the project list each project's totals.
  */
 final readonly class MeasureRooms
 {
@@ -36,20 +40,57 @@ final readonly class MeasureRooms
      */
     public function handle(Project $project): array
     {
-        return array_map($this->room(...), $project->rooms);
+        return array_map(fn (Room $room): RoomResults => new RoomResults(...$this->room($room)), $project->rooms);
     }
 
     /**
-     * The results of one room.
+     * Returns the totals of the rooms, each one the exact sum of the rooms' results rounded for display once.
+     *
+     * @param  list<Room>  $rooms  The rooms of one project.
+     *
+     * @return RoomResults|null The totals; null for a project without rooms.
      */
-    private function room(Room $room): RoomResults
+    public function total(array $rooms): ?RoomResults
+    {
+        $total = null;
+
+        foreach ($rooms as $room) {
+            $results = $this->room($room);
+            $total = $total === null ? $results : array_map($this->sum(...), $total, $results);
+        }
+
+        return $total === null ? null : new RoomResults(...$total);
+    }
+
+    /**
+     * The exact answers of the three calculators for one room: area-and-perimeter, outlet-count, lighting-power.
+     *
+     * @return array{Result, Result, Result}
+     */
+    private function room(Room $room): array
     {
         $floor = ['length' => $room->footprint->width, 'width' => $room->footprint->depth];
-        $shape = $this->run('area-and-perimeter', ['shape' => 'rectangle', ...$floor]);
-        $outlets = $this->run('outlet-count', ['room_type' => $room->type->value, ...$floor]);
-        $lighting = $this->run('lighting-power', $floor);
 
-        return new RoomResults($shape, $outlets, $lighting);
+        return [
+            $this->run('area-and-perimeter', ['shape' => 'rectangle', ...$floor]),
+            $this->run('outlet-count', ['room_type' => $room->type->value, ...$floor]),
+            $this->run('lighting-power', $floor),
+        ];
+    }
+
+    /**
+     * Adds two answers of the same calculator value by value; every value the three calculators answer is a
+     * measure or a load that adds up over rooms, and their steps are left out because a total has none.
+     */
+    private function sum(Result $first, Result $second): Result
+    {
+        $values = array_map(
+            static fn (ResultValue $one, ResultValue $other): ResultValue => $one->plus($other),
+            $first->values,
+            $second->values,
+        );
+
+        return new Result($values);
     }
 
     /**

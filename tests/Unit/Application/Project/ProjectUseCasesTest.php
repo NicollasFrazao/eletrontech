@@ -12,6 +12,7 @@ use App\Application\Project\FramePlacement;
 use App\Application\Project\ManageProjects;
 use App\Application\Project\PointPlacement;
 use App\Application\Project\ProjectInput;
+use App\Application\Project\ProjectOverview;
 use App\Application\Project\RoomInput;
 use App\Application\Project\RoomReference;
 use App\Application\Project\ShowProjects;
@@ -28,7 +29,6 @@ use App\Domain\Project\Project;
 use App\Domain\Project\ProjectField;
 use App\Domain\Project\ProjectId;
 use App\Domain\Project\ProjectNotFound;
-use App\Domain\Project\ProjectSummary;
 use App\Domain\Project\Room;
 use App\Domain\Project\RoomNotFound;
 use App\Domain\Project\RoomsOverlap;
@@ -41,7 +41,7 @@ beforeEach(function (): void {
     $this->projects = new InMemoryProjectRepository;
     $this->ana = new AccountId(1);
     $this->id = ProjectKit::house($this->projects, $this->ana);
-    $this->show = new ShowProjects($this->projects);
+    $this->show = new ShowProjects($this->projects, ProjectKit::measure());
 });
 
 describe('creating and opening', function (): void {
@@ -79,9 +79,9 @@ describe('creating and opening', function (): void {
         $manage->create($this->ana, new ProjectInput('Beach house', '800', '600'));
         $manage->create(new AccountId(2), new ProjectInput('Bruno office', '800', '600'));
 
-        expect(array_map(static fn (ProjectSummary $summary): string => $summary->name, $this->show->list($this->ana)))
+        expect(array_map(static fn (ProjectOverview $line): string => $line->summary->name, $this->show->list($this->ana)))
             ->toBe(['Beach house', 'House'])
-            ->and($this->show->list($this->ana)[1]->id->value)->toBe($this->id)
+            ->and($this->show->list($this->ana)[1]->summary->id->value)->toBe($this->id)
             ->and($this->show->list(new AccountId(3)))->toBe([]);
     });
 });
@@ -248,7 +248,8 @@ describe('only the owner', function (): void {
         expect(fn () => $change($this->projects, new AccountId(2), $this->id))->toThrow(ProjectNotFound::class)
             ->and(ProjectKit::described($this->show->open($this->ana, $this->id)))->toBe($before);
     })->with([
-        'open' => [static fn ($projects, AccountId $bruno, int $id): Project => new ShowProjects($projects)->open($bruno, $id)],
+        'open' => [static fn ($projects, AccountId $bruno, int $id): Project => new ShowProjects($projects, ProjectKit::measure())
+            ->open($bruno, $id)],
         'rename' => [static fn ($projects, AccountId $bruno, int $id) => new ManageProjects($projects)->rename($bruno, $id, 'Mine')],
         'delete' => [static fn ($projects, AccountId $bruno, int $id) => new ManageProjects($projects)->delete($bruno, $id)],
         'add a room' => [static fn ($projects, AccountId $bruno, int $id) => new EditRooms($projects)

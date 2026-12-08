@@ -9,7 +9,8 @@ use App\Domain\Calculator\Result;
 use LogicException;
 
 /**
- * What the calculators find for one room of a project, rounded for display as the calculator pages round it.
+ * What the calculators find for one room of a project, or for all its rooms added up, rounded for display as the
+ * calculator pages round it.
  */
 final readonly class RoomResults
 {

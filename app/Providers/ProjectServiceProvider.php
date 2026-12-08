@@ -8,6 +8,7 @@ use App\Application\Project\EditFrames;
 use App\Application\Project\EditPoints;
 use App\Application\Project\EditRooms;
 use App\Application\Project\ManageProjects;
+use App\Application\Project\MeasureRooms;
 use App\Application\Project\ShowProjects;
 use App\Domain\Project\ProjectRepository;
 use App\Infrastructure\Persistence\EloquentProjectRepository;
@@ -35,7 +36,10 @@ final class ProjectServiceProvider extends ServiceProvider
         );
         $this->app->bind(
             ShowProjects::class,
-            static fn (Application $app): ShowProjects => new ShowProjects($app->make(ProjectRepository::class)),
+            static fn (Application $app): ShowProjects => new ShowProjects(
+                $app->make(ProjectRepository::class),
+                $app->make(MeasureRooms::class),
+            ),
         );
         $this->app->bind(
             EditRooms::class,

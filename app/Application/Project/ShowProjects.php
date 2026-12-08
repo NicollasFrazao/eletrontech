@@ -12,7 +12,7 @@ use App\Domain\Project\ProjectRepository;
 use App\Domain\Project\ProjectSummary;
 
 /**
- * The owner's projects: the list of them, or one opened whole.
+ * The owner's projects: the list of them with the totals of their rooms, or one opened whole.
  *
  * @api The project pages of E6 (#9) call it.
  */
@@ -20,16 +20,23 @@ final readonly class ShowProjects
 {
     public function __construct(
         private ProjectRepository $projects,
+        private MeasureRooms $measure,
     ) {}
 
     /**
-     * Lists the owner's projects, by name.
+     * Lists the owner's projects, by name, each with the totals of its rooms' results.
      *
-     * @return list<ProjectSummary>
+     * @return list<ProjectOverview>
      */
     public function list(AccountId $owner): array
     {
-        return $this->projects->summaries($owner);
+        return array_map(
+            fn (ProjectSummary $summary): ProjectOverview => new ProjectOverview(
+                $summary,
+                $this->measure->total($summary->rooms),
+            ),
+            $this->projects->summaries($owner),
+        );
     }
 
     /**

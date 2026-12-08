@@ -218,10 +218,14 @@ a service. Unit tests never touch the database.
   `Calculate::handle` gives for the same values typed into `area-and-perimeter`, `outlet-count` and
   `lighting-power`; the room type read for the outlets; a room of fractional metres computed exactly, and a third
   of a metre kept exact until the display rounding; every room in order; a calculator missing from the catalogue a
-  `LogicException`.
+  `LogicException`. A project's totals (#135): the sum of each room's calculator results, three rooms of a third
+  of a metre adding up to exactly 1 m² before the rounding, and no totals without rooms.
+- `tests/Unit/Domain/Calculator/ResultValueTest.php` — `ResultValue::plus` (#135): two values of the same name and
+  unit added exactly; a text, another name or another unit refused with a `LogicException`.
 - `tests/Feature/Project/ProjectRepositoryTest.php` — `EloquentProjectRepository` on MySQL (#103): a project
   with a length of a third of a metre saved and reopened element by element unchanged; every change of the use
-  cases saved and reopened; the list by name; another person's project neither read, updated nor deleted;
+  cases saved and reopened; the list by name; the list carrying each of the owner's projects with its rooms whole,
+  none of another person's, in four queries however many projects (#135); another person's project neither read, updated nor deleted;
   deletion taking the rooms, frames and points with it; rows the rules refuse not read back.
 - `tests/Feature/Project/ProjectApiTest.php` — the floor-plan editor's JSON API (#104) on MySQL: the house
   opened with every element in centimetres and each room's `results` (#134), following a change of type, a third of a metre rounded to four places; each of the nine change
@@ -231,7 +235,8 @@ a service. Unit tests never touch the database.
   answering 404 on every route and left as it was; a guest sent to the login on every route.
 - `tests/Feature/Project/ProjectPagesTest.php` — the project list and the editor page (#119) on MySQL: a guest
   sent to sign in and an unverified account to verification on both pages; only the owner's projects listed,
-  each linked to its editor, or a line saying there are none; the list linked from the home page; a project
+  each linked to its editor, or a line saying there are none; each project's line with the totals of its rooms'
+  results, or "No rooms yet" (#135); the list linked from the home page; a project
   created with its dimensions and its editor opened; a refused name or dimension shown on its field with the
   typed values kept and nothing stored; the editor of the house with the API's address, its legend and its
   text outline in order; the editing controls (#120) with the CSRF meta tag, the focusable canvas with its
