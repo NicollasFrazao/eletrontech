@@ -34,8 +34,8 @@ enum SupplySystem: string
     private const int THREE_CONDUCTORS = 3;
 
     /**
-     * The factor between the apparent power and V × I: 1 for one or two phases, √3 for three phases with the
-     * phase-to-phase voltage (S = √3 × V × I).
+     * Returns the factor between the apparent power and V × I: 1 for one or two phases, √3 for three phases
+     * with the phase-to-phase voltage (S = √3 × V × I).
      */
     public function lineFactor(): BigRational
     {
@@ -47,7 +47,7 @@ enum SupplySystem: string
     }
 
     /**
-     * How many conductors carry the load current, the column of the capacity table to read.
+     * Tells how many conductors carry the load current, the column of the capacity table to read.
      *
      * @return 2|3
      */

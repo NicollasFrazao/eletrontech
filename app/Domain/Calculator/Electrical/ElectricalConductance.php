@@ -30,7 +30,7 @@ final readonly class ElectricalConductance implements Calculator
     private const string CURRENT = 'current';
 
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -38,7 +38,7 @@ final readonly class ElectricalConductance implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -46,7 +46,7 @@ final readonly class ElectricalConductance implements Calculator
     }
 
     /**
-     * Conductance, voltage and current; exactly one of them is left empty.
+     * Lists the inputs: conductance, voltage and current; exactly one of them is left empty.
      *
      * @return non-empty-list<InputField>
      */
@@ -60,7 +60,7 @@ final readonly class ElectricalConductance implements Calculator
     }
 
     /**
-     * The three values, the one left empty calculated from the other two.
+     * Calculates the three values, the one left empty calculated from the other two.
      *
      * @throws InvalidInput
      * @throws DivisionByZero

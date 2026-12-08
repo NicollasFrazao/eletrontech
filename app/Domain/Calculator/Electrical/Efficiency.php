@@ -16,7 +16,7 @@ final readonly class Efficiency
     ) {}
 
     /**
-     * The efficiency of a ratio such as 0.85; null when it is not greater than 0 and at most 1.
+     * Returns the efficiency of a ratio such as 0.85; null when it is not greater than 0 and at most 1.
      */
     public static function tryOf(BigRational $ratio): ?self
     {
@@ -28,7 +28,7 @@ final readonly class Efficiency
     }
 
     /**
-     * The exact ratio.
+     * Returns the exact ratio.
      */
     public function ratio(): BigRational
     {
@@ -36,7 +36,7 @@ final readonly class Efficiency
     }
 
     /**
-     * Whether the machine loses nothing (the ratio is exactly 1).
+     * Tells whether the machine loses nothing (the ratio is exactly 1).
      */
     public function isLossless(): bool
     {

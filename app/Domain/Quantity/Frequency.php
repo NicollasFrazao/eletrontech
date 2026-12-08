@@ -13,7 +13,7 @@ use Brick\Math\BigRational;
 final readonly class Frequency extends Quantity
 {
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -21,7 +21,7 @@ final readonly class Frequency extends Quantity
     }
 
     /**
-     * The frequency of a value in hertz.
+     * Creates the frequency from a value in hertz.
      */
     public static function fromHertz(BigNumber|int|string $hertz): self
     {
@@ -29,7 +29,7 @@ final readonly class Frequency extends Quantity
     }
 
     /**
-     * The exact value in hertz.
+     * Returns the exact value in hertz.
      */
     public function toHertz(): BigRational
     {

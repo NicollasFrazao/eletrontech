@@ -10,7 +10,7 @@ namespace App\Domain\Agenda;
 interface EventDocument
 {
     /**
-     * The content of the document with the events, in the format.
+     * Returns the content of the document with the events, in the format.
      *
      * @param  list<Event>  $events
      */

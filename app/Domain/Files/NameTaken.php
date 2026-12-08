@@ -10,7 +10,7 @@ namespace App\Domain\Files;
 final class NameTaken extends FilesError
 {
     /**
-     * The error for the name.
+     * Creates the error for the name.
      */
     public static function of(EntryName $name): self
     {

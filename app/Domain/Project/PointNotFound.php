@@ -10,7 +10,7 @@ namespace App\Domain\Project;
 final class PointNotFound extends ProjectError
 {
     /**
-     * The error for the room and the position nothing is at.
+     * Creates the error for the room and the position nothing is at.
      */
     public static function at(string $room, int $position): self
     {

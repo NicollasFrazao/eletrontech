@@ -20,7 +20,7 @@ final readonly class Profile
     ) {}
 
     /**
-     * The stored path of the picture, or null when there is none.
+     * Returns the stored path of the picture, or null when there is none.
      */
     public function imagePath(ImageKind $kind): ?string
     {
@@ -28,7 +28,7 @@ final readonly class Profile
     }
 
     /**
-     * The same profile with other preferences.
+     * Returns the same profile with other preferences.
      */
     public function withPreferences(Preferences $preferences): self
     {
@@ -36,7 +36,7 @@ final readonly class Profile
     }
 
     /**
-     * The same profile with a new picture of that kind.
+     * Returns the same profile with a new picture of that kind.
      */
     public function withImage(ImageKind $kind, string $path): self
     {

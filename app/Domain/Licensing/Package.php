@@ -43,7 +43,7 @@ final readonly class Package
     }
 
     /**
-     * Whether the package gives access to the tool.
+     * Tells whether the package gives access to the tool.
      */
     public function includes(ToolId $tool): bool
     {
@@ -51,7 +51,7 @@ final readonly class Package
     }
 
     /**
-     * The tools, in the order they were given, without repeats.
+     * Returns the tools, in the order they were given, without repeats.
      *
      * @return non-empty-list<ToolId>
      */
@@ -61,7 +61,7 @@ final readonly class Package
     }
 
     /**
-     * Whether a licence for the other package is a licence for this one: the same package with the same
+     * Tells whether a licence for the other package is a licence for this one: the same package with the same
      * tools (a custom package changes its tools when it is bought again).
      */
     public function isSameAs(self $other): bool

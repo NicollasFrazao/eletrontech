@@ -27,7 +27,7 @@ final class InvalidInput extends CalculatorError
     }
 
     /**
-     * The error for one input and one reason.
+     * Creates the error for one input and one reason.
      */
     public static function of(string $field, InputProblem $problem): self
     {

@@ -26,7 +26,7 @@ final readonly class Access
     ) {}
 
     /**
-     * The access of a new account: not confirmed, active.
+     * Creates the access of a new account: not confirmed, active.
      */
     public static function forNewAccount(EmailAddress $email, HashedPassword $password): self
     {
@@ -34,7 +34,7 @@ final readonly class Access
     }
 
     /**
-     * The same access with another password hash.
+     * Returns the same access with another password hash.
      */
     public function withPassword(HashedPassword $password): self
     {
@@ -42,7 +42,7 @@ final readonly class Access
     }
 
     /**
-     * The same access, confirmed at that moment unless it was confirmed before.
+     * Returns the same access, confirmed at that moment unless it was confirmed before.
      */
     public function verifiedAt(DateTimeImmutable $now): self
     {
@@ -50,7 +50,7 @@ final readonly class Access
     }
 
     /**
-     * The same access with another reactivation deadline, or none (active).
+     * Returns the same access with another reactivation deadline, or none (active).
      */
     public function withReactivationDeadline(?DateTimeImmutable $deadline): self
     {

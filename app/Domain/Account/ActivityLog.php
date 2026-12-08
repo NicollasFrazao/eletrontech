@@ -17,7 +17,7 @@ interface ActivityLog
     public function record(AccountId $account, ActivityType $type, DateTimeImmutable $at): void;
 
     /**
-     * The latest actions of an account, newest first.
+     * Returns the latest actions of an account, newest first.
      *
      * @param  positive-int  $limit
      *

@@ -33,7 +33,7 @@ final readonly class Licence
     ) {}
 
     /**
-     * The licence a new account starts with: the free package for seven days.
+     * Creates the licence a new account starts with: the free package for seven days.
      *
      * @throws PackageNotForSale When the package given is not the free one.
      */
@@ -47,7 +47,7 @@ final readonly class Licence
     }
 
     /**
-     * The licence of a person who buys a package with no licence before: it starts now.
+     * Creates the licence of a person who buys a package with no licence before: it starts now.
      *
      * @throws PackageNotForSale When the package is the free one, which only a new account gets.
      */
@@ -61,8 +61,8 @@ final readonly class Licence
     }
 
     /**
-     * The licence after buying a package for some days: the same package while it runs is extended from
-     * its end; anything else starts now and replaces it.
+     * Returns the licence after buying a package for some days: the same package while it runs is extended
+     * from its end; anything else starts now and replaces it.
      *
      * @throws PackageNotForSale When the package is the free one, which only a new account gets.
      */
@@ -78,7 +78,7 @@ final readonly class Licence
     }
 
     /**
-     * Whether the licence is running at that moment.
+     * Tells whether the licence is running at that moment.
      */
     public function isActiveAt(DateTimeImmutable $now): bool
     {
@@ -86,7 +86,7 @@ final readonly class Licence
     }
 
     /**
-     * The days left, counting a part of a day as a day (as 2015 did); 0 once it has ended.
+     * Returns the days left, counting a part of a day as a day (as 2015 did); 0 once it has ended.
      */
     public function remainingDaysAt(DateTimeImmutable $now): int
     {
@@ -96,7 +96,7 @@ final readonly class Licence
     }
 
     /**
-     * Whether the licence lets its holder use the tool at that moment: it is running and its package
+     * Tells whether the licence lets its holder use the tool at that moment: it is running and its package
      * includes the tool. The one rule behind the `use-tool` gate.
      */
     public function allows(ToolId $tool, DateTimeImmutable $now): bool

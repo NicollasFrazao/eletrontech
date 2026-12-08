@@ -14,7 +14,7 @@ use Brick\Math\BigRational;
 final readonly class Resistivity extends Quantity
 {
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -22,7 +22,7 @@ final readonly class Resistivity extends Quantity
     }
 
     /**
-     * The resistivity of a value in ohm-metres.
+     * Creates the resistivity from a value in ohm-metres.
      */
     public static function fromOhmMetres(BigNumber|int|string $ohmMetres): self
     {
@@ -30,8 +30,8 @@ final readonly class Resistivity extends Quantity
     }
 
     /**
-     * The resistance of a conductor of this material with a length and a cross-section (Ohm's second law,
-     * R = ρ × L / A).
+     * Returns the resistance of a conductor of this material with a length and a cross-section (Ohm's second
+     * law, R = ρ × L / A).
      *
      * @throws DivisionByZero
      */

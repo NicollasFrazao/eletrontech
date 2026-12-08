@@ -30,7 +30,7 @@ final readonly class UnitCatalogue
     }
 
     /**
-     * The unit with this identifier.
+     * Returns the unit with this identifier.
      *
      * @throws UnknownUnit
      */
@@ -40,7 +40,7 @@ final readonly class UnitCatalogue
     }
 
     /**
-     * The units of one dimension, from the smallest to the largest.
+     * Returns the units of one dimension, from the smallest to the largest.
      *
      * @return list<Unit>
      */

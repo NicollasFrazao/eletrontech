@@ -13,7 +13,7 @@ use Brick\Math\BigRational;
 final readonly class MagneticFlux extends Quantity
 {
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -21,7 +21,7 @@ final readonly class MagneticFlux extends Quantity
     }
 
     /**
-     * The magnetic flux of a value in webers.
+     * Creates the magnetic flux from a value in webers.
      */
     public static function fromWebers(BigNumber|int|string $webers): self
     {
@@ -29,8 +29,8 @@ final readonly class MagneticFlux extends Quantity
     }
 
     /**
-     * The inductance of a coil whose turns all link this flux when a current flows through it (L = N × Φ / I),
-     * for this flux already multiplied by the number of turns.
+     * Returns the inductance of a coil whose turns all link this flux when a current flows through it (L = N ×
+     * Φ / I), for this flux already multiplied by the number of turns.
      *
      * @throws DivisionByZero
      */
@@ -40,8 +40,8 @@ final readonly class MagneticFlux extends Quantity
     }
 
     /**
-     * The current that makes an inductance link this flux (I = N × Φ / L), for this flux already multiplied by the
-     * number of turns.
+     * Returns the current that makes an inductance link this flux (I = N × Φ / L), for this flux already
+     * multiplied by the number of turns.
      *
      * @throws DivisionByZero
      */

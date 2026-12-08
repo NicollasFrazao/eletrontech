@@ -47,7 +47,7 @@ enum ResistorColour: string
     ];
 
     /**
-     * The colours that can be the first band: a digit other than zero.
+     * Returns the colours that can be the first band: a digit other than zero.
      *
      * @return non-empty-list<self>
      */
@@ -57,7 +57,7 @@ enum ResistorColour: string
     }
 
     /**
-     * The colours that can be the second band: any digit.
+     * Returns the colours that can be the second band: any digit.
      *
      * @return non-empty-list<self>
      */
@@ -67,7 +67,7 @@ enum ResistorColour: string
     }
 
     /**
-     * The colours that can be the tolerance band.
+     * Returns the colours that can be the tolerance band.
      *
      * @return non-empty-list<self>
      */
@@ -77,7 +77,7 @@ enum ResistorColour: string
     }
 
     /**
-     * The colour of a digit, 0 to 9.
+     * Returns the colour of a digit, 0 to 9.
      */
     public static function ofDigit(int $digit): self
     {
@@ -85,7 +85,7 @@ enum ResistorColour: string
     }
 
     /**
-     * The colour of a multiplier, one of multiplierExponents().
+     * Returns the colour of a multiplier, one of multiplierExponents().
      */
     public static function ofMultiplierExponent(int $exponent): self
     {
@@ -93,7 +93,7 @@ enum ResistorColour: string
     }
 
     /**
-     * The powers of ten a multiplier band can stand for, smallest first.
+     * Returns the powers of ten a multiplier band can stand for, smallest first.
      *
      * @return non-empty-list<int>
      */
@@ -103,7 +103,7 @@ enum ResistorColour: string
     }
 
     /**
-     * The digit this colour stands for on a digit band; null for gold and silver.
+     * Returns the digit this colour stands for on a digit band; null for gold and silver.
      */
     public function digit(): ?int
     {
@@ -113,7 +113,7 @@ enum ResistorColour: string
     }
 
     /**
-     * The power of ten this colour stands for on the multiplier band.
+     * Returns the power of ten this colour stands for on the multiplier band.
      */
     public function multiplierExponent(): int
     {
@@ -121,7 +121,7 @@ enum ResistorColour: string
     }
 
     /**
-     * The tolerance this colour stands for on the tolerance band, in percent; null when it is not a tolerance colour.
+     * Returns the tolerance this colour stands for on the tolerance band, in percent; null when it is not a tolerance colour.
      */
     public function tolerancePercent(): ?string
     {

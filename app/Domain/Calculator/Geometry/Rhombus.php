@@ -27,7 +27,7 @@ final readonly class Rhombus implements PlaneFigure
     ) {}
 
     /**
-     * The area, D × d / 2.
+     * Returns the area, D × d / 2.
      */
     public function area(): Area
     {
@@ -35,7 +35,7 @@ final readonly class Rhombus implements PlaneFigure
     }
 
     /**
-     * The perimeter, four sides.
+     * Returns the perimeter, four sides.
      */
     public function perimeter(): Length
     {
@@ -43,7 +43,7 @@ final readonly class Rhombus implements PlaneFigure
     }
 
     /**
-     * The side.
+     * Returns the side.
      *
      * @return list<ResultValue>
      */

@@ -10,7 +10,7 @@ namespace App\Domain\Account;
 final class UnreadableImage extends AccountError
 {
     /**
-     * The error for an upload.
+     * Creates the error for an upload.
      */
     public static function upload(): self
     {

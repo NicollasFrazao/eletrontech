@@ -12,7 +12,7 @@ use Brick\Math\BigNumber;
 final class Quantities
 {
     /**
-     * The quantity of a value given in a unit: a Voltage for volts, a Length for feet, and so on.
+     * Creates the quantity of a value given in a unit: a Voltage for volts, a Length for feet, and so on.
      */
     public static function of(BigNumber|int|string $value, Unit $unit): Quantity
     {

@@ -10,7 +10,7 @@ namespace App\Domain\Agenda;
 final class EventNotFound extends AgendaError
 {
     /**
-     * The error for the id.
+     * Creates the error for the id.
      */
     public static function withId(int $id): self
     {

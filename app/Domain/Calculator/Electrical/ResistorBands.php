@@ -29,7 +29,7 @@ final readonly class ResistorBands
     ) {}
 
     /**
-     * The bands of three colours; null when the first is not a digit from 1 to 9 or the second not a digit.
+     * Returns the bands of three colours; null when the first is not a digit from 1 to 9 or the second not a digit.
      */
     public static function tryOf(ResistorColour $first, ResistorColour $second, ResistorColour $multiplier): ?self
     {
@@ -41,8 +41,8 @@ final readonly class ResistorBands
     }
 
     /**
-     * The bands of a resistance; null unless it is a two-digit whole number times a power of ten a multiplier
-     * band stands for (4.7 kΩ is 47 × 10², yellow violet red; 4.75 kΩ has no four-band code).
+     * Returns the bands of a resistance; null unless it is a two-digit whole number times a power of ten a
+     * multiplier band stands for (4.7 kΩ is 47 × 10², yellow violet red; 4.75 kΩ has no four-band code).
      */
     public static function tryOfResistance(Resistance $resistance): ?self
     {
@@ -64,7 +64,7 @@ final readonly class ResistorBands
     }
 
     /**
-     * The resistance the bands stand for: (10 × first digit + second digit) × 10^multiplier.
+     * Returns the resistance the bands stand for: (10 × first digit + second digit) × 10^multiplier.
      */
     public function resistance(): Resistance
     {

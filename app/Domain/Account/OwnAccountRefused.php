@@ -11,7 +11,7 @@ namespace App\Domain\Account;
 final class OwnAccountRefused extends AccountError
 {
     /**
-     * The error, naming the account.
+     * Creates the error, naming the account.
      */
     public static function for(AccountId $id): self
     {

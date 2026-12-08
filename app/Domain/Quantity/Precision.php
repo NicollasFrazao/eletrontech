@@ -58,7 +58,7 @@ final readonly class Precision
     }
 
     /**
-     * The value rounded as this precision says.
+     * Returns the value rounded as this precision says.
      */
     public function apply(BigNumber $value): BigDecimal
     {

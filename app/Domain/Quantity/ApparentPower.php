@@ -13,7 +13,7 @@ use Brick\Math\BigRational;
 final readonly class ApparentPower extends Quantity
 {
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -21,7 +21,7 @@ final readonly class ApparentPower extends Quantity
     }
 
     /**
-     * The apparent power of a value in volt-amperes.
+     * Creates the apparent power from a value in volt-amperes.
      */
     public static function fromVoltAmperes(BigNumber|int|string $voltAmperes): self
     {
@@ -29,7 +29,7 @@ final readonly class ApparentPower extends Quantity
     }
 
     /**
-     * The apparent power of a load that draws an RMS current at an RMS voltage (S = V × I).
+     * Creates the apparent power of a load that draws an RMS current at an RMS voltage (S = V × I).
      */
     public static function fromVoltageAndCurrent(Voltage $voltage, Current $current): self
     {
@@ -37,7 +37,7 @@ final readonly class ApparentPower extends Quantity
     }
 
     /**
-     * The exact value in volt-amperes.
+     * Returns the exact value in volt-amperes.
      */
     public function toVoltAmperes(): BigRational
     {
@@ -45,7 +45,7 @@ final readonly class ApparentPower extends Quantity
     }
 
     /**
-     * The active power of a load of this apparent power at a power factor (P = S × pf).
+     * Returns the active power of a load of this apparent power at a power factor (P = S × pf).
      */
     public function timesPowerFactor(PowerFactor $powerFactor): Power
     {
@@ -53,7 +53,7 @@ final readonly class ApparentPower extends Quantity
     }
 
     /**
-     * The current a load of this apparent power draws at a voltage (I = S / V), as circuits are sized.
+     * Returns the current a load of this apparent power draws at a voltage (I = S / V), as circuits are sized.
      *
      * @throws DivisionByZero
      */

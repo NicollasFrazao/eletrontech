@@ -13,7 +13,7 @@ use Brick\Math\BigRational;
 final readonly class Conductance extends Quantity
 {
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -21,7 +21,7 @@ final readonly class Conductance extends Quantity
     }
 
     /**
-     * The conductance of a value in siemens.
+     * Creates the conductance from a value in siemens.
      */
     public static function fromSiemens(BigNumber|int|string $siemens): self
     {
@@ -29,7 +29,7 @@ final readonly class Conductance extends Quantity
     }
 
     /**
-     * The exact value in siemens.
+     * Returns the exact value in siemens.
      */
     public function toSiemens(): BigRational
     {
@@ -37,7 +37,7 @@ final readonly class Conductance extends Quantity
     }
 
     /**
-     * The resistance of this conductance (R = 1 / G).
+     * Returns the resistance of this conductance (R = 1 / G).
      *
      * @throws DivisionByZero
      */
@@ -47,7 +47,7 @@ final readonly class Conductance extends Quantity
     }
 
     /**
-     * The current this conductance lets through at a voltage (I = G × V).
+     * Returns the current this conductance lets through at a voltage (I = G × V).
      */
     public function timesVoltage(Voltage $voltage): Current
     {

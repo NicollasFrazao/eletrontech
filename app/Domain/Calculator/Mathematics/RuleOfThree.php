@@ -30,7 +30,7 @@ final readonly class RuleOfThree implements Calculator
     private const array VALUES = ['first', 'second', 'third', 'fourth'];
 
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -38,7 +38,7 @@ final readonly class RuleOfThree implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -46,7 +46,7 @@ final readonly class RuleOfThree implements Calculator
     }
 
     /**
-     * The kind of proportion and the four values; exactly one value is left empty.
+     * Lists the inputs: the kind of proportion and the four values; exactly one value is left empty.
      *
      * @return non-empty-list<InputField>
      */
@@ -59,7 +59,7 @@ final readonly class RuleOfThree implements Calculator
     }
 
     /**
-     * The four values, the one left empty calculated from the other three.
+     * Calculates the four values, the one left empty calculated from the other three.
      *
      * @throws InvalidInput When the proportion is missing, not exactly one value is empty, or a value is not
      *                      greater than zero.

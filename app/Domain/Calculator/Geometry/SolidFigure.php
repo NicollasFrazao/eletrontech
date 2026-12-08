@@ -14,17 +14,17 @@ use App\Domain\Quantity\Volume;
 interface SolidFigure
 {
     /**
-     * The area of every face together, bases included.
+     * Returns the area of every face together, bases included.
      */
     public function surfaceArea(): Area;
 
     /**
-     * The space the solid encloses.
+     * Returns the space the solid encloses.
      */
     public function volume(): Volume;
 
     /**
-     * The measures a person would write down on the way, such as a cone's slant height.
+     * Returns the measures a person would write down on the way, such as a cone's slant height.
      *
      * @return list<ResultValue>
      */

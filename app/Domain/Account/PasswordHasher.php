@@ -12,12 +12,12 @@ use SensitiveParameter;
 interface PasswordHasher
 {
     /**
-     * The hash of a new password.
+     * Returns the hash of a new password.
      */
     public function hash(PlainPassword $password): HashedPassword;
 
     /**
-     * Whether the typed text is the password of the hash.
+     * Tells whether the typed text is the password of the hash.
      */
     public function matches(#[SensitiveParameter] string $typed, HashedPassword $hash): bool;
 

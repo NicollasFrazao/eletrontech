@@ -25,7 +25,7 @@ final readonly class Cylinder implements SolidFigure
     ) {}
 
     /**
-     * Two bases and the lateral area, 2 × π × r × (r + h).
+     * Adds up two bases and the lateral area, 2 × π × r × (r + h).
      */
     public function surfaceArea(): Area
     {
@@ -33,7 +33,7 @@ final readonly class Cylinder implements SolidFigure
     }
 
     /**
-     * The base times the height, π × r² × h.
+     * Returns the base times the height, π × r² × h.
      */
     public function volume(): Volume
     {
@@ -41,7 +41,7 @@ final readonly class Cylinder implements SolidFigure
     }
 
     /**
-     * The lateral area.
+     * Returns the lateral area.
      *
      * @return list<ResultValue>
      */

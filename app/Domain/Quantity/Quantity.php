@@ -31,12 +31,12 @@ abstract readonly class Quantity
     ) {}
 
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     abstract public static function dimension(): Dimension;
 
     /**
-     * The quantity of a value given in a unit of its dimension.
+     * Creates the quantity of a value given in a unit of its dimension.
      *
      * @throws IncompatibleUnit
      *
@@ -50,7 +50,7 @@ abstract readonly class Quantity
     }
 
     /**
-     * A quantity of exactly zero.
+     * Creates a quantity of exactly zero.
      */
     public static function zero(): static
     {
@@ -58,7 +58,7 @@ abstract readonly class Quantity
     }
 
     /**
-     * The exact value expressed in a unit of this quantity's dimension.
+     * Returns the exact value expressed in a unit of this quantity's dimension.
      *
      * @throws IncompatibleUnit
      */
@@ -70,7 +70,7 @@ abstract readonly class Quantity
     }
 
     /**
-     * The value expressed in a unit and rounded for display.
+     * Returns the value expressed in a unit and rounded for display.
      *
      * @throws IncompatibleUnit
      *
@@ -82,7 +82,7 @@ abstract readonly class Quantity
     }
 
     /**
-     * The sum of two quantities of the same kind.
+     * Returns the sum of two quantities of the same kind.
      *
      * @param  static  $other
      */
@@ -92,7 +92,7 @@ abstract readonly class Quantity
     }
 
     /**
-     * The difference of two quantities of the same kind; negative when the other is larger.
+     * Returns the difference of two quantities of the same kind; negative when the other is larger.
      *
      * @param  static  $other
      */
@@ -102,7 +102,7 @@ abstract readonly class Quantity
     }
 
     /**
-     * The quantity scaled by a pure number.
+     * Returns the quantity scaled by a pure number.
      */
     public function multipliedBy(BigNumber|int|string $factor): static
     {
@@ -110,7 +110,7 @@ abstract readonly class Quantity
     }
 
     /**
-     * The quantity divided by a pure number.
+     * Returns the quantity divided by a pure number.
      *
      * @throws DivisionByZero
      */
@@ -120,7 +120,7 @@ abstract readonly class Quantity
     }
 
     /**
-     * How many times the other quantity fits in this one, as a pure number.
+     * Tells how many times the other quantity fits in this one, as a pure number.
      *
      * @param  static  $other
      *
@@ -132,7 +132,7 @@ abstract readonly class Quantity
     }
 
     /**
-     * Whether both quantities are exactly equal, whatever units they were created in.
+     * Tells whether both quantities are exactly equal, whatever units they were created in.
      *
      * @param  static  $other
      *
@@ -144,7 +144,7 @@ abstract readonly class Quantity
     }
 
     /**
-     * Whether this quantity is larger than the other.
+     * Tells whether this quantity is larger than the other.
      *
      * @param  static  $other
      */
@@ -154,7 +154,7 @@ abstract readonly class Quantity
     }
 
     /**
-     * Whether this quantity is smaller than the other.
+     * Tells whether this quantity is smaller than the other.
      *
      * @param  static  $other
      */
@@ -164,7 +164,7 @@ abstract readonly class Quantity
     }
 
     /**
-     * Whether the value is exactly zero.
+     * Tells whether the value is exactly zero.
      */
     public function isZero(): bool
     {
@@ -172,7 +172,7 @@ abstract readonly class Quantity
     }
 
     /**
-     * Whether the value is below zero.
+     * Tells whether the value is below zero.
      */
     public function isNegative(): bool
     {

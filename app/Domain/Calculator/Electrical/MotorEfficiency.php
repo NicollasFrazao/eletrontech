@@ -42,7 +42,7 @@ final readonly class MotorEfficiency implements Calculator
     private const int UNKNOWNS = 2;
 
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -50,7 +50,7 @@ final readonly class MotorEfficiency implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -58,7 +58,7 @@ final readonly class MotorEfficiency implements Calculator
     }
 
     /**
-     * Useful, lost and input power and the efficiency; exactly two of them are left empty.
+     * Lists the inputs: useful, lost and input power and the efficiency; exactly two of them are left empty.
      *
      * @return non-empty-list<InputField>
      */
@@ -75,7 +75,7 @@ final readonly class MotorEfficiency implements Calculator
     }
 
     /**
-     * The four values, the two left empty calculated from the other two.
+     * Calculates the four values, the two left empty calculated from the other two.
      *
      * @throws InvalidInput
      * @throws DivisionByZero

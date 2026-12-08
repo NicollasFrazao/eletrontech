@@ -25,7 +25,7 @@ final readonly class WasteAllowance
     ) {}
 
     /**
-     * The allowance of a percentage; null when it is below 0% or above 100%.
+     * Returns the allowance of a percentage; null when it is below 0% or above 100%.
      */
     public static function tryOf(BigRational $percent): ?self
     {
@@ -37,7 +37,7 @@ final readonly class WasteAllowance
     }
 
     /**
-     * The usual 10%.
+     * Returns the usual 10%.
      */
     public static function usual(): self
     {
@@ -45,7 +45,7 @@ final readonly class WasteAllowance
     }
 
     /**
-     * The percentage.
+     * Returns the percentage.
      */
     public function percent(): BigRational
     {
@@ -53,7 +53,7 @@ final readonly class WasteAllowance
     }
 
     /**
-     * A quantity of material with the allowance added: n × (1 + p / 100).
+     * Returns a quantity of material with the allowance added: n × (1 + p / 100).
      */
     public function addedTo(BigNumber $quantity): BigRational
     {

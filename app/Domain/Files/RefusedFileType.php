@@ -10,7 +10,7 @@ namespace App\Domain\Files;
 final class RefusedFileType extends FilesError
 {
     /**
-     * The extension is not on the list.
+     * Reports that the extension is not on the list.
      */
     public static function extension(string $extension): self
     {
@@ -18,7 +18,7 @@ final class RefusedFileType extends FilesError
     }
 
     /**
-     * The content is of another kind than the extension.
+     * Reports that the content is of another kind than the extension.
      */
     public static function content(string $extension, string $detected): self
     {

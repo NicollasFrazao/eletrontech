@@ -41,8 +41,8 @@ final class RealNumbers
     }
 
     /**
-     * The square root of a value that is not negative, to SIGNIFICANT_DIGITS significant digits, rounded half up;
-     * exact when the value is the square of a short decimal (the root of 0.36 is exactly 0.6).
+     * Returns the square root of a value that is not negative, to SIGNIFICANT_DIGITS significant digits, rounded
+     * half up; exact when the value is the square of a short decimal (the root of 0.36 is exactly 0.6).
      */
     public static function squareRoot(BigRational $value): BigRational
     {

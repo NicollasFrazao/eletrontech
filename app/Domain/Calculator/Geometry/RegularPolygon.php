@@ -50,7 +50,7 @@ final readonly class RegularPolygon implements PlaneFigure
     ) {}
 
     /**
-     * A regular pentagon: a = s / (2 × √(5 − 2√5)).
+     * Creates a regular pentagon: a = s / (2 × √(5 − 2√5)).
      */
     public static function pentagon(Length $side): self
     {
@@ -61,7 +61,7 @@ final readonly class RegularPolygon implements PlaneFigure
     }
 
     /**
-     * A regular hexagon: a = s / (2 × tan 30°) = s × √3 / 2.
+     * Creates a regular hexagon: a = s / (2 × tan 30°) = s × √3 / 2.
      */
     public static function hexagon(Length $side): self
     {
@@ -69,7 +69,7 @@ final readonly class RegularPolygon implements PlaneFigure
     }
 
     /**
-     * The area, P × a / 2.
+     * Returns the area, P × a / 2.
      */
     public function area(): Area
     {
@@ -77,7 +77,7 @@ final readonly class RegularPolygon implements PlaneFigure
     }
 
     /**
-     * The perimeter, n × s.
+     * Returns the perimeter, n × s.
      */
     public function perimeter(): Length
     {
@@ -85,7 +85,7 @@ final readonly class RegularPolygon implements PlaneFigure
     }
 
     /**
-     * The apothem.
+     * Returns the apothem.
      *
      * @return list<ResultValue>
      */

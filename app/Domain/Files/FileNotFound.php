@@ -10,7 +10,7 @@ namespace App\Domain\Files;
 final class FileNotFound extends FilesError
 {
     /**
-     * The error for the id.
+     * Creates the error for the id.
      */
     public static function withId(int $id): self
     {
@@ -18,7 +18,7 @@ final class FileNotFound extends FilesError
     }
 
     /**
-     * The error for content missing under a key.
+     * Creates the error for content missing under a key.
      */
     public static function content(): self
     {

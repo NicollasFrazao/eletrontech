@@ -16,24 +16,24 @@ interface AccountRepository
     public function register(NewAccount $account): AccountId;
 
     /**
-     * The open account with that id.
+     * Returns the open account with that id.
      *
      * @throws AccountNotFound When there is none, or it was closed.
      */
     public function get(AccountId $id): Account;
 
     /**
-     * The open account with that email, if any.
+     * Returns the open account with that email, if any.
      */
     public function findByEmail(EmailAddress $email): ?Account;
 
     /**
-     * The open account with that CPF, if any.
+     * Returns the open account with that CPF, if any.
      */
     public function findByCpf(Cpf $cpf): ?Account;
 
     /**
-     * The role of the open account with that id; a new account is a member.
+     * Returns the role of the open account with that id; a new account is a member.
      *
      * @throws AccountNotFound When there is none, or it was closed.
      */

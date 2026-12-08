@@ -13,7 +13,7 @@ use Brick\Math\BigRational;
 final readonly class Illuminance extends Quantity
 {
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -21,7 +21,7 @@ final readonly class Illuminance extends Quantity
     }
 
     /**
-     * The illuminance of a value in lux.
+     * Creates the illuminance from a value in lux.
      */
     public static function fromLux(BigNumber|int|string $lux): self
     {
@@ -29,7 +29,7 @@ final readonly class Illuminance extends Quantity
     }
 
     /**
-     * The luminous flux that falls on an area lit at this illuminance (Φ = E × A).
+     * Returns the luminous flux that falls on an area lit at this illuminance (Φ = E × A).
      */
     public function timesArea(Area $area): LuminousFlux
     {

@@ -34,7 +34,7 @@ final readonly class ToolId
     }
 
     /**
-     * The everyday tools every package carries (`Package::ESSENTIALS`), whose identifiers are known good.
+     * Returns the everyday tools every package carries (`Package::ESSENTIALS`), whose identifiers are known good.
      *
      * @return non-empty-list<self>
      */

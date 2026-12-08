@@ -24,7 +24,7 @@ final readonly class Frame
     ) {}
 
     /**
-     * A frame of a kind on a wall, starting at an offset along it.
+     * Creates a frame of a kind on a wall, starting at an offset along it.
      *
      * @throws InvalidProjectData When the width is not greater than zero.
      */
@@ -38,7 +38,7 @@ final readonly class Frame
     }
 
     /**
-     * The same door or window, of the same width, at another place: on a wall, starting at an offset along it.
+     * Returns the same door or window, of the same width, at another place: on a wall, starting at an offset along it.
      */
     public function movedTo(Wall $wall, Length $offset): self
     {
@@ -46,7 +46,7 @@ final readonly class Frame
     }
 
     /**
-     * Whether the frame starts on its wall and ends before the wall does, in a room of this footprint.
+     * Tells whether the frame starts on its wall and ends before the wall does, in a room of this footprint.
      */
     public function fitsIn(Footprint $footprint): bool
     {

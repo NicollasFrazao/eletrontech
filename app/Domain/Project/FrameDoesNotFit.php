@@ -10,7 +10,7 @@ namespace App\Domain\Project;
 final class FrameDoesNotFit extends ProjectError
 {
     /**
-     * The error for the room and the wall the frame was placed on.
+     * Creates the error for the room and the wall the frame was placed on.
      */
     public static function on(string $room, Wall $wall): self
     {

@@ -26,7 +26,7 @@ final readonly class BlockCount implements Calculator
     private const string JOINT = 'joint';
 
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -34,7 +34,7 @@ final readonly class BlockCount implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -42,8 +42,8 @@ final readonly class BlockCount implements Calculator
     }
 
     /**
-     * The wall (in metres), the block and the mortar joint (in centimetres), and the waste allowance in percent
-     * (10% when empty).
+     * Lists the inputs: the wall (in metres), the block and the mortar joint (in centimetres), and the waste
+     * allowance in percent (10% when empty).
      *
      * @return non-empty-list<InputField>
      */
@@ -63,8 +63,8 @@ final readonly class BlockCount implements Calculator
     }
 
     /**
-     * The wall's area and the blocks to buy; the area each block covers with its joints, the blocks per square
-     * metre and the count before rounding are intermediates.
+     * Calculates the wall's area and the blocks to buy; the area each block covers with its joints, the blocks
+     * per square metre and the count before rounding are intermediates.
      *
      * @throws InvalidInput When a measure is missing or not greater than zero (the joint may be zero), or the
      *                      allowance is out of range.

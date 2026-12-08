@@ -20,8 +20,8 @@ final class BreakerRatings
     private const array RATINGS = ['6', '8', '10', '13', '16', '20', '25', '32', '40', '50', '63', '80', '100', '125'];
 
     /**
-     * The smallest rated current not below the design current (I_B ≤ I_n, NBR 5410 section 5.3.4.1); null when
-     * the design current is above the largest rating.
+     * Returns the smallest rated current not below the design current (I_B ≤ I_n, NBR 5410 section 5.3.4.1);
+     * null when the design current is above the largest rating.
      */
     public static function smallestAtLeast(Current $designCurrent): ?Current
     {

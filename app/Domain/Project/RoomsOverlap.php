@@ -10,7 +10,7 @@ namespace App\Domain\Project;
 final class RoomsOverlap extends ProjectError
 {
     /**
-     * The error for the room being placed and the room it would overlap.
+     * Creates the error for the room being placed and the room it would overlap.
      */
     public static function between(string $room, string $other): self
     {

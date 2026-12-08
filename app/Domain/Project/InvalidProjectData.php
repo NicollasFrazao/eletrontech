@@ -19,7 +19,7 @@ final class InvalidProjectData extends ProjectError
     }
 
     /**
-     * The error for one field.
+     * Creates the error for one field.
      */
     public static function of(ProjectField $field, string $reason): self
     {

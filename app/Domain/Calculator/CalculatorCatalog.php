@@ -34,7 +34,7 @@ final readonly class CalculatorCatalog
     }
 
     /**
-     * The calculator with this identifier.
+     * Returns the calculator with this identifier.
      *
      * @throws UnknownCalculator
      */
@@ -44,7 +44,7 @@ final readonly class CalculatorCatalog
     }
 
     /**
-     * Every calculator, in the order they were registered.
+     * Returns every calculator, in the order they were registered.
      *
      * @return list<Calculator>
      */

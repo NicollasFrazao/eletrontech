@@ -17,7 +17,7 @@ final readonly class PowerFactor
     ) {}
 
     /**
-     * The power factor of a value such as 0.92.
+     * Creates the power factor of a value such as 0.92.
      *
      * @throws PowerFactorOutOfRange
      */
@@ -33,7 +33,7 @@ final readonly class PowerFactor
     }
 
     /**
-     * The exact ratio.
+     * Returns the exact ratio.
      */
     public function value(): BigRational
     {

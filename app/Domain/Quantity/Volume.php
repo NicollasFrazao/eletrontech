@@ -13,7 +13,7 @@ use Brick\Math\BigRational;
 final readonly class Volume extends Quantity
 {
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -21,7 +21,7 @@ final readonly class Volume extends Quantity
     }
 
     /**
-     * The volume of a value in cubic metres.
+     * Creates the volume from a value in cubic metres.
      */
     public static function fromCubicMetres(BigNumber|int|string $cubicMetres): self
     {

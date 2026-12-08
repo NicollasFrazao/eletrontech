@@ -10,7 +10,7 @@ namespace App\Domain\Licensing;
 final class InvalidCatalogueName extends LicensingError
 {
     /**
-     * The error for the name.
+     * Creates the error for the name.
      */
     public static function of(string $name): self
     {

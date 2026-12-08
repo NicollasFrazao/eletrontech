@@ -15,7 +15,7 @@ use Brick\Math\BigRational;
 final readonly class Pressure extends Quantity
 {
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -23,7 +23,7 @@ final readonly class Pressure extends Quantity
     }
 
     /**
-     * The pressure of a value in pascals.
+     * Creates the pressure from a value in pascals.
      */
     public static function fromPascals(BigNumber|int|string $pascals): self
     {

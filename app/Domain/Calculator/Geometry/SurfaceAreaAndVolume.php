@@ -32,7 +32,7 @@ final readonly class SurfaceAreaAndVolume implements Calculator
     private const string HEIGHT = 'height';
 
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -40,7 +40,7 @@ final readonly class SurfaceAreaAndVolume implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -48,7 +48,7 @@ final readonly class SurfaceAreaAndVolume implements Calculator
     }
 
     /**
-     * The shape and every dimension a shape can be given by.
+     * Lists the inputs: the shape and every dimension a shape can be given by.
      *
      * @return non-empty-list<InputField>
      */
@@ -65,7 +65,7 @@ final readonly class SurfaceAreaAndVolume implements Calculator
     }
 
     /**
-     * The surface area and the volume, with the measures found on the way.
+     * Calculates the surface area and the volume, with the measures found on the way.
      *
      * @throws InvalidInput When a dimension the shape needs is missing or not greater than zero.
      */

@@ -12,7 +12,7 @@ use Throwable;
 final class InvalidNumber extends QuantityError
 {
     /**
-     * The error for one text, keeping the parser's reason as the previous exception.
+     * Creates the error for one text, keeping the parser's reason as the previous exception.
      */
     public static function fromText(string $text, Throwable $reason): self
     {

@@ -47,7 +47,7 @@ final class ConductorTable
     private const array MINIMUM_SECTION = ['lighting' => '1.5', 'power' => '2.5'];
 
     /**
-     * The smallest section the circuit may use.
+     * Returns the smallest section the circuit may use.
      */
     public static function minimumSection(CircuitPurpose $purpose): Area
     {
@@ -55,8 +55,8 @@ final class ConductorTable
     }
 
     /**
-     * The smallest conductor, no thinner than the circuit's minimum, that carries at least the current; null when
-     * none in the table does.
+     * Returns the smallest conductor, no thinner than the circuit's minimum, that carries at least the current;
+     * null when none in the table does.
      *
      * @param  2|3  $loadedConductors
      *

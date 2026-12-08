@@ -10,7 +10,7 @@ namespace App\Domain\Calculator;
 final class UnknownCalculator extends CalculatorError
 {
     /**
-     * The error for one identifier.
+     * Creates the error for one identifier.
      */
     public static function withId(string $id): self
     {

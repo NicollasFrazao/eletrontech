@@ -21,7 +21,7 @@ final readonly class Cube implements SolidFigure
     ) {}
 
     /**
-     * Six faces of a².
+     * Adds up six faces of a².
      */
     public function surfaceArea(): Area
     {
@@ -37,7 +37,7 @@ final readonly class Cube implements SolidFigure
     }
 
     /**
-     * Nothing: each value is one step.
+     * Returns nothing: each value is one step.
      *
      * @return list<ResultValue>
      */

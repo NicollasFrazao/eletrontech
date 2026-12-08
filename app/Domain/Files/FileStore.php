@@ -15,7 +15,7 @@ interface FileStore
     public function put(string $content): string;
 
     /**
-     * The content under the key.
+     * Returns the content under the key.
      *
      * @throws FileNotFound When nothing is stored under it.
      */

@@ -99,7 +99,7 @@ enum BaseUnit: string
     ];
 
     /**
-     * The quantity this unit measures.
+     * Returns the quantity this unit measures.
      */
     public function dimension(): Dimension
     {
@@ -134,7 +134,7 @@ enum BaseUnit: string
     }
 
     /**
-     * How many coherent SI units of its dimension one of this unit is, as an exact decimal or fraction.
+     * Tells how many coherent SI units of its dimension one of this unit is, as an exact decimal or fraction.
      */
     public function sizeInCoherentUnit(): string
     {
@@ -185,7 +185,7 @@ enum BaseUnit: string
     }
 
     /**
-     * The unit's symbol, without a prefix: "V", "Ω", "statC".
+     * Returns the unit's symbol, without a prefix: "V", "Ω", "statC".
      */
     public function symbol(): string
     {
@@ -266,7 +266,7 @@ enum BaseUnit: string
     }
 
     /**
-     * The unit's English name, without a prefix: "volt", "ampere-hour", "metric horsepower".
+     * Returns the unit's English name, without a prefix: "volt", "ampere-hour", "metric horsepower".
      */
     public function word(): string
     {
@@ -292,7 +292,7 @@ enum BaseUnit: string
     }
 
     /**
-     * The prefixes this unit is offered with, smallest first; just Prefix::None for units that take none.
+     * Returns the prefixes this unit is offered with, smallest first; just Prefix::None for units that take none.
      *
      * @return non-empty-list<Prefix>
      */

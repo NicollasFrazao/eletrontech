@@ -45,7 +45,7 @@ final readonly class BernoulliEquation implements Calculator
     private const array POINTS = ['1', '2'];
 
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -53,7 +53,7 @@ final readonly class BernoulliEquation implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -61,8 +61,8 @@ final readonly class BernoulliEquation implements Calculator
     }
 
     /**
-     * The fluid's density, then the pressure, velocity and height at each point; exactly one of those six is left
-     * empty.
+     * Lists the inputs: the fluid's density, then the pressure, velocity and height at each point; exactly one of
+     * those six is left empty.
      *
      * @return non-empty-list<InputField>
      */
@@ -80,7 +80,7 @@ final readonly class BernoulliEquation implements Calculator
     }
 
     /**
-     * The six values, the one left empty calculated from the others, and the total pressure both points share.
+     * Calculates the six values, the one left empty calculated from the others, and the total pressure both points share.
      *
      * @throws InvalidInput When the density is not greater than zero, not exactly one value is empty, a velocity is
      *                      negative, or no speed solves the equation.

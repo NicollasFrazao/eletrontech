@@ -62,7 +62,7 @@ final class Expression
     ) {}
 
     /**
-     * The exact value of the expression.
+     * Returns the exact value of the expression.
      *
      * @throws InvalidExpression When the text is not an expression of this grammar, divides by zero or is too long.
      */

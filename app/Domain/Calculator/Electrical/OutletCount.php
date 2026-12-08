@@ -21,7 +21,7 @@ use App\Domain\Quantity\BaseUnit;
 final readonly class OutletCount implements Calculator
 {
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -29,7 +29,7 @@ final readonly class OutletCount implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -37,7 +37,7 @@ final readonly class OutletCount implements Calculator
     }
 
     /**
-     * The kind of room, its length and its width.
+     * Lists the inputs: the kind of room, its length and its width.
      *
      * @return non-empty-list<InputField>
      */
@@ -47,7 +47,7 @@ final readonly class OutletCount implements Calculator
     }
 
     /**
-     * The outlet count and the total load, with the area, the perimeter and how many outlets take each load.
+     * Calculates the outlet count and the total load, with the area, the perimeter and how many outlets take each load.
      *
      * @throws InvalidInput
      */

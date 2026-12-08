@@ -24,7 +24,7 @@ final readonly class Inputs
     ) {}
 
     /**
-     * Whether the input was given.
+     * Tells whether the input was given.
      */
     public function has(string $name): bool
     {
@@ -32,7 +32,7 @@ final readonly class Inputs
     }
 
     /**
-     * The quantity given for an input, of the expected kind.
+     * Returns the quantity given for an input, of the expected kind.
      *
      * @template T of Quantity
      *
@@ -54,7 +54,7 @@ final readonly class Inputs
     }
 
     /**
-     * The quantity given for an input, refused unless it is greater than zero.
+     * Returns the quantity given for an input, refused unless it is greater than zero.
      *
      * @template T of Quantity
      *
@@ -76,7 +76,7 @@ final readonly class Inputs
     }
 
     /**
-     * The quantity given for an input, refused when it is below zero.
+     * Returns the quantity given for an input, refused when it is below zero.
      *
      * @template T of Quantity
      *
@@ -98,7 +98,7 @@ final readonly class Inputs
     }
 
     /**
-     * The pure number given for an input.
+     * Returns the pure number given for an input.
      *
      * @throws InvalidInput
      */
@@ -114,9 +114,9 @@ final readonly class Inputs
     }
 
     /**
-     * The whole number given for an input, refused when it is a fraction, too large for an integer, or below its
-     * minimum: at least one for a count that cannot be none (turns, days), at least zero for one that can (people
-     * in a room).
+     * Returns the whole number given for an input, refused when it is a fraction, too large for an integer, or
+     * below its minimum: at least one for a count that cannot be none (turns, days), at least zero for one that
+     * can (people in a room).
      *
      * @param  0|1  $atLeast
      *
@@ -142,7 +142,7 @@ final readonly class Inputs
     }
 
     /**
-     * The text given for an input, as typed.
+     * Returns the text given for an input, as typed.
      *
      * @throws InvalidInput
      */
@@ -158,7 +158,7 @@ final readonly class Inputs
     }
 
     /**
-     * The option chosen for an input, as a case of the enum that lists the options.
+     * Returns the option chosen for an input, as a case of the enum that lists the options.
      *
      * @template E of BackedEnum
      *
@@ -180,8 +180,8 @@ final readonly class Inputs
     }
 
     /**
-     * The inputs among these names that were left empty, refused unless exactly that many were: a calculator
-     * that solves for whichever value is missing asks for this.
+     * Returns the inputs among these names that were left empty, refused unless exactly that many were: a
+     * calculator that solves for whichever value is missing asks for this.
      *
      * @param  non-empty-list<string>  $names
      * @param  positive-int  $count

@@ -33,7 +33,7 @@ final readonly class SquarePyramid implements SolidFigure
     ) {}
 
     /**
-     * The base and four triangles, a² + 2 × a × g.
+     * Adds up the base and four triangles, a² + 2 × a × g.
      */
     public function surfaceArea(): Area
     {
@@ -41,7 +41,7 @@ final readonly class SquarePyramid implements SolidFigure
     }
 
     /**
-     * One third of the base times the height.
+     * Returns one third of the base times the height.
      */
     public function volume(): Volume
     {
@@ -49,7 +49,7 @@ final readonly class SquarePyramid implements SolidFigure
     }
 
     /**
-     * The slant height, the height of each triangular face.
+     * Returns the slant height, the height of each triangular face.
      *
      * @return list<ResultValue>
      */

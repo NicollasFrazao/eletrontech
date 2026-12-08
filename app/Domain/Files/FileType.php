@@ -24,7 +24,7 @@ enum FileType: string
     case OpenDocumentSpreadsheet = 'ods';
 
     /**
-     * The type of an upload: its extension must be on the list and its content of that kind.
+     * Returns the type of an upload: its extension must be on the list and its content of that kind.
      *
      * @param  string  $extension  The extension of the name, lower-cased.
      * @param  string  $detectedMime  The media type read from the content.
@@ -43,7 +43,7 @@ enum FileType: string
     }
 
     /**
-     * The media type a download is sent as.
+     * Returns the media type a download is sent as.
      */
     public function mediaType(): string
     {

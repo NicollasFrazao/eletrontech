@@ -35,7 +35,7 @@ final readonly class SeriesParallelResistance implements Calculator
     private const string EQUIVALENT = 'equivalent_resistance';
 
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -43,7 +43,7 @@ final readonly class SeriesParallelResistance implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -51,7 +51,7 @@ final readonly class SeriesParallelResistance implements Calculator
     }
 
     /**
-     * The connection and the three resistances; exactly one resistance is left empty.
+     * Lists the inputs: the connection and the three resistances; exactly one resistance is left empty.
      *
      * @return non-empty-list<InputField>
      */
@@ -68,7 +68,7 @@ final readonly class SeriesParallelResistance implements Calculator
     }
 
     /**
-     * The three resistances, the one left empty calculated from the other two.
+     * Calculates the three resistances, the one left empty calculated from the other two.
      *
      * @throws InvalidInput When not exactly one resistance is empty, one is not greater than zero, or no resistor
      *                      makes up the equivalent resistance.

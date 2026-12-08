@@ -21,7 +21,7 @@ final readonly class BasicCalculator implements Calculator
     private const string EXPRESSION = 'expression';
 
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -29,7 +29,7 @@ final readonly class BasicCalculator implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -37,7 +37,7 @@ final readonly class BasicCalculator implements Calculator
     }
 
     /**
-     * The expression.
+     * Lists the inputs: the expression.
      *
      * @return non-empty-list<InputField>
      */
@@ -47,7 +47,7 @@ final readonly class BasicCalculator implements Calculator
     }
 
     /**
-     * The value of the expression, exact until it is shown.
+     * Calculates the value of the expression, exact until it is shown.
      *
      * @throws InvalidInput When the expression is missing, is not arithmetic, divides by zero or is too long.
      */

@@ -29,7 +29,7 @@ final readonly class ResultValue
     ) {}
 
     /**
-     * A quantity, kept exact and expressed in the unit it is shown in.
+     * Returns a quantity, kept exact and expressed in the unit it is shown in.
      */
     public static function quantity(string $name, Quantity $quantity, Unit $unit): self
     {
@@ -43,7 +43,7 @@ final readonly class ResultValue
     }
 
     /**
-     * A pure number: a count, a ratio, a factor.
+     * Returns a pure number: a count, a ratio, a factor.
      */
     public static function number(string $name, BigNumber|int $number): self
     {
@@ -51,7 +51,7 @@ final readonly class ResultValue
     }
 
     /**
-     * A text, such as the identifier of a colour band.
+     * Returns a text, such as the identifier of a colour band.
      */
     public static function text(string $name, string $text): self
     {

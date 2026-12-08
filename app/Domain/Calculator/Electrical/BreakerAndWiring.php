@@ -33,7 +33,7 @@ final readonly class BreakerAndWiring implements Calculator
     private const string APPARENT_POWER = 'apparent_power';
 
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -41,7 +41,7 @@ final readonly class BreakerAndWiring implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -49,7 +49,7 @@ final readonly class BreakerAndWiring implements Calculator
     }
 
     /**
-     * The supply system, what the circuit feeds, its load and its voltage.
+     * Lists the inputs: the supply system, what the circuit feeds, its load and its voltage.
      *
      * @return non-empty-list<InputField>
      */
@@ -64,8 +64,8 @@ final readonly class BreakerAndWiring implements Calculator
     }
 
     /**
-     * The design current, the breaker rating and the conductor section with its capacity; the loaded conductors
-     * and the minimum section are the intermediate values.
+     * Calculates the design current, the breaker rating and the conductor section with its capacity; the loaded
+     * conductors and the minimum section are the intermediate values.
      *
      * @throws InvalidInput
      * @throws DivisionByZero

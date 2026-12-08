@@ -21,7 +21,7 @@ use App\Domain\Quantity\BaseUnit;
 final readonly class LightingPower implements Calculator
 {
     /**
-     * The tool's identifier.
+     * Returns the tool's identifier.
      */
     public function id(): string
     {
@@ -29,7 +29,7 @@ final readonly class LightingPower implements Calculator
     }
 
     /**
-     * The tool's group.
+     * Returns the tool's group.
      */
     public function group(): CalculatorGroup
     {
@@ -37,7 +37,7 @@ final readonly class LightingPower implements Calculator
     }
 
     /**
-     * The room's length and width.
+     * Lists the inputs: the room's length and width.
      *
      * @return non-empty-list<InputField>
      */
@@ -47,7 +47,7 @@ final readonly class LightingPower implements Calculator
     }
 
     /**
-     * The lighting load, with the area and the number of 4 m² steps beyond the first 6 m².
+     * Calculates the lighting load, with the area and the number of 4 m² steps beyond the first 6 m².
      *
      * @throws InvalidInput
      */

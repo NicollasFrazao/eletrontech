@@ -13,7 +13,7 @@ use Brick\Math\BigRational;
 final readonly class Area extends Quantity
 {
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -21,7 +21,7 @@ final readonly class Area extends Quantity
     }
 
     /**
-     * The area of a value in square metres.
+     * Creates the area from a value in square metres.
      */
     public static function fromSquareMetres(BigNumber|int|string $squareMetres): self
     {
@@ -29,7 +29,7 @@ final readonly class Area extends Quantity
     }
 
     /**
-     * The exact value in square metres.
+     * Returns the exact value in square metres.
      */
     public function toSquareMetres(): BigRational
     {
@@ -37,7 +37,7 @@ final readonly class Area extends Quantity
     }
 
     /**
-     * The other side of a rectangle of this area with one side known.
+     * Returns the other side of a rectangle of this area with one side known.
      *
      * @throws DivisionByZero
      */
@@ -47,7 +47,7 @@ final readonly class Area extends Quantity
     }
 
     /**
-     * The volume of a prism or cylinder with this base and a height (V = A × h).
+     * Returns the volume of a prism or cylinder with this base and a height (V = A × h).
      */
     public function timesLength(Length $height): Volume
     {

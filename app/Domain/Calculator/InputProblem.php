@@ -28,7 +28,7 @@ enum InputProblem: string
     case TooLong = 'too_long';
 
     /**
-     * A short English description, for logs and exception messages.
+     * Returns a short English description, for logs and exception messages.
      */
     public function describe(): string
     {

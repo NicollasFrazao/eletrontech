@@ -13,7 +13,7 @@ use Brick\Math\BigRational;
 final readonly class Inductance extends Quantity
 {
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -21,7 +21,7 @@ final readonly class Inductance extends Quantity
     }
 
     /**
-     * The inductance of a value in henries.
+     * Creates the inductance from a value in henries.
      */
     public static function fromHenries(BigNumber|int|string $henries): self
     {
@@ -29,7 +29,7 @@ final readonly class Inductance extends Quantity
     }
 
     /**
-     * The exact value in henries.
+     * Returns the exact value in henries.
      */
     public function toHenries(): BigRational
     {
@@ -37,7 +37,7 @@ final readonly class Inductance extends Quantity
     }
 
     /**
-     * The flux linkage of this inductance when a current flows through it (N × Φ = L × I), as a magnetic flux.
+     * Returns the flux linkage of this inductance when a current flows through it (N × Φ = L × I), as a magnetic flux.
      */
     public function timesCurrent(Current $current): MagneticFlux
     {

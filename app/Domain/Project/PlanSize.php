@@ -19,7 +19,7 @@ final readonly class PlanSize
     ) {}
 
     /**
-     * The plan of a width and a depth.
+     * Creates the plan of a width and a depth.
      *
      * @throws InvalidProjectData When the width or the depth is not greater than zero.
      */
@@ -37,7 +37,7 @@ final readonly class PlanSize
     }
 
     /**
-     * Whether a rectangle lies wholly inside the plan; touching its edges is inside.
+     * Tells whether a rectangle lies wholly inside the plan; touching its edges is inside.
      */
     public function holds(Footprint $footprint): bool
     {

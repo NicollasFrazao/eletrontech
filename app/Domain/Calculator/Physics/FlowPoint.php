@@ -22,8 +22,8 @@ final readonly class FlowPoint
     ) {}
 
     /**
-     * The fluid's energy per unit of volume at this point, the quantity Bernoulli's equation keeps constant:
-     * p + ½ × ρ × v² + ρ × g₀ × h.
+     * Returns the fluid's energy per unit of volume at this point, the quantity Bernoulli's equation keeps
+     * constant: p + ½ × ρ × v² + ρ × g₀ × h.
      */
     public function totalPressure(Density $density): Pressure
     {
@@ -33,7 +33,7 @@ final readonly class FlowPoint
     }
 
     /**
-     * The same point with another pressure.
+     * Returns the same point with another pressure.
      */
     public function withPressure(Pressure $pressure): self
     {
@@ -41,7 +41,7 @@ final readonly class FlowPoint
     }
 
     /**
-     * The same point with another velocity.
+     * Returns the same point with another velocity.
      */
     public function withVelocity(Velocity $velocity): self
     {
@@ -49,7 +49,7 @@ final readonly class FlowPoint
     }
 
     /**
-     * The same point with another height.
+     * Returns the same point with another height.
      */
     public function withHeight(Length $height): self
     {

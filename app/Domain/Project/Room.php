@@ -42,7 +42,7 @@ final readonly class Room
     ) {}
 
     /**
-     * An empty room with a name and its footprint.
+     * Creates an empty room with a name and its footprint.
      *
      * @throws InvalidProjectData When the name is empty, longer than 50 characters, has a slash or is a dot or two.
      */
@@ -52,7 +52,7 @@ final readonly class Room
     }
 
     /**
-     * Whether the room answers to the name; names are compared without case or outer spaces.
+     * Tells whether the room answers to the name; names are compared without case or outer spaces.
      */
     public function isNamed(string $name): bool
     {
@@ -60,7 +60,7 @@ final readonly class Room
     }
 
     /**
-     * The room under another name, with its frames and points.
+     * Returns the room under another name, with its frames and points.
      *
      * @throws InvalidProjectData When the name is empty, longer than 50 characters, has a slash or is a dot or two.
      */
@@ -70,7 +70,7 @@ final readonly class Room
     }
 
     /**
-     * The room on another footprint, taking its frames and points along.
+     * Returns the room on another footprint, taking its frames and points along.
      *
      * @throws FrameDoesNotFit When a frame no longer fits on its wall.
      * @throws PointOutsideRoom When a point no longer lies inside the room.
@@ -91,7 +91,7 @@ final readonly class Room
     }
 
     /**
-     * The room with one more door or window.
+     * Returns the room with one more door or window.
      *
      * @throws FrameDoesNotFit When the frame starts before its wall or ends beyond it.
      */
@@ -105,7 +105,7 @@ final readonly class Room
     }
 
     /**
-     * The room with one more electrical point.
+     * Returns the room with one more electrical point.
      *
      * @throws PointOutsideRoom When the point lies outside the room.
      */
@@ -119,8 +119,8 @@ final readonly class Room
     }
 
     /**
-     * The room with the door or window at a position (from 0, in the order they were added) moved to another
-     * place on its walls.
+     * Returns the room with the door or window at a position (from 0, in the order they were added) moved to
+     * another place on its walls.
      *
      * @throws FrameNotFound When no frame is at the position.
      * @throws FrameDoesNotFit When the frame would start before its new wall or end beyond it.
@@ -140,7 +140,7 @@ final readonly class Room
     }
 
     /**
-     * The room without the door or window at a position; the frames after it move one position up.
+     * Returns the room without the door or window at a position; the frames after it move one position up.
      *
      * @throws FrameNotFound When no frame is at the position.
      */
@@ -154,8 +154,8 @@ final readonly class Room
     }
 
     /**
-     * The room with the electrical point at a position (from 0, in the order they were added) moved to another
-     * place inside it.
+     * Returns the room with the electrical point at a position (from 0, in the order they were added) moved to
+     * another place inside it.
      *
      * @throws PointNotFound When no point is at the position.
      * @throws PointOutsideRoom When the point would lie outside the room.
@@ -175,7 +175,7 @@ final readonly class Room
     }
 
     /**
-     * The room without the electrical point at a position; the points after it move one position up.
+     * Returns the room without the electrical point at a position; the points after it move one position up.
      *
      * @throws PointNotFound When no point is at the position.
      */

@@ -19,7 +19,7 @@ interface ProjectRepository
     public function add(Project $project): ProjectId;
 
     /**
-     * One of the owner's projects.
+     * Returns one of the owner's projects.
      *
      * @throws ProjectNotFound When it is not the owner's.
      */
@@ -40,7 +40,7 @@ interface ProjectRepository
     public function delete(AccountId $owner, ProjectId $id): void;
 
     /**
-     * The owner's projects, by name.
+     * Returns the owner's projects, by name.
      *
      * @return list<ProjectSummary>
      */

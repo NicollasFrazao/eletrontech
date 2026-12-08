@@ -16,8 +16,8 @@ enum LightingSystem: string
     case SemiIndirect = 'semi_indirect';
 
     /**
-     * Whether most of the light reaches the work plane after the ceiling reflects it; the room index of such a
-     * system is measured from the ceiling, and the luminaires' suspension does not count.
+     * Tells whether most of the light reaches the work plane after the ceiling reflects it; the room index of
+     * such a system is measured from the ceiling, and the luminaires' suspension does not count.
      */
     public function isMostlyIndirect(): bool
     {

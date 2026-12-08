@@ -23,7 +23,7 @@ final readonly class Circle implements PlaneFigure
     ) {}
 
     /**
-     * The area, π × r².
+     * Returns the area, π × r².
      */
     public function area(): Area
     {
@@ -31,7 +31,7 @@ final readonly class Circle implements PlaneFigure
     }
 
     /**
-     * The circumference, π × d.
+     * Returns the circumference, π × d.
      */
     public function perimeter(): Length
     {
@@ -39,7 +39,7 @@ final readonly class Circle implements PlaneFigure
     }
 
     /**
-     * The diameter.
+     * Returns the diameter.
      *
      * @return list<ResultValue>
      */

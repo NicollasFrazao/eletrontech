@@ -13,7 +13,7 @@ use Brick\Math\BigRational;
 final readonly class Voltage extends Quantity
 {
     /**
-     * The dimension every value of this quantity has.
+     * Returns the dimension every value of this quantity has.
      */
     public static function dimension(): Dimension
     {
@@ -21,7 +21,7 @@ final readonly class Voltage extends Quantity
     }
 
     /**
-     * The voltage of a value in volts.
+     * Creates the voltage from a value in volts.
      */
     public static function fromVolts(BigNumber|int|string $volts): self
     {
@@ -29,7 +29,7 @@ final readonly class Voltage extends Quantity
     }
 
     /**
-     * The exact value in volts.
+     * Returns the exact value in volts.
      */
     public function toVolts(): BigRational
     {
@@ -37,7 +37,7 @@ final readonly class Voltage extends Quantity
     }
 
     /**
-     * The power a load takes at this voltage and current (P = V × I, for direct current or a resistive load).
+     * Returns the power a load takes at this voltage and current (P = V × I, for direct current or a resistive load).
      */
     public function timesCurrent(Current $current): Power
     {
@@ -45,7 +45,7 @@ final readonly class Voltage extends Quantity
     }
 
     /**
-     * The resistance that draws this current at this voltage (Ohm's law, R = V / I).
+     * Returns the resistance that draws this current at this voltage (Ohm's law, R = V / I).
      *
      * @throws DivisionByZero
      */
@@ -55,7 +55,7 @@ final readonly class Voltage extends Quantity
     }
 
     /**
-     * The current this voltage drives through a resistance (Ohm's law, I = V / R).
+     * Returns the current this voltage drives through a resistance (Ohm's law, I = V / R).
      *
      * @throws DivisionByZero
      */

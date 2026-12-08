@@ -10,7 +10,7 @@ namespace App\Domain\Licensing;
 final class InvalidUsageDays extends LicensingError
 {
     /**
-     * The error for the number of days.
+     * Creates the error for the number of days.
      */
     public static function of(int $days): self
     {
