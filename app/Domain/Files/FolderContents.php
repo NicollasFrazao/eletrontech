@@ -10,8 +10,10 @@ namespace App\Domain\Files;
 final readonly class FolderContents
 {
     /**
-     * @param  list<Folder>  $folders
-     * @param  list<StoredFile>  $files
+     * Holds what sits directly inside a folder.
+     *
+     * @param  list<Folder>  $folders  The folders directly inside.
+     * @param  list<StoredFile>  $files  The files directly inside.
      */
     public function __construct(
         public array $folders,

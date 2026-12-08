@@ -20,13 +20,25 @@ use App\Domain\Account\Role;
  */
 final class InMemoryAccountRepository implements AccountRepository
 {
-    /** @var array<int, Account> */
+    /**
+     * The stored accounts, keyed by id.
+     *
+     * @var array<int, Account>
+     */
     private array $accounts = [];
 
-    /** @var list<int> */
+    /**
+     * The ids of the closed accounts, so a test can check them.
+     *
+     * @var list<int>
+     */
     public array $closed = [];
 
-    /** @var array<int, Role> */
+    /**
+     * The role of each account, keyed by id.
+     *
+     * @var array<int, Role>
+     */
     private array $roles = [];
 
     public function register(NewAccount $account): AccountId

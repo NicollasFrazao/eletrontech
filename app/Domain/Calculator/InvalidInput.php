@@ -15,6 +15,8 @@ final class InvalidInput extends CalculatorError
     public const string ALL_INPUTS = 'inputs';
 
     /**
+     * Builds the refusal; of() names the field and the problem.
+     *
      * @param  string  $field  The input's name, or ALL_INPUTS.
      */
     private function __construct(

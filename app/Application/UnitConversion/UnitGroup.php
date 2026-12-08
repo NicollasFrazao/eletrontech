@@ -10,8 +10,10 @@ namespace App\Application\UnitConversion;
 final readonly class UnitGroup
 {
     /**
+     * Gathers the units of one dimension, for the converter's lists.
+     *
      * @param  string  $dimension  The dimension identifier, such as "voltage" or "apparent_power".
-     * @param  list<UnitOption>  $units
+     * @param  list<UnitOption>  $units  The units of that dimension.
      */
     public function __construct(
         public string $dimension,

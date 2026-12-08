@@ -10,6 +10,8 @@ namespace App\Domain\Project;
 final readonly class ProjectId
 {
     /**
+     * Wraps the identifier of a stored project.
+     *
      * @throws ProjectNotFound When the value is not positive, so no project can have it.
      */
     public function __construct(public int $value)

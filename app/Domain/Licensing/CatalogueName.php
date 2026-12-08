@@ -18,6 +18,8 @@ final readonly class CatalogueName
     public string $value;
 
     /**
+     * Takes a name for the catalogue, trimmed.
+     *
      * @throws InvalidCatalogueName When the name is blank or longer than 100 characters.
      */
     public function __construct(string $value)

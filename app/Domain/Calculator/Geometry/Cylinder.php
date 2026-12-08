@@ -51,7 +51,7 @@ final readonly class Cylinder implements SolidFigure
     }
 
     /**
-     * π × r².
+     * Returns the area of the base, π × r².
      */
     private function base(): Area
     {

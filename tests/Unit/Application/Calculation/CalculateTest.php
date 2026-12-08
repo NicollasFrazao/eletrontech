@@ -39,7 +39,11 @@ function calculate(CalculationInput $input): array
     $lines = [];
 
     foreach ([...$result->values, ...$result->intermediates] as $line) {
-        /** @var ResultLine $line */
+        /**
+         * Each value or intermediate of the result.
+         *
+         * @var ResultLine $line
+         */
         $lines[$line->name] = [$line->value, $line->unit?->symbol, $line->isExact];
     }
 

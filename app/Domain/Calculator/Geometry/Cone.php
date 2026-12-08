@@ -55,7 +55,7 @@ final readonly class Cone implements SolidFigure
     }
 
     /**
-     * π × r².
+     * Returns the area of the base, π × r².
      */
     private function base(): Area
     {
@@ -63,7 +63,7 @@ final readonly class Cone implements SolidFigure
     }
 
     /**
-     * π × r × g.
+     * Returns the lateral area, π × r × g.
      */
     private function lateralArea(): Area
     {

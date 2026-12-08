@@ -15,12 +15,12 @@ use App\Domain\Calculator\ResultValue;
 use Brick\Math\BigRational;
 
 /**
- * The rule of three: four values of two proportional quantities, as written by hand
+ * The rule of three: four values of two proportional quantities, as written by hand.
  *
  *     first  ——  second
  *     third  ——  fourth
  *
- * (first and third of one quantity, second and fourth of the other), with the one left empty found from the
+ * First and third are of one quantity, second and fourth of the other. The one left empty is found from the
  * other three: directly proportional, fourth = second × third / first; inversely, fourth = first × second / third.
  */
 final readonly class RuleOfThree implements Calculator

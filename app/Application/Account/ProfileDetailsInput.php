@@ -10,6 +10,8 @@ namespace App\Application\Account;
 final readonly class ProfileDetailsInput
 {
     /**
+     * Carries the profile details a person changes: name and contact phone.
+     *
      * @param  string  $phoneType  A PhoneType value: home, mobile or business.
      */
     public function __construct(

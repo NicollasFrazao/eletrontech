@@ -12,6 +12,8 @@ use InvalidArgumentException;
 final readonly class AccountId
 {
     /**
+     * Wraps the identifier of a stored account.
+     *
      * @throws InvalidArgumentException When the value is not positive (a programming error, not user input).
      */
     public function __construct(public int $value)

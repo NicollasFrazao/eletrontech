@@ -15,6 +15,8 @@ use DateTimeImmutable;
 final class InMemoryToolUseLog implements ToolUseLog
 {
     /**
+     * The uses recorded, so a test can check them.
+     *
      * @var list<array{int, string, DateTimeImmutable}> Holder id, tool and time of each use.
      */
     public array $uses = [];

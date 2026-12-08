@@ -98,7 +98,7 @@ final readonly class ConductorResistance implements Calculator
     }
 
     /**
-     * ρ = R × A / L.
+     * Solves for the resistivity: ρ = R × A / L.
      *
      * @return array{Resistivity, Length, Area}
      *

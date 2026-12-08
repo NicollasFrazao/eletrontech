@@ -10,8 +10,10 @@ namespace App\Application\Calculation;
 final readonly class CalculationResult
 {
     /**
-     * @param  list<ResultLine>  $values
-     * @param  list<ResultLine>  $intermediates
+     * Holds a calculator's answers and the steps to them, rounded for display.
+     *
+     * @param  list<ResultLine>  $values  The answers.
+     * @param  list<ResultLine>  $intermediates  The steps a person would write down on the way.
      */
     public function __construct(
         public string $calculator,

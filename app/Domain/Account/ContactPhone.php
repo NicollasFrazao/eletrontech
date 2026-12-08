@@ -10,6 +10,8 @@ namespace App\Domain\Account;
 final readonly class ContactPhone
 {
     /**
+     * Pairs a phone number with its type, checking that they agree.
+     *
      * @throws InvalidAccountData When the type is mobile and the number is a landline.
      */
     public function __construct(

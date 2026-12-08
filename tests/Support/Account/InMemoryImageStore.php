@@ -13,7 +13,11 @@ use App\Domain\Account\UnreadableImage;
  */
 final class InMemoryImageStore implements ImageStore
 {
-    /** @var array<string, string> */
+    /**
+     * The stored images, keyed by path, so a test can read them back.
+     *
+     * @var array<string, string>
+     */
     public array $files = [];
 
     public function store(ImageKind $kind, string $contents): string

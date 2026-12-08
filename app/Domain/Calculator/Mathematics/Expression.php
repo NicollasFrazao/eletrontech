@@ -53,7 +53,9 @@ final class Expression
     private int $position = 0;
 
     /**
-     * @param  list<string>  $tokens
+     * Keeps the tokens the parser reads one by one.
+     *
+     * @param  list<string>  $tokens  Numbers, operators and brackets, in reading order.
      */
     private function __construct(
         private readonly array $tokens,

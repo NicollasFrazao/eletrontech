@@ -23,6 +23,8 @@ final readonly class Package
     private array $tools;
 
     /**
+     * Builds a package from its tools, keeping each one once.
+     *
      * @param  non-empty-list<ToolId>  $tools  The tools of the package, at least one.
      */
     public function __construct(

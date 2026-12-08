@@ -24,6 +24,8 @@ final readonly class Trapezoid implements PlaneFigure
     private const int TWICE = 2;
 
     /**
+     * Keeps the sides that tryOf() found to close a trapezoid.
+     *
      * @param  Length  $legs  Both legs together.
      * @param  Triangle  $legsTriangle  The triangle of sides B − b, c and d.
      */

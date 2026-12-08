@@ -10,6 +10,8 @@ namespace App\Domain\Files;
 final readonly class FolderId
 {
     /**
+     * Wraps the identifier of a stored folder.
+     *
      * @throws FolderNotFound When the value is not positive, so no folder can have it.
      */
     public function __construct(public int $value)

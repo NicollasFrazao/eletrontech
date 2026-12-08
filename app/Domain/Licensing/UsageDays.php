@@ -20,6 +20,8 @@ final readonly class UsageDays
     public const int MAX = 365;
 
     /**
+     * Takes the days of use a package is sold for.
+     *
      * @throws InvalidUsageDays When the number is outside 7 to 365.
      */
     public function __construct(public int $value)

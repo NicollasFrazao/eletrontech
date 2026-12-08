@@ -55,7 +55,7 @@ final readonly class RegularTetrahedron implements SolidFigure
     }
 
     /**
-     * a².
+     * Returns the square of the edge, a².
      */
     private function square(): Area
     {

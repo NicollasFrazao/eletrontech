@@ -12,6 +12,8 @@ use RuntimeException;
 final class MissingContextSource extends RuntimeException
 {
     /**
+     * Reports that the context index the surfaces copy does not exist.
+     *
      * @param  string  $source  Path of the missing index, relative to the repository root.
      */
     public function __construct(string $source)

@@ -41,9 +41,16 @@ git-ignored.
 
 - `Commenting.RequirePublicDocComment` — a class-like or public method without a doc comment, or
   whose comment does not start with a summary. Constructors exempt; `{@inheritDoc}` accepted.
+- `Commenting.SummarySentence` (`MissingFullStop`) — a doc comment whose summary, the text up to the
+  first blank line or tag, does not end with a full stop. Comments made only of tags and
+  `{@inheritDoc}` are not checked.
 - `Commenting.TodoWithIssue` — a `TODO`/`FIXME` not followed by `(#<issue>)`.
 
 They are tested by `tests/Unit/CodingStandardTest.php` against `phpcs/tests/fixtures/`.
+
+Next to them, `phpcs.xml` enables two codes of `Generic.Commenting.DocComment`: `MissingShort` (a doc
+comment without a summary, such as a tag-only `@param` block) and `ShortNotCapital` (a summary that
+does not start with a capital letter).
 
 ## JavaScript
 

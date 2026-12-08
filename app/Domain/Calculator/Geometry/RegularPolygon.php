@@ -27,7 +27,7 @@ final readonly class RegularPolygon implements PlaneFigure
     private const int HEXAGON_SIDES = 6;
 
     /**
-     * tan²(30°), the hexagon's half-angle.
+     * The squared tangent of the hexagon's half-angle: tan²(30°).
      */
     private const string HEXAGON_TANGENT_SQUARED = '1/3';
 
@@ -39,6 +39,8 @@ final readonly class RegularPolygon implements PlaneFigure
     private const int TWICE = 2;
 
     /**
+     * Keeps a side, the number of sides and the apothem they give.
+     *
      * @param  BigRational  $apothemPerSide  The apothem of a polygon of side one: 1 / (2 × tan(180° / n)).
      */
     private function __construct(

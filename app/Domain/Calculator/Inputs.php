@@ -15,6 +15,8 @@ use Brick\Math\BigRational;
 final readonly class Inputs
 {
     /**
+     * Holds the values read from a calculator's form.
+     *
      * @param  array<string, Quantity|BigRational|string>  $values  Keyed by input name; an input left empty is absent.
      */
     public function __construct(

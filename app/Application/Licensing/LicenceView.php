@@ -13,6 +13,8 @@ use App\Domain\Licensing\Tool;
 final readonly class LicenceView
 {
     /**
+     * Shows a licence with the days left on it and the tools it opens.
+     *
      * @param  list<Tool>  $tools  The tools of the package, by name.
      */
     public function __construct(

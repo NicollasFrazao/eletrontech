@@ -29,8 +29,10 @@ final readonly class Room
     private const array UNADDRESSABLE_NAMES = ['.', '..'];
 
     /**
-     * @param  list<Frame>  $frames
-     * @param  list<ElectricalPoint>  $points
+     * Builds a room from parts already checked; named() and the editing methods call it.
+     *
+     * @param  list<Frame>  $frames  The doors and windows on its walls.
+     * @param  list<ElectricalPoint>  $points  The electrical points placed in it.
      */
     private function __construct(
         public string $name,

@@ -31,6 +31,8 @@ final readonly class AgentSurfaces
     ];
 
     /**
+     * Works on the context index and agent surfaces under the given root.
+     *
      * @param  string  $root  Absolute path of the repository root.
      */
     public function __construct(private string $root) {}
@@ -81,6 +83,8 @@ final readonly class AgentSurfaces
     }
 
     /**
+     * Reads the context index every surface copies.
+     *
      * @throws MissingContextSource
      */
     private function source(): string

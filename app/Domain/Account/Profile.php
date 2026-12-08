@@ -10,6 +10,8 @@ namespace App\Domain\Account;
 final readonly class Profile
 {
     /**
+     * Holds an account's preferences and pictures.
+     *
      * @param  array<value-of<ImageKind>, string>  $images  The stored path of each picture the account has.
      */
     public function __construct(

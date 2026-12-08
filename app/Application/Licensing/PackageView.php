@@ -12,7 +12,9 @@ use App\Domain\Licensing\Tool;
 final readonly class PackageView
 {
     /**
-     * @param  list<Tool>  $tools
+     * Shows a package on sale with its price, its days of use and its tools.
+     *
+     * @param  list<Tool>  $tools  The tools the package opens.
      */
     public function __construct(
         public int $id,

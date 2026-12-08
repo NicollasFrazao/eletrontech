@@ -23,7 +23,7 @@ final class RealNumbers
     private const int SIGNIFICANT_DIGITS = 32;
 
     /**
-     * π to 40 decimal places.
+     * The digits of π, to 40 decimal places.
      */
     private const string PI = '3.1415926535897932384626433832795028841972';
 
@@ -33,7 +33,7 @@ final class RealNumbers
     private const int SQUARE = 2;
 
     /**
-     * π, to more digits than any result is shown with.
+     * Returns π, to more digits than any result is shown with.
      */
     public static function pi(): BigRational
     {

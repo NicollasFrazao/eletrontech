@@ -13,6 +13,8 @@ use App\Domain\Account\Activity;
 final readonly class ProfileView
 {
     /**
+     * Shows an account with its recent activity.
+     *
      * @param  list<Activity>  $activity  Newest first.
      */
     public function __construct(

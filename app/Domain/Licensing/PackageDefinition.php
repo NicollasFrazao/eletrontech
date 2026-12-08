@@ -18,6 +18,8 @@ final readonly class PackageDefinition
     public array $tools;
 
     /**
+     * Defines a package from its name and the tools picked, adding the essentials.
+     *
      * @param  list<ToolId>  $picked  The tools chosen besides the essentials; at least one other.
      *
      * @throws PackageWithoutTools When no tool other than the essentials was chosen.

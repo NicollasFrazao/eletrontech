@@ -10,6 +10,8 @@ namespace App\Domain\Quantity;
 final readonly class UnitCatalogue
 {
     /**
+     * Every unit the catalogue knows.
+     *
      * @var array<string, Unit> Keyed by unit identifier.
      */
     private array $units;

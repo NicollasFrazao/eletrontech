@@ -10,6 +10,8 @@ namespace App\Application\Account;
 final readonly class PersonInput
 {
     /**
+     * Carries the personal details typed at sign-up.
+     *
      * @param  string  $phoneType  A PhoneType value: home, mobile or business.
      */
     public function __construct(

@@ -10,6 +10,8 @@ namespace App\Domain\Quantity;
 final class UnknownUnit extends QuantityError
 {
     /**
+     * Reports an identifier that names no unit.
+     *
      * @param  string  $id  The identifier no unit has.
      */
     private function __construct(
