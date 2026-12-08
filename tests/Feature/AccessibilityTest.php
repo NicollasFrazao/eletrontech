@@ -27,7 +27,7 @@ beforeEach(function (): void {
 });
 
 /**
- * A validation error on every field the pages have, so each page renders all of its error messages at once.
+ * Fakes a validation error on every field the pages have, so each page renders all of its error messages at once.
  */
 function everyFieldRefused(): ViewErrorBag
 {
@@ -42,7 +42,7 @@ function everyFieldRefused(): ViewErrorBag
 }
 
 /**
- * The page parsed as HTML5.
+ * Parses the page as HTML5.
  */
 function parsedPage(string $html): HTMLDocument
 {
@@ -50,7 +50,7 @@ function parsedPage(string $html): HTMLDocument
 }
 
 /**
- * The fields a person fills in: every input, select and textarea but the hidden ones and the buttons.
+ * Finds the fields a person fills in: every input, select and textarea but the hidden ones and the buttons.
  *
  * @return list<Element>
  */
@@ -63,7 +63,7 @@ function fillableFields(HTMLDocument $page): array
 }
 
 /**
- * Whether a field has an accessible name: a label pointing at it, a label around it or an aria-label.
+ * Tells whether a field has an accessible name: a label pointing at it, a label around it or an aria-label.
  */
 function hasAccessibleName(HTMLDocument $page, Element $field): bool
 {
@@ -75,7 +75,7 @@ function hasAccessibleName(HTMLDocument $page, Element $field): bool
 }
 
 /**
- * Whether an error is announced: tied to a field by aria-describedby, or an alert of the whole form.
+ * Tells whether an error is announced: tied to a field by aria-describedby, or an alert of the whole form.
  */
 function isAnnounced(HTMLDocument $page, Element $error): bool
 {
@@ -86,7 +86,7 @@ function isAnnounced(HTMLDocument $page, Element $error): bool
 }
 
 /**
- * The WCAG contrast ratio of two colours written as #rrggbb.
+ * Calculates the WCAG contrast ratio of two colours written as #rrggbb.
  */
 function contrastRatio(string $foreground, string $background): float
 {

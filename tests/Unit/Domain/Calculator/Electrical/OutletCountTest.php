@@ -14,7 +14,7 @@ use Tests\Support\Results;
 // first three outlets, 100 VA beyond; other rooms 100 VA per outlet.
 
 /**
- * The result for a room.
+ * Calculates the result for a room.
  *
  * @return array{string, string, string, string}
  */

@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 final class SignedInAccount
 {
     /**
-     * The signed-in account's id.
+     * Returns the signed-in account's id.
      *
      * @throws AuthenticationException When nobody is signed in (a route outside `auth`).
      */

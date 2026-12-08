@@ -13,7 +13,7 @@ use Tests\Support\Account\SignedUp;
 uses(RefreshDatabase::class);
 
 /**
- * The width and height of a stored JPEG.
+ * Reads the width and height of a stored JPEG.
  *
  * @return array{int, int}
  */

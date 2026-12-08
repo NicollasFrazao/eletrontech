@@ -15,7 +15,7 @@ use Tests\Support\Results;
 // 7200 + 600 + 600 = 8400 BTU/h. The rule is an estimate; ABNT NBR 16401-1 is the engineering method.
 
 /**
- * The cooling capacity, in BTU/h, of a room.
+ * Calculates the cooling capacity, in BTU/h, of a room.
  */
 function coolingCapacity(int|string $squareMetres, int|string $people, int|string $appliances): Result
 {

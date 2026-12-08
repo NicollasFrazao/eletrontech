@@ -26,7 +26,7 @@ abstract class DailyChart extends ChartWidget
     abstract protected function counts(UsageFigures $figures): array;
 
     /**
-     * The figure, with the period it covers.
+     * Returns the figure, with the period it covers.
      */
     #[Override]
     public function getHeading(): string
@@ -35,7 +35,7 @@ abstract class DailyChart extends ChartWidget
     }
 
     /**
-     * The period's total in words, for those who cannot see the chart.
+     * Describes the period's total in words, for those who cannot see the chart.
      */
     #[Override]
     public function getChartAssistiveContent(): string

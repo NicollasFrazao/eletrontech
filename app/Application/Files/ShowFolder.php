@@ -20,7 +20,7 @@ final readonly class ShowFolder
     ) {}
 
     /**
-     * The folder with its path and contents.
+     * Returns the folder with its path and contents.
      *
      * @throws FolderNotFound When it is not the owner's.
      */

@@ -13,7 +13,7 @@ use Tests\Support\Results;
 // Inversely proportional: a × b = c × d (4 workers take 6 days, 8 workers take 3).
 
 /**
- * The four values with the given ones as exact numbers.
+ * Calculates the four values with the given ones as exact numbers.
  *
  * @param  array<string, int|string>  $given
  */

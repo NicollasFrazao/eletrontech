@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Date;
 final readonly class SystemClock implements Clock
 {
     /**
-     * Now, as the framework's date factory sees it.
+     * Returns the current moment, as the framework's date factory sees it.
      */
     public function now(): DateTimeImmutable
     {

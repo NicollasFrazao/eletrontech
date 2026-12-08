@@ -17,7 +17,7 @@ final class SignInRequest extends FormRequest
     private const int MAX_LENGTH = 255;
 
     /**
-     * The shape of the input.
+     * Returns the rules the input is validated against.
      *
      * @return array<string, list<string>>
      */
@@ -31,7 +31,7 @@ final class SignInRequest extends FormRequest
     }
 
     /**
-     * The key the sign-in attempts are counted under: the email and the address it came from.
+     * Returns the key the sign-in attempts are counted under: the email and the address it came from.
      */
     public function throttleKey(): string
     {

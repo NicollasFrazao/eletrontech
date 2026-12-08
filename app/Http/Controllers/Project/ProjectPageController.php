@@ -29,7 +29,7 @@ final readonly class ProjectPageController
     ) {}
 
     /**
-     * The person's projects, by name, each with a link to its editor, and the form that creates one.
+     * Lists the person's projects, by name, each with a link to its editor, and the form that creates one.
      *
      * @throws AuthenticationException When nobody is signed in.
      */
@@ -56,7 +56,7 @@ final readonly class ProjectPageController
     }
 
     /**
-     * The editor of one of the person's projects, which draws its saved plan.
+     * Shows the editor of one of the person's projects, which draws its saved plan.
      *
      * @throws AuthenticationException When nobody is signed in.
      * @throws NotFoundHttpException When the project is not the person's, or not there.

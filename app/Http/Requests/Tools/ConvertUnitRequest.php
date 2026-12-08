@@ -15,7 +15,7 @@ final class ConvertUnitRequest extends FormRequest
     private const int MAX_VALUE_LENGTH = 64;
 
     /**
-     * The shape of the input; whether the value is a number and the units exist is the use case's answer.
+     * Returns the rules the input is validated against; whether the value is a number and the units exist is the use case's answer.
      *
      * @return array<string, list<string>>
      */
@@ -29,7 +29,7 @@ final class ConvertUnitRequest extends FormRequest
     }
 
     /**
-     * The input for the use case.
+     * Builds the input for the use case.
      */
     public function toInput(): ConversionInput
     {

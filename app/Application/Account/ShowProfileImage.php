@@ -21,7 +21,7 @@ final readonly class ShowProfileImage
     ) {}
 
     /**
-     * The picture's JPEG bytes, or null when the account has none.
+     * Returns the picture's JPEG bytes, or null when the account has none.
      *
      * @throws AccountNotFound When the account is not open.
      */

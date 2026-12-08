@@ -26,7 +26,7 @@ final readonly class DownloadFile
     ) {}
 
     /**
-     * The file's properties: name, type, size, folder and date.
+     * Returns the file's properties: name, type, size, folder and date.
      *
      * @throws FileNotFound When it is not the owner's.
      */
@@ -36,7 +36,7 @@ final readonly class DownloadFile
     }
 
     /**
-     * The file's content, with the media type of its kind, recorded as a download of the owner.
+     * Returns the file's content, with the media type of its kind, recorded as a download of the owner.
      *
      * @throws FileNotFound When it is not the owner's, or its content is gone.
      */

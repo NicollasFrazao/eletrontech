@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Each person's events and file manager (the 2015 `tb_evento`, `tb_pasta` and `tb_arquivo`). A file's
+     * Creates the tables of each person's events and file manager (the 2015 `tb_evento`, `tb_pasta` and `tb_arquivo`). A file's
      * content is on the private disk under `content_key`; the names are only labels.
      */
     public function up(): void

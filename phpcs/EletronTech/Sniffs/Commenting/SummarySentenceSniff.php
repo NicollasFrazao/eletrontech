@@ -19,7 +19,7 @@ final class SummarySentenceSniff implements Sniff
     private const string INHERIT_DOC = '{@inheritDoc}';
 
     /**
-     * Doc comment openers, one per doc comment.
+     * Lists the tokens this sniff reads: doc comment openers, one per doc comment.
      *
      * @return list<int|string>
      */

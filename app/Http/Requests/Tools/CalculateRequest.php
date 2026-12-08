@@ -19,7 +19,7 @@ final class CalculateRequest extends FormRequest
     private const int MAX_VALUE_LENGTH = 255;
 
     /**
-     * The shape of the input: scalar values of bounded length and a map of unit identifiers. A value that is too
+     * Returns the rules the input is validated against: scalar values of bounded length and a map of unit identifiers. A value that is too
      * long is refused on its field rather than dropped, so it is not reported as missing.
      *
      * @return array<string, list<string>>
@@ -39,7 +39,7 @@ final class CalculateRequest extends FormRequest
     }
 
     /**
-     * The input for the use case, for the calculator named in the route.
+     * Builds the input for the use case, for the calculator named in the route.
      */
     public function toInput(string $calculator): CalculationInput
     {

@@ -36,7 +36,7 @@ final readonly class DiskFileStore implements FileStore
     }
 
     /**
-     * The content under the key.
+     * Returns the content under the key.
      *
      * @throws FileNotFound When nothing is stored under it.
      */

@@ -29,7 +29,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 final class RoomRecord extends Model
 {
     /**
-     * The room's doors and windows, in their order.
+     * Relates the room's doors and windows, in their order.
      *
      * @return HasMany<FrameRecord, $this>
      */
@@ -39,7 +39,7 @@ final class RoomRecord extends Model
     }
 
     /**
-     * The room's electrical points, in their order.
+     * Relates the room's electrical points, in their order.
      *
      * @return HasMany<PointRecord, $this>
      */

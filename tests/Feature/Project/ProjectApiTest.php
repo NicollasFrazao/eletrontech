@@ -23,7 +23,7 @@ beforeEach(function (): void {
 });
 
 /**
- * Every change route, with a change the house accepts.
+ * Lists every change route, with a change the house accepts.
  *
  * @return array<string, array{string, string, array<string, string>}>
  */

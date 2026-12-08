@@ -27,7 +27,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 final class ProjectRefusal
 {
     /**
-     * The HTTP error for the refusal.
+     * Returns the HTTP error for the refusal.
      *
      * @throws LogicException When the refusal is one this class does not know, so a new rule cannot pass as a 404.
      */

@@ -24,7 +24,7 @@ final readonly class RegistrationController
     ) {}
 
     /**
-     * The empty form.
+     * Shows the empty form.
      */
     public function create(): View
     {

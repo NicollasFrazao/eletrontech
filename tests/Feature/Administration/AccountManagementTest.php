@@ -20,7 +20,7 @@ use Tests\Support\Account\SignedUp;
 uses(RefreshDatabase::class);
 
 /**
- * A confirmed administrator, signed in to the panel: ana@example.com.
+ * Creates a confirmed administrator, signed in to the panel: ana@example.com.
  */
 function signedInAdministrator(): User
 {
@@ -32,7 +32,7 @@ function signedInAdministrator(): User
 }
 
 /**
- * A confirmed member: bia@example.com, CPF 111.444.777-35.
+ * Creates a confirmed member: bia@example.com, CPF 111.444.777-35.
  */
 function aMember(): User
 {
@@ -40,7 +40,7 @@ function aMember(): User
 }
 
 /**
- * The activity types recorded for an account, oldest first.
+ * Lists the activity types recorded for an account, oldest first.
  *
  * @return list<string>
  */

@@ -19,7 +19,7 @@ final class EventRequest extends FormRequest
     private const int MAX_LENGTH = 1000;
 
     /**
-     * The shape of the input.
+     * Returns the rules the input is validated against.
      *
      * @return array<string, list<string>>
      */
@@ -33,7 +33,7 @@ final class EventRequest extends FormRequest
     }
 
     /**
-     * The input of the event use cases.
+     * Builds the input of the event use cases.
      */
     public function toInput(): EventInput
     {

@@ -23,7 +23,7 @@ use Tests\Support\Account\SignedUp;
 uses(RefreshDatabase::class);
 
 /**
- * A confirmed administrator, signed in to the panel.
+ * Creates a confirmed administrator, signed in to the panel.
  */
 function catalogueAdministrator(): User
 {
@@ -35,7 +35,7 @@ function catalogueAdministrator(): User
 }
 
 /**
- * The package the migrations inserted under the name.
+ * Finds the package the migrations inserted under the name.
  */
 function packageNamed(string $name): PackageRecord
 {

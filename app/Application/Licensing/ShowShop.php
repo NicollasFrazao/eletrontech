@@ -24,7 +24,7 @@ final readonly class ShowShop
     ) {}
 
     /**
-     * The ready-made packages, by name.
+     * Lists the ready-made packages, by name.
      *
      * @return list<PackageView>
      */
@@ -34,7 +34,7 @@ final readonly class ShowShop
     }
 
     /**
-     * One ready-made package ("see more").
+     * Returns one ready-made package ("see more").
      *
      * @throws UnknownPackage When no ready-made package has the id.
      */
@@ -50,7 +50,7 @@ final readonly class ShowShop
     }
 
     /**
-     * Every tool, by name, for a custom package.
+     * Lists every tool, by name, for a custom package.
      *
      * @return list<Tool>
      */

@@ -26,7 +26,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 final class FeedbackRecord extends Model
 {
     /**
-     * The account that sent the message.
+     * Relates the account that sent the message.
      *
      * @return BelongsTo<User, $this>
      */

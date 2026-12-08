@@ -17,7 +17,7 @@ final readonly class ListConvertibleUnits
     ) {}
 
     /**
-     * One group per dimension, in the order of Dimension, each with its units smallest first.
+     * Returns one group per dimension, in the order of Dimension, each with its units smallest first.
      *
      * @return list<UnitGroup>
      */

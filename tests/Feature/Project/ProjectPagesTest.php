@@ -24,7 +24,7 @@ beforeEach(function (): void {
 });
 
 /**
- * Both pages, for a project id.
+ * Lists both pages, for a project id.
  *
  * @return array<string, Closure(int): string>
  */

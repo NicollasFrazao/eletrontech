@@ -14,7 +14,7 @@ use Tests\Support\Results;
 // (1.5 mm² lighting, 2.5 mm² power).
 
 /**
- * The circuit's design current, breaker, section and capacity.
+ * Calculates the circuit's design current, breaker, section and capacity.
  *
  * @return list<string>
  */

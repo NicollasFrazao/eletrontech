@@ -33,7 +33,7 @@ final readonly class UsageFigures
     public const int ONLINE_MINUTES = 5;
 
     /**
-     * The accounts with a session that made a request in the last {@see self::ONLINE_MINUTES} minutes.
+     * Counts the accounts with a session that made a request in the last {@see self::ONLINE_MINUTES} minutes.
      */
     public function usersOnline(): int
     {
@@ -45,7 +45,7 @@ final readonly class UsageFigures
     }
 
     /**
-     * The sign-ins of each day, oldest first.
+     * Counts the sign-ins of each day, oldest first.
      *
      * @return array<string, int> The count by date (`Y-m-d`), every day of the period present.
      */
@@ -55,7 +55,7 @@ final readonly class UsageFigures
     }
 
     /**
-     * The tool uses of each day, oldest first.
+     * Counts the tool uses of each day, oldest first.
      *
      * @return array<string, int> The count by date (`Y-m-d`), every day of the period present.
      */
@@ -65,7 +65,7 @@ final readonly class UsageFigures
     }
 
     /**
-     * The file and folder downloads of each day, oldest first.
+     * Counts the file and folder downloads of each day, oldest first.
      *
      * @return array<string, int> The count by date (`Y-m-d`), every day of the period present.
      */
@@ -78,7 +78,7 @@ final readonly class UsageFigures
     }
 
     /**
-     * The recorded actions of the period by type, the most frequent first.
+     * Counts the recorded actions of the period by type, the most frequent first.
      *
      * @return array<string, int> The count by activity type value; types never recorded are left out.
      */

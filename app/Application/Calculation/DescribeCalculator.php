@@ -23,7 +23,7 @@ final readonly class DescribeCalculator
     ) {}
 
     /**
-     * The calculator with this identifier, described.
+     * Describes the calculator with this identifier.
      *
      * @throws UnknownCalculator
      */
@@ -33,7 +33,7 @@ final readonly class DescribeCalculator
     }
 
     /**
-     * A calculator's description, with its inputs in the order a form shows them.
+     * Describes a calculator, with its inputs in the order a form shows them.
      */
     public function describe(Calculator $calculator): CalculatorDescription
     {

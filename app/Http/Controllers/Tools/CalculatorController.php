@@ -37,7 +37,7 @@ final readonly class CalculatorController
     ) {}
 
     /**
-     * Every calculator with the schema of its inputs: JSON to a client that asks for it, the page by group otherwise.
+     * Lists every calculator with the schema of its inputs: JSON to a client that asks for it, the page by group otherwise.
      */
     public function index(Request $request): View|JsonResponse
     {
@@ -51,7 +51,7 @@ final readonly class CalculatorController
     }
 
     /**
-     * The empty form of one calculator.
+     * Shows the empty form of one calculator.
      *
      * @throws NotFoundHttpException When no calculator has the identifier.
      */

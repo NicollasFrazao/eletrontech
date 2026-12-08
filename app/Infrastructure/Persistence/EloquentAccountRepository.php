@@ -53,7 +53,7 @@ final readonly class EloquentAccountRepository implements AccountRepository
     }
 
     /**
-     * The open account with that id.
+     * Finds the open account with that id.
      *
      * @throws AccountNotFound When there is none, or it was closed.
      */
@@ -65,7 +65,7 @@ final readonly class EloquentAccountRepository implements AccountRepository
     }
 
     /**
-     * The open account with that email, if any.
+     * Finds the open account with that email, if any.
      */
     public function findByEmail(EmailAddress $email): ?Account
     {
@@ -75,7 +75,7 @@ final readonly class EloquentAccountRepository implements AccountRepository
     }
 
     /**
-     * The open account with that CPF, if any.
+     * Finds the open account with that CPF, if any.
      */
     public function findByCpf(Cpf $cpf): ?Account
     {
@@ -85,7 +85,7 @@ final readonly class EloquentAccountRepository implements AccountRepository
     }
 
     /**
-     * The role in the row's `role` column, which only the database changes for now.
+     * Reads the role in the row's `role` column, which only the database changes for now.
      *
      * @throws AccountNotFound When there is none, or it was closed.
      */

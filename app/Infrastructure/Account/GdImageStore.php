@@ -73,7 +73,7 @@ final readonly class GdImageStore implements ImageStore
     }
 
     /**
-     * The bytes of a stored picture, or null when the file is gone.
+     * Returns the bytes of a stored picture, or null when the file is gone.
      */
     public function read(string $path): ?string
     {

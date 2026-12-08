@@ -24,7 +24,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 final class LicenceRecord extends Model
 {
     /**
-     * The package the licence is for.
+     * Relates the package the licence is for.
      *
      * @return BelongsTo<PackageRecord, $this>
      */

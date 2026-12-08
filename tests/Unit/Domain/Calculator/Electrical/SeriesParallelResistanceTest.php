@@ -13,7 +13,7 @@ use Tests\Support\Results;
 // R = R₁ × R₂ / (R₁ + R₂): 6 Ω and 3 Ω in parallel make 2 Ω, two equal resistors half of one.
 
 /**
- * The three resistances, in ohms, with the given ones in ohms.
+ * Calculates the three resistances, in ohms, with the given ones in ohms.
  *
  * @param  array<string, int|string>  $ohms
  *

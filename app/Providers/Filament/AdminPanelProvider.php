@@ -38,7 +38,7 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 final class AdminPanelProvider extends PanelProvider
 {
     /**
-     * The panel's identity, path, pages, dashboard widgets, resources and the middleware every one of its
+     * Configures the panel's identity, path, pages, dashboard widgets, resources and the middleware every one of its
      * requests goes through.
      */
     public function panel(Panel $panel): Panel

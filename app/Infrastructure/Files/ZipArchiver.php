@@ -14,7 +14,7 @@ use ZipArchive;
 final readonly class ZipArchiver implements Archiver
 {
     /**
-     * The archive's bytes; an empty folder gives an empty archive.
+     * Packs the files and returns the archive's bytes; an empty folder gives an empty archive.
      *
      * @param  array<string, string>  $contents
      *

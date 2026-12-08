@@ -25,7 +25,7 @@ use Illuminate\Support\Carbon;
 final class ActivityRecord extends Model
 {
     /**
-     * The account the action is of.
+     * Relates the account the action is of.
      *
      * @return BelongsTo<User, $this>
      */

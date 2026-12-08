@@ -36,7 +36,7 @@ final readonly class UnitConverterController
     ) {}
 
     /**
-     * The empty form.
+     * Shows the empty form.
      */
     public function show(): View
     {

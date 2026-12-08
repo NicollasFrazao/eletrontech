@@ -27,7 +27,7 @@ use App\Domain\Quantity\Length;
 use Brick\Math\BigRational;
 
 /**
- * A length in centimetres, the unit the floor plan is drawn in.
+ * Creates a length in centimetres, the unit the floor plan is drawn in.
  */
 function cm(int $centimetres): Length
 {
@@ -35,7 +35,7 @@ function cm(int $centimetres): Length
 }
 
 /**
- * A room with its top-left corner at (left, top), every measure in centimetres.
+ * Creates a room with its top-left corner at (left, top), every measure in centimetres.
  */
 function roomAt(string $name, int $left, int $top, int $width, int $depth): Room
 {
@@ -43,7 +43,7 @@ function roomAt(string $name, int $left, int $top, int $width, int $depth): Room
 }
 
 /**
- * An empty plan of 10 m by 8 m.
+ * Creates an empty plan of 10 m by 8 m.
  */
 function emptyPlan(): Project
 {
@@ -51,7 +51,7 @@ function emptyPlan(): Project
 }
 
 /**
- * A plan of 10 m by 8 m with one room of 5 m by 4 m in its top-left corner.
+ * Creates a plan of 10 m by 8 m with one room of 5 m by 4 m in its top-left corner.
  */
 function planWithLivingRoom(): Project
 {
@@ -374,7 +374,7 @@ describe('a point lies inside its room', function (): void {
 
 describe('moving and removing frames and points', function (): void {
     /**
-     * The living room with a door on its top wall and a window on its left wall, a light point and a switch.
+     * Creates the living room with a door on its top wall and a window on its left wall, a light point and a switch.
      */
     function furnishedLivingRoom(): Project
     {

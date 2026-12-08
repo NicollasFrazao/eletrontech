@@ -17,7 +17,7 @@ use Tests\Support\Results;
 // chapter 30). A coil of 500 turns linking 2 mWb each at 4 A has 0.25 H.
 
 /**
- * The coil of 500 turns, 2 mWb per turn, 4 A and 0.25 H, without the values named.
+ * Describes the coil of 500 turns, 2 mWb per turn, 4 A and 0.25 H, without the values named.
  *
  * @param  list<string>  $unknowns
  *

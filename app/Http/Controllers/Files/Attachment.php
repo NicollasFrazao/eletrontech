@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\HeaderUtils;
 final class Attachment
 {
     /**
-     * The response: the kind's media type, `attachment` with the name, and no type sniffing.
+     * Builds the response: the kind's media type, `attachment` with the name, and no type sniffing.
      */
     public static function of(Download $download): Response
     {

@@ -20,7 +20,7 @@ final readonly class LicenceController
     ) {}
 
     /**
-     * The signed-in person's licence.
+     * Shows the signed-in person's licence.
      *
      * @throws AuthenticationException When nobody is signed in.
      */

@@ -29,7 +29,7 @@ function upload(User $user, UploadedFile $file, ?int $folder = null): TestRespon
 }
 
 /**
- * A small PDF.
+ * Returns a small PDF.
  */
 function pdf(string $name = 'plan.pdf'): UploadedFile
 {

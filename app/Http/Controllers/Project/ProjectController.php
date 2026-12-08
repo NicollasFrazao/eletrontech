@@ -23,7 +23,7 @@ final readonly class ProjectController
     ) {}
 
     /**
-     * The project with its rooms, frames and points, every measure in centimetres.
+     * Returns the project with its rooms, frames and points, every measure in centimetres.
      *
      * @throws AuthenticationException When nobody is signed in.
      * @throws NotFoundHttpException When the project is not the person's.

@@ -15,7 +15,7 @@ use App\Domain\Licensing\UnknownTool;
 use App\Domain\Licensing\UsageDays;
 
 /**
- * A package with the id, kind and tools given.
+ * Creates a package with the id, kind and tools given.
  */
 function package(int $id, PackageKind $kind, string ...$tools): Package
 {
@@ -25,7 +25,7 @@ function package(int $id, PackageKind $kind, string ...$tools): Package
 }
 
 /**
- * A moment on 25 November 2026.
+ * Returns a moment on 25 November 2026.
  */
 function at(string $time): DateTimeImmutable
 {

@@ -18,7 +18,7 @@ final class UpdateDetailsRequest extends FormRequest
     private const int MAX_LENGTH = 255;
 
     /**
-     * The shape of the input.
+     * Returns the rules the input is validated against.
      *
      * @return array<string, list<string>>
      */
@@ -30,7 +30,7 @@ final class UpdateDetailsRequest extends FormRequest
     }
 
     /**
-     * The input for the use case.
+     * Builds the input for the use case.
      */
     public function toInput(): ProfileDetailsInput
     {

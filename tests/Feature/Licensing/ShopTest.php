@@ -12,7 +12,7 @@ use Tests\Support\Licensing\Licensed;
 uses(RefreshDatabase::class);
 
 /**
- * The licence row of the account.
+ * Finds the licence row of the account.
  */
 function licenceOf(User $user): LicenceRecord
 {

@@ -15,7 +15,7 @@ use Illuminate\Validation\ValidationException;
 final class AccountErrors
 {
     /**
-     * The validation error for a refused value or a taken email or CPF.
+     * Returns the validation error for a refused value or a taken email or CPF.
      */
     public static function toValidation(InvalidAccountData|AlreadyRegistered $error): ValidationException
     {

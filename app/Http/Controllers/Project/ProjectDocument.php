@@ -28,7 +28,7 @@ final class ProjectDocument
     private const int DECIMAL_PLACES = 4;
 
     /**
-     * The project with its id, as plain values for a JSON answer.
+     * Turns the project with its id into plain values for a JSON answer.
      *
      * @return array<string, mixed>
      */

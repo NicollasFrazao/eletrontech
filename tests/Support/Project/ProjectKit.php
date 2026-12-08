@@ -61,7 +61,7 @@ final class ProjectKit
     }
 
     /**
-     * The whole project as plain values, every length as its exact number of metres, so two projects compare
+     * Turns the whole project into plain values, every length as its exact number of metres, so two projects compare
      * element by element with toBe.
      *
      * @return array<string, mixed>

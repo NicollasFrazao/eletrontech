@@ -28,7 +28,7 @@ final readonly class DownloadFolder
     ) {}
 
     /**
-     * The archive, named after the folder, recorded as a download of the owner.
+     * Returns the archive, named after the folder, recorded as a download of the owner.
      *
      * @throws FolderNotFound When it is not the owner's.
      * @throws FileNotFound When the content of a file in it is gone.

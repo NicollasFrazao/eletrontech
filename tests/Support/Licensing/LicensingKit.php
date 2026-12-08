@@ -62,7 +62,7 @@ final class LicensingKit
     }
 
     /**
-     * Whether the account may use the tool now.
+     * Tells whether the account may use the tool now.
      */
     public function access(AccountId $account, string $tool): ToolAccess
     {

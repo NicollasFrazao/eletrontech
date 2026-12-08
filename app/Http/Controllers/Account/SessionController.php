@@ -38,7 +38,7 @@ final readonly class SessionController
     ) {}
 
     /**
-     * The sign-in form.
+     * Shows the sign-in form.
      */
     public function create(): View
     {

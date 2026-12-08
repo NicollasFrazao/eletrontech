@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Each person's electrical projects (the 2015 `tb_projeto`, `tb_comodo`, `tb_esquadria` and
+     * Creates the tables of each person's electrical projects (the 2015 `tb_projeto`, `tb_comodo`, `tb_esquadria` and
      * `tb_ponto_eletrico`). Every length is the exact number of metres as a fraction ("5/2"), so a project
      * reads back with the same values it was saved with; `position` keeps the order of rooms, frames and points.
      */

@@ -25,7 +25,7 @@ final readonly class EmailVerificationController
     ) {}
 
     /**
-     * The page that asks the person to open the link sent to them.
+     * Shows the page that asks the person to open the link sent to them.
      */
     public function notice(): View
     {

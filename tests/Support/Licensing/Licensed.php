@@ -18,7 +18,7 @@ use Tests\Support\Account\SignedUp;
 final class Licensed
 {
     /**
-     * A verified account (ana@example.com, "correct horse") that bought the Golden package, every tool,
+     * Creates a verified account (ana@example.com, "correct horse") that bought the Golden package, every tool,
      * for the days given.
      */
     public static function golden(int $days = 30): User
@@ -30,7 +30,7 @@ final class Licensed
     }
 
     /**
-     * The id of the package with that name.
+     * Finds the id of the package with that name.
      */
     public static function packageId(string $name): int
     {

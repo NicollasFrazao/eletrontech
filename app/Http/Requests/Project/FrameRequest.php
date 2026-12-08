@@ -23,7 +23,7 @@ final class FrameRequest extends FormRequest
     private const int MAX_LENGTH = 255;
 
     /**
-     * The shape of the input; the kind and the width are sent only when the frame is added.
+     * Returns the rules the input is validated against; the kind and the width are sent only when the frame is added.
      *
      * @return array<string, list<mixed>>
      */
@@ -40,7 +40,7 @@ final class FrameRequest extends FormRequest
     }
 
     /**
-     * The door or window being added.
+     * Returns the door or window being added.
      */
     public function toInput(): FrameInput
     {
@@ -53,7 +53,7 @@ final class FrameRequest extends FormRequest
     }
 
     /**
-     * Where the door or window is moved to.
+     * Tells where the door or window is moved to.
      */
     public function placement(): FramePlacement
     {

@@ -37,7 +37,7 @@ final readonly class EventController
     ) {}
 
     /**
-     * The events of a month (`?month=YYYY-MM`, this month by default), or those a search finds; with
+     * Shows the events of a month (`?month=YYYY-MM`, this month by default), or those a search finds; with
      * `?format=pdf|txt`, every event as a document to download.
      *
      * @throws AuthenticationException When nobody is signed in.
@@ -91,7 +91,7 @@ final readonly class EventController
     }
 
     /**
-     * The form to edit one event.
+     * Shows the form to edit one event.
      *
      * @throws AuthenticationException When nobody is signed in.
      * @throws NotFoundHttpException When the event is not the person's.

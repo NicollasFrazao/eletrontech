@@ -22,7 +22,7 @@ final readonly class ActivityRecorder
     ) {}
 
     /**
-     * Now.
+     * Returns the current moment.
      */
     public function now(): DateTimeImmutable
     {

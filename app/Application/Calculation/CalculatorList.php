@@ -19,7 +19,7 @@ final readonly class CalculatorList
     ) {}
 
     /**
-     * The calculators under their group, the groups in the order their first calculator appears.
+     * Returns the calculators under their group, the groups in the order their first calculator appears.
      *
      * @return array<string, non-empty-list<CalculatorDescription>> Keyed by group, such as "electrical".
      */

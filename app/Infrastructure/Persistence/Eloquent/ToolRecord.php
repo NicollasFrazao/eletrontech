@@ -22,7 +22,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 final class ToolRecord extends Model
 {
     /**
-     * The packages that hold the tool, custom ones included.
+     * Relates the packages that hold the tool, custom ones included.
      *
      * @return BelongsToMany<PackageRecord, $this>
      */

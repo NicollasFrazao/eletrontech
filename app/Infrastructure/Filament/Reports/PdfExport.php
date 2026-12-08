@@ -26,7 +26,7 @@ final class PdfExport
     public const int ROW_LIMIT = 2000;
 
     /**
-     * The action for one report: `$view` is its Blade page in `exports/`, `$fileName` the start of the
+     * Builds the action for one report: `$view` is its Blade page in `exports/`, `$fileName` the start of the
      * downloaded file's name, which ends with the date and time of the export.
      *
      * @param  view-string  $view

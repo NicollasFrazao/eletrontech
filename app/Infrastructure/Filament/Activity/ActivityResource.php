@@ -37,7 +37,7 @@ final class ActivityResource extends FilamentResource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentList;
 
     /**
-     * "Activity", as the panel names one entry.
+     * Returns "Activity", as the panel names one entry.
      */
     #[Override]
     public static function getModelLabel(): string
@@ -46,7 +46,7 @@ final class ActivityResource extends FilamentResource
     }
 
     /**
-     * "Activity log", as the navigation and the list name it.
+     * Returns "Activity log", as the navigation and the list name it.
      */
     #[Override]
     public static function getPluralModelLabel(): string
@@ -55,7 +55,7 @@ final class ActivityResource extends FilamentResource
     }
 
     /**
-     * The entries with their account, read in one query for the list and the PDF.
+     * Returns the entries with their account, read in one query for the list and the PDF.
      *
      * @return Builder<ActivityRecord>
      */
@@ -66,7 +66,7 @@ final class ActivityResource extends FilamentResource
     }
 
     /**
-     * No entry is written here: the use cases record them.
+     * Refuses to write an entry here: the use cases record them.
      */
     #[Override]
     public static function canCreate(): bool
@@ -75,7 +75,7 @@ final class ActivityResource extends FilamentResource
     }
 
     /**
-     * The list: the date, the person and the type, with a filter for each.
+     * Defines the list: the date, the person and the type, with a filter for each.
      */
     #[Override]
     public static function table(Table $table): Table
@@ -106,7 +106,7 @@ final class ActivityResource extends FilamentResource
     }
 
     /**
-     * The list only.
+     * Lists the pages: the list only.
      */
     #[Override]
     public static function getPages(): array

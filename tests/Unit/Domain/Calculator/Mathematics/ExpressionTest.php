@@ -18,7 +18,7 @@ use Tests\Support\Results;
 // left to right (ISO 80000-2, 2-9); a bracket written against a factor multiplies it. Exact fractions throughout.
 
 /**
- * The exact value of an expression, as a fraction.
+ * Evaluates the exact value of an expression, as a fraction.
  */
 function evaluated(string $expression): string
 {

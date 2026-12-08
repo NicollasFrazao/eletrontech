@@ -15,7 +15,7 @@ use Tests\Support\Agenda\InMemoryEventRepository;
 use Tests\Support\Agenda\TitlesDocument;
 
 /**
- * The titles of the events.
+ * Lists the titles of the events.
  *
  * @param  list<Event>  $events
  *
