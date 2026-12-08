@@ -12,9 +12,11 @@ use App\Application\Project\FramePlacement;
 use App\Application\Project\ManageProjects;
 use App\Application\Project\PointPlacement;
 use App\Application\Project\ProjectInput;
+use App\Application\Project\RoomInput;
 use App\Application\Project\RoomReference;
 use App\Application\Project\ShowProjects;
 use App\Domain\Account\AccountId;
+use App\Domain\Calculator\Electrical\RoomType;
 use App\Domain\Project\ElectricalPointKind;
 use App\Domain\Project\FrameDoesNotFit;
 use App\Domain\Project\FrameKind;
@@ -118,13 +120,51 @@ describe('rooms', function (): void {
             ->and($house->room('Bathroom')->frames)->toHaveCount(1);
     });
 
+    it('adds a room of an NBR 5410 type, and retypes one keeping its frames and points', function (): void {
+        $rooms = new EditRooms($this->projects);
+        $hall = new RoomInput('Hall', 'service_area', new FootprintInput('500', '400', '200', '200'));
+        $rooms->add($this->ana, $this->id, $hall);
+        $rooms->retype($this->ana, new RoomReference($this->id, 'Living room'), 'bedroom');
+
+        $house = $this->show->open($this->ana, $this->id);
+
+        expect(array_map(static fn (Room $room): RoomType => $room->type, $house->rooms))
+            ->toBe([RoomType::Bedroom, RoomType::Kitchen, RoomType::Bathroom, RoomType::ServiceArea])
+            ->and($house->room('Living room')->frames)->toHaveCount(2)
+            ->and($house->room('Living room')->points)->toHaveCount(2);
+    });
+
+    it('refuses a room type that is not of the list on its field, and stores nothing', function (Closure $change): void {
+        $before = ProjectKit::described($this->show->open($this->ana, $this->id));
+
+        expect(fn () => $change(new EditRooms($this->projects), $this->ana, $this->id))
+            ->toThrow(function (InvalidProjectData $error): void {
+                expect($error->field)->toBe(ProjectField::RoomType);
+            })
+            ->and(ProjectKit::described($this->show->open($this->ana, $this->id)))->toBe($before);
+    })->with([
+        'a new room' => [static fn (EditRooms $rooms, AccountId $ana, int $id) => $rooms
+            ->add($ana, $id, new RoomInput('Hall', 'hall', new FootprintInput('500', '400', '200', '200')))],
+        'an empty type' => [static fn (EditRooms $rooms, AccountId $ana, int $id) => $rooms
+            ->add($ana, $id, new RoomInput('Hall', '', new FootprintInput('500', '400', '200', '200')))],
+        'a retype' => [static fn (EditRooms $rooms, AccountId $ana, int $id) => $rooms
+            ->retype($ana, new RoomReference($id, 'Kitchen'), 'Kitchen')],
+    ]);
+
+    it('refuses to retype a room the project does not have', function (): void {
+        $garage = new RoomReference($this->id, 'Garage');
+
+        expect(fn () => new EditRooms($this->projects)->retype($this->ana, $garage, 'garage'))->toThrow(RoomNotFound::class);
+    });
+
     it('stores nothing when a room is refused', function (): void {
         $before = ProjectKit::described($this->show->open($this->ana, $this->id));
         $rooms = new EditRooms($this->projects);
+        $hall = static fn (string $left): RoomInput => new RoomInput('Hall', 'service_area', new FootprintInput($left, '0', '200', '200'));
 
-        expect(fn () => $rooms->add($this->ana, $this->id, 'Hall', new FootprintInput('400', '0', '200', '200')))
+        expect(fn () => $rooms->add($this->ana, $this->id, $hall('400')))
             ->toThrow(RoomsOverlap::class)
-            ->and(fn () => $rooms->add($this->ana, $this->id, 'Hall', new FootprintInput('x', '0', '200', '200')))
+            ->and(fn () => $rooms->add($this->ana, $this->id, $hall('x')))
             ->toThrow(InvalidProjectData::class)
             ->and(fn () => $rooms->remove($this->ana, new RoomReference($this->id, 'Garage')))
             ->toThrow(RoomNotFound::class)
@@ -212,9 +252,11 @@ describe('only the owner', function (): void {
         'rename' => [static fn ($projects, AccountId $bruno, int $id) => new ManageProjects($projects)->rename($bruno, $id, 'Mine')],
         'delete' => [static fn ($projects, AccountId $bruno, int $id) => new ManageProjects($projects)->delete($bruno, $id)],
         'add a room' => [static fn ($projects, AccountId $bruno, int $id) => new EditRooms($projects)
-            ->add($bruno, $id, 'Hall', new FootprintInput('500', '400', '100', '100'))],
+            ->add($bruno, $id, new RoomInput('Hall', 'service_area', new FootprintInput('500', '400', '100', '100')))],
         'move a room' => [static fn ($projects, AccountId $bruno, int $id) => new EditRooms($projects)
             ->place($bruno, new RoomReference($id, 'Kitchen'), new FootprintInput('500', '0', '400', '400'))],
+        'retype a room' => [static fn ($projects, AccountId $bruno, int $id) => new EditRooms($projects)
+            ->retype($bruno, new RoomReference($id, 'Kitchen'), 'pantry')],
         'remove a room' => [static fn ($projects, AccountId $bruno, int $id) => new EditRooms($projects)
             ->remove($bruno, new RoomReference($id, 'Kitchen'))],
         'add a frame' => [static fn ($projects, AccountId $bruno, int $id) => new EditFrames($projects)

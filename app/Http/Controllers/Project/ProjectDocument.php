@@ -13,9 +13,9 @@ use Brick\Math\Exception\RoundingNecessaryException;
 use Brick\Math\RoundingMode;
 
 /**
- * A project as the floor-plan editor reads it: every room with its doors, windows and points, each frame and
- * point with the position the editor sends back to change it, and every measure in centimetres as text, the
- * unit and the form the editor sends.
+ * A project as the floor-plan editor reads it: every room with its NBR 5410 room type, its doors, windows and
+ * points, each frame and point with the position the editor sends back to change it, and every measure in
+ * centimetres as text, the unit and the form the editor sends.
  */
 final class ProjectDocument
 {
@@ -46,7 +46,7 @@ final class ProjectDocument
     }
 
     /**
-     * One room with its footprint, frames and points.
+     * One room with its room type, footprint, frames and points.
      *
      * @return array<string, mixed>
      */
@@ -54,6 +54,7 @@ final class ProjectDocument
     {
         return [
             'name' => $room->name,
+            'type' => $room->type->value,
             'left' => self::centimetres($room->footprint->left),
             'top' => self::centimetres($room->footprint->top),
             'width' => self::centimetres($room->footprint->width),

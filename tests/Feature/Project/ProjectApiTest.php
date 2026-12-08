@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Domain\Account\AccountId;
+use App\Domain\Calculator\Electrical\RoomType;
 use App\Domain\Project\Footprint;
 use App\Domain\Project\PlanSize;
 use App\Domain\Project\Project;
@@ -23,6 +24,20 @@ beforeEach(function (): void {
 });
 
 /**
+ * Returns the fields of a new room of 1 cm by 1 cm in the free corner of the house, with some of them changed.
+ *
+ * @param  array<string, string>  $changed
+ *
+ * @return array<string, string>
+ */
+function newRoom(array $changed = []): array
+{
+    $room = ['room_name' => 'Bedroom', 'room_type' => 'bedroom', 'room_left' => '500', 'room_top' => '400', 'room_width' => '1'];
+
+    return [...$room, 'room_depth' => '1', ...$changed];
+}
+
+/**
  * Lists every change route, with a change the house accepts.
  *
  * @return array<string, array{string, string, array<string, string>}>
@@ -33,8 +48,9 @@ function validChanges(): array
     $frame = ['kind' => 'door', 'wall' => 'left', 'frame_offset' => '100', 'frame_width' => '80'];
 
     return [
-        'add a room' => ['POST', '/rooms', ['room_name' => 'Bedroom', ...$room]],
+        'add a room' => ['POST', '/rooms', ['room_name' => 'Bedroom', 'room_type' => 'bedroom', ...$room]],
         'move a room' => ['PUT', '/rooms/Bathroom', [...$room, 'room_left' => '0', 'room_width' => '300']],
+        'retype a room' => ['PUT', '/rooms/Kitchen', ['room_type' => 'pantry']],
         'remove a room' => ['DELETE', '/rooms/Kitchen', []],
         'add a frame' => ['POST', '/rooms/Kitchen/frames', $frame],
         'move a frame' => ['PUT', '/rooms/Living%20room/frames/1', ['wall' => 'bottom', 'frame_offset' => '0']],
@@ -54,6 +70,7 @@ it('returns the project with every element, each measure in centimetres', functi
         ->assertJsonCount(3, 'data.rooms')
         ->assertJsonPath('data.rooms.2', [
             'name' => 'Bathroom',
+            'type' => 'bathroom',
             'left' => '0',
             'top' => '400',
             'width' => '250.5',
@@ -70,7 +87,12 @@ it('returns the project with every element, each measure in centimetres', functi
 it('rounds to four decimal places a measure that has no exact decimal form', function (): void {
     $third = Length::fromMetres(BigRational::of('1/3'));
     $project = Project::start('Shed', new AccountId($this->ana->id), PlanSize::of(Length::fromMetres(2), Length::fromMetres(1)))
-        ->withRoom(Room::named('Store', Footprint::of(Length::zero(), Length::zero(), $third, Length::fromMetres('0.5'))));
+        ->withRoom(Room::named('Store', RoomType::Pantry, Footprint::of(
+            Length::zero(),
+            Length::zero(),
+            $third,
+            Length::fromMetres('0.5'),
+        )));
     $id = app(ProjectRepository::class)->add($project)->value;
 
     $this->actingAs($this->ana)->getJson("/projects/{$id}")
@@ -92,9 +114,11 @@ it('makes every change of the editor', function (
     expect(data_get(($this->opened)(), $read))->toBe($value);
 })->with([
     'add a room' => [...validChanges()['add a room'], 201, 'rooms.3', [
-        'name' => 'Bedroom', 'left' => '500', 'top' => '400', 'width' => '500', 'depth' => '400', 'frames' => [], 'points' => [],
+        'name' => 'Bedroom', 'type' => 'bedroom', 'left' => '500', 'top' => '400', 'width' => '500', 'depth' => '400',
+        'frames' => [], 'points' => [],
     ]],
     'move a room' => [...validChanges()['move a room'], 204, 'rooms.2.width', '300'],
+    'retype a room' => [...validChanges()['retype a room'], 204, 'rooms.*.type', ['living_room', 'pantry', 'bathroom']],
     'remove a room' => [...validChanges()['remove a room'], 204, 'rooms.*.name', ['Living room', 'Bathroom']],
     'add a frame' => [...validChanges()['add a frame'], 201, 'rooms.1.frames', [
         ['position' => 0, 'kind' => 'door', 'wall' => 'left', 'offset' => '100', 'width' => '80'],
@@ -130,24 +154,32 @@ it('answers 422 with the broken rule on its field, and changes nothing', functio
     expect(($this->opened)())->toBe($before);
 })->with([
     'a room over another' => [
-        'POST', '/rooms', ['room_name' => 'Bedroom', 'room_left' => '600', 'room_top' => '0', 'room_width' => '100', 'room_depth' => '100'],
+        'POST', '/rooms', newRoom(['room_left' => '600', 'room_top' => '0', 'room_width' => '100', 'room_depth' => '100']),
         'room', 'The room overlaps another room; rooms may share a wall, not floor.',
     ],
     'a room name taken' => [
-        'POST', '/rooms', ['room_name' => ' kitchen ', 'room_left' => '500', 'room_top' => '400', 'room_width' => '1', 'room_depth' => '1'],
+        'POST', '/rooms', newRoom(['room_name' => ' kitchen ']),
         'room_name', 'Another room of this project already has this name.',
     ],
     'a room name with a slash' => [
-        'POST', '/rooms', ['room_name' => 'Bed/Bath', 'room_left' => '500', 'room_top' => '400', 'room_width' => '1', 'room_depth' => '1'],
+        'POST', '/rooms', newRoom(['room_name' => 'Bed/Bath']),
         'room_name', 'Type a room name of up to 50 characters, without a slash, and not a dot or two alone.',
     ],
     'a room named by two dots' => [
-        'POST', '/rooms', ['room_name' => '..', 'room_left' => '500', 'room_top' => '400', 'room_width' => '1', 'room_depth' => '1'],
+        'POST', '/rooms', newRoom(['room_name' => '..']),
         'room_name', 'Type a room name of up to 50 characters, without a slash, and not a dot or two alone.',
     ],
     'a room without width' => [
-        'POST', '/rooms', ['room_name' => 'Bedroom', 'room_left' => '500', 'room_top' => '400', 'room_width' => '0', 'room_depth' => '100'],
+        'POST', '/rooms', newRoom(['room_width' => '0', 'room_depth' => '100']),
         'room_width', 'Type the width of the room in centimetres, greater than zero.',
+    ],
+    'a room of a type not in the list' => [
+        'POST', '/rooms', newRoom(['room_name' => 'Hall', 'room_type' => 'hall']),
+        'room_type', 'Choose one of the room types.',
+    ],
+    'a room retyped to a type not in the list' => [
+        'PUT', '/rooms/Kitchen', ['room_type' => 'Kitchen'],
+        'room_type', 'Choose one of the room types.',
     ],
     'a room beyond the plan' => [
         'PUT', '/rooms/Bathroom', ['room_left' => '0', 'room_top' => '400', 'room_width' => '250.5', 'room_depth' => '400.01'],
@@ -186,6 +218,15 @@ it('answers 422 to a change of the wrong shape, before the project sees it', fun
         ->assertJsonValidationErrors($field);
 })->with([
     'a room without a name' => ['POST', '/rooms', ['room_left' => '0', 'room_top' => '0', 'room_width' => '1'], 'room_name'],
+    'a room without a type' => [
+        'POST', '/rooms', array_diff_key(newRoom(), ['room_type' => '']),
+        'room_type',
+    ],
+    'a room changed with neither a type nor a footprint' => ['PUT', '/rooms/Kitchen', [], 'room_left'],
+    'a room retyped and moved at once' => [
+        'PUT', '/rooms/Kitchen', ['room_type' => 'pantry', 'room_left' => '500', 'room_top' => '0', 'room_width' => '400'],
+        'room_type',
+    ],
     'a frame on no wall' => ['POST', '/rooms/Kitchen/frames', ['kind' => 'door', 'wall' => 'ceiling', 'frame_offset' => '0'], 'wall'],
     'a point of no kind' => ['POST', '/rooms/Kitchen/points', ['kind' => 'socket', 'point_left' => '0', 'point_top' => '0'], 'kind'],
     'a point moved without a place' => ['PUT', '/rooms/Kitchen/points/0', [], 'point_top'],
@@ -195,6 +236,7 @@ it('answers 404 for a room, frame or point the project lacks', function (string 
     $this->actingAs($this->ana)->json($method, "/projects/{$this->project}{$path}", $payload)->assertNotFound();
 })->with([
     'a room' => ['PUT', '/rooms/Garage', ['room_left' => '0', 'room_top' => '0', 'room_width' => '1', 'room_depth' => '1']],
+    'a room to retype' => ['PUT', '/rooms/Garage', ['room_type' => 'garage']],
     'a frame' => ['DELETE', '/rooms/Kitchen/frames/0', []],
     'a point' => ['DELETE', '/rooms/Bathroom/points/9', []],
 ]);

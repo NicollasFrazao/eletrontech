@@ -11,12 +11,13 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * One row of `project_rooms`: a room of a project, its footprint in exact metres.
+ * One row of `project_rooms`: a room of a project, its NBR 5410 room type and its footprint in exact metres.
  *
  * @property int $id
  * @property int $project_id
  * @property int $position
  * @property string $name
+ * @property string $room_type
  * @property string $from_left
  * @property string $from_top
  * @property string $width

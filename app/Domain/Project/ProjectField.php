@@ -13,6 +13,7 @@ enum ProjectField: string
     case PlanWidth = 'plan_width';
     case PlanDepth = 'plan_depth';
     case RoomName = 'room_name';
+    case RoomType = 'room_type';
     case RoomLeft = 'room_left';
     case RoomTop = 'room_top';
     case RoomWidth = 'room_width';

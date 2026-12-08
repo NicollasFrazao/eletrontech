@@ -1,5 +1,5 @@
 {{--
-    The floor-plan editor (E6, #119 and #120, ADR 0014): resources/js/project-editor.js reads the saved project from
+    The floor-plan editor (E6, #119, #120 and #133, ADR 0014): resources/js/project-editor.js reads the saved project from
     the JSON API, draws it with Konva.js and sends every change made on the canvas, in the forms beside it or with
     the keyboard back to the API. The canvas is a focusable application region whose selection is announced; the
     outline below says the plan in text and is refreshed after every change.
@@ -45,6 +45,12 @@
                 <h3 id="add-room-heading">{{ __('projects.editing.add_room') }}</h3>
                 <label for="room-name">{{ __('projects.editing.room_name') }}</label>
                 <input id="room-name" name="name" type="text" maxlength="50" required>
+                <label for="room-type">{{ __('projects.editing.room_type') }}</label>
+                <select id="room-type" name="type">
+                    @foreach ($roomTypes as $type)
+                        <option value="{{ $type }}">{{ __('calculators.options.'.$type) }}</option>
+                    @endforeach
+                </select>
                 <label for="room-left">{{ __('projects.editing.room_left') }}</label>
                 <input id="room-left" name="left" type="text" inputmode="decimal" value="0" required>
                 <label for="room-top">{{ __('projects.editing.room_top') }}</label>
@@ -54,6 +60,23 @@
                 <label for="room-depth">{{ __('projects.editing.room_depth') }}</label>
                 <input id="room-depth" name="depth" type="text" inputmode="decimal" required>
                 <button type="submit">{{ __('projects.editing.submit_room') }}</button>
+            </form>
+
+            <form id="edit-room" data-edits="room" aria-labelledby="edit-room-heading">
+                <h3 id="edit-room-heading">{{ __('projects.editing.edit_room') }}</h3>
+                <label for="edit-room-name">{{ __('projects.editing.edit_room_name') }}</label>
+                <select id="edit-room-name" name="room" data-rooms required>
+                    @foreach ($project['rooms'] as $room)
+                        <option value="{{ $room['name'] }}">{{ $room['name'] }}</option>
+                    @endforeach
+                </select>
+                <label for="edit-room-type">{{ __('projects.editing.room_type') }}</label>
+                <select id="edit-room-type" name="type">
+                    @foreach ($roomTypes as $type)
+                        <option value="{{ $type }}" @selected($type === ($project['rooms'][0]['type'] ?? null))>{{ __('calculators.options.'.$type) }}</option>
+                    @endforeach
+                </select>
+                <button type="submit">{{ __('projects.editing.submit_room_type') }}</button>
             </form>
 
             <form id="add-frame" data-adds="frame" aria-labelledby="add-frame-heading">
@@ -165,7 +188,7 @@
         <ul id="plan-outline">
             @forelse ($project['rooms'] as $room)
                 <li>
-                    {{ __('projects.editor.room', ['name' => $room['name'], 'width' => $room['width'], 'depth' => $room['depth'], 'left' => $room['left'], 'top' => $room['top']]) }}
+                    {{ __('projects.editor.room', ['name' => $room['name'], 'type' => __('calculators.options.'.$room['type']), 'width' => $room['width'], 'depth' => $room['depth'], 'left' => $room['left'], 'top' => $room['top']]) }}
                     <ul>
                         @forelse ($room['frames'] as $frame)
                             <li>{{ __('projects.editor.frame', ['kind' => __('projects.frame_kinds.'.$frame['kind']), 'wall' => __('projects.walls.'.$frame['wall']), 'width' => $frame['width'], 'offset' => $frame['offset']]) }}</li>
@@ -191,6 +214,7 @@
             'frame_kinds' => trans('projects.frame_kinds'),
             'walls' => trans('projects.walls'),
             'point_kinds' => trans('projects.point_kinds'),
+            'room_types' => array_combine($roomTypes, array_map(static fn (string $type): string => __('calculators.options.'.$type), $roomTypes)),
         ];
     @endphp
     <script type="application/json" id="plan-text">@json($planText)</script>

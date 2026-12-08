@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace App\Http\Requests\Project;
 
 use App\Application\Project\FootprintInput;
+use App\Application\Project\RoomInput;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * A room the floor-plan editor adds (its name and footprint) or moves (its new footprint), every measure in
- * centimetres. The domain checks the values; this request checks only their shape.
+ * A room the floor-plan editor adds (its name, NBR 5410 room type and footprint) or changes (its new footprint, or
+ * its new room type), every measure in centimetres. The domain checks the values; this request checks only their
+ * shape.
  */
 final class RoomRequest extends FormRequest
 {
@@ -19,24 +21,54 @@ final class RoomRequest extends FormRequest
     private const int MAX_LENGTH = 255;
 
     /**
-     * Returns the rules the input is validated against; the name is sent only when the room is added.
+     * The fields of the footprint.
+     */
+    private const array FOOTPRINT = ['room_left', 'room_top', 'room_width', 'room_depth'];
+
+    /**
+     * Returns the rules the input is validated against. Adding a room takes its name, type and footprint; changing
+     * one takes either its type or its footprint, so a change is never half made.
      *
      * @return array<string, list<string>>
      */
     public function rules(): array
     {
-        $measure = ['required', 'string', 'max:'.self::MAX_LENGTH];
-        $rules = ['room_left' => $measure, 'room_top' => $measure, 'room_width' => $measure, 'room_depth' => $measure];
+        $text = ['required', 'string', 'max:'.self::MAX_LENGTH];
 
-        return $this->isMethod('POST') ? ['room_name' => $measure, ...$rules] : $rules;
+        if ($this->isMethod('POST')) {
+            return ['room_name' => $text, 'room_type' => $text, ...array_fill_keys(self::FOOTPRINT, $text)];
+        }
+
+        $measure = ['required_without:room_type', 'string', 'max:'.self::MAX_LENGTH];
+
+        return [
+            'room_type' => ['sometimes', 'string', 'max:'.self::MAX_LENGTH, 'prohibits:'.implode(',', self::FOOTPRINT)],
+            ...array_fill_keys(self::FOOTPRINT, $measure),
+        ];
     }
 
     /**
-     * Returns the name of the room being added.
+     * Returns the room being added.
      */
-    public function name(): string
+    public function room(): RoomInput
     {
-        return $this->string('room_name')->toString();
+        return new RoomInput($this->string('room_name')->toString(), $this->type(), $this->footprint());
+    }
+
+    /**
+     * Tells whether the change gives the room another type rather than another footprint.
+     */
+    public function isRetype(): bool
+    {
+        return $this->has('room_type');
+    }
+
+    /**
+     * Returns the room type sent, as a value of the room-type list.
+     */
+    public function type(): string
+    {
+        return $this->string('room_type')->toString();
     }
 
     /**
