@@ -53,7 +53,7 @@ It is exactly the CI, one job per check, every one of them a required check on `
 | `npm-audit` | `npm audit --omit=dev --audit-level=high` | Known vulnerabilities in runtime npm packages |
 | `context` | `composer context:check` | Agent surfaces drifted from `.context/docs/README.md` |
 | `commitlint` | (pull requests) | A commit that is not a Conventional Commit |
-| `production-image` | `make prod-image` (`scripts/production-image`) | A production image that does not build, runs as root, has pcov, a dev Composer package or no Vite manifest; an invalid `docker-compose.prod.yml` |
+| `production-image` | `make prod-image` (`scripts/production-image`) | A production image that does not build, runs as root, has pcov, a dev Composer package, upload limits below 10 MiB or no Vite manifest; an invalid `docker-compose.prod.yml` |
 
 - `production-image` builds a Docker image, so it is **not part of `make gate`**: run `make prod-image`
   when a change touches `docker/production/`, `docker-compose.prod.yml`, `.dockerignore`, the

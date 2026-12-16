@@ -74,7 +74,8 @@ service-worker globals and the second with the browser ones.
 
 The script builds the image of the public demo (ADR 0016) without pushing it, then checks that it runs
 as a user other than root (`id -u`), that `php -m` lists no `pcov`, that no package of `composer.lock`'s
-`packages-dev` is in `vendor/`, and that `public/build/manifest.json` exists; last, it runs
+`packages-dev` is in `vendor/`, that `upload_max_filesize` and `post_max_size` fit the 10 MiB of
+`StorageLimit::MAX_FILE_BYTES`, and that `public/build/manifest.json` exists; last, it runs
 `docker compose -f docker-compose.prod.yml --env-file .env.production.example config -q`, standing the
 example in for `.env` when there is none. It needs Docker, so it is outside `make gate`.
 
