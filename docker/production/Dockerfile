@@ -40,11 +40,14 @@ FROM php AS runtime
 
 # The code belongs to root and only storage/ and bootstrap/cache/ are writable by the user that runs
 # PHP, so a flaw in the application cannot rewrite the application.
+# php.ini-production caps uploads at 2M and posts at 8M, below the 10 MiB a file may have
+# (StorageLimit::MAX_FILE_BYTES); without raising them PHP drops such a file before validation runs.
 ARG APP_UID=10001
 
 RUN useradd --uid "${APP_UID}" --user-group --no-create-home --shell /usr/sbin/nologin eletrontech \
     && printf '%s\n' 'opcache.validate_timestamps=0' 'opcache.memory_consumption=192' \
-        'opcache.max_accelerated_files=20000' 'expose_php=Off' > "$PHP_INI_DIR/conf.d/zz-production.ini"
+        'opcache.max_accelerated_files=20000' 'expose_php=Off' \
+        'upload_max_filesize=10M' 'post_max_size=12M' > "$PHP_INI_DIR/conf.d/zz-production.ini"
 
 COPY --from=vendor /app /app
 COPY --from=assets /app/public/build /app/public/build
