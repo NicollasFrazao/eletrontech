@@ -21,7 +21,11 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-scripts --no-autoloader --no-interaction --no-progress --prefer-dist
 COPY . .
-RUN composer dump-autoload --no-dev --classmap-authoritative --no-interaction
+# .dockerignore leaves storage/ out, and the artisan commands of post-autoload-dump need its cache
+# paths (the view compiler refuses to start without storage/framework/views).
+RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views \
+        storage/logs bootstrap/cache \
+    && composer dump-autoload --no-dev --classmap-authoritative --no-interaction
 
 # Vite's build. Tailwind reads the Blade views of vendor/ too, so the stage starts from the vendor one.
 FROM node:22-bookworm-slim AS assets
