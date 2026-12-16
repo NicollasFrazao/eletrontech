@@ -11,7 +11,7 @@ PHP := docker compose run --rm --no-deps app
 .PHONY: help setup up down sh test lint analyse audit context gate fix prod-image
 
 help: ## List the targets
-	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-8s %s\n", $$1, $$2}'
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-10s %s\n", $$1, $$2}'
 
 setup: ## Install PHP and Node dependencies and the git hooks
 	$(PHP) composer install

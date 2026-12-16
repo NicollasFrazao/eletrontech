@@ -18,7 +18,6 @@ function forwardedByCaddy(): array
         'X-Forwarded-For' => '203.0.113.7',
         'X-Forwarded-Proto' => 'https',
         'X-Forwarded-Host' => 'demo.eletrontech.example',
-        'X-Forwarded-Port' => '443',
     ];
 }
 
@@ -35,6 +34,13 @@ it('builds the links of a page as HTTPS on the forwarded host', function (): voi
         ->get('/login')
         ->assertOk()
         ->assertSee('action="https://demo.eletrontech.example/login"', false);
+});
+
+it('ignores the forwarded port and prefix, which Caddy passes through from the client', function (): void {
+    $this->withServerVariables(['REMOTE_ADDR' => '172.18.0.5'])
+        ->withHeaders([...forwardedByCaddy(), 'X-Forwarded-Port' => '8443', 'X-Forwarded-Prefix' => '/x'])
+        ->get('/profile')
+        ->assertRedirect('https://demo.eletrontech.example/login');
 });
 
 it('keeps the request as it came without a proxy', function (): void {

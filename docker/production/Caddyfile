@@ -1,7 +1,7 @@
 # The edge of the public demo (ADR 0016): the only service that publishes ports. Caddy obtains and
 # renews the TLS certificate of APP_DOMAIN by itself (an internal one for localhost) and redirects HTTP
-# to HTTPS. It sets X-Forwarded-For, -Proto and -Host and drops any a client sends, which is why the
-# application can trust whatever reaches its port (bootstrap/app.php).
+# to HTTPS. It sets X-Forwarded-For, -Proto and -Host, replacing any a client sends; it passes other
+# X-Forwarded-* headers through, so the application trusts those three only (bootstrap/app.php).
 {$APP_DOMAIN} {
 	encode zstd gzip
 	reverse_proxy app:8080

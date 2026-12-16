@@ -36,7 +36,9 @@ uploaded files (ADR 0007).
 - **TLS at the edge.** Caddy (`docker/production/Caddyfile`) is the only service that publishes ports
   (80, 443 and 443/udp for HTTP/3); it obtains the certificate of `APP_DOMAIN` by itself and proxies to
   `app:8080`. MySQL publishes no port. `bootstrap/app.php` trusts every proxy, because Caddy is the only
-  thing that reaches the application's port and it replaces any `X-Forwarded-*` header a client sends.
+  thing that reaches the application's port, but only for `X-Forwarded-For`, `-Proto` and `-Host`: those
+  are the headers Caddy replaces. It passes `X-Forwarded-Port` and `-Prefix` through from the client, so
+  trusting them would let a client change the URLs the application builds, password-reset links among them.
 - **Configuration.** The services read `.env` on the instance, filled from `.env.production.example`;
   `docker-compose.prod.yml` fixes `APP_ENV=production`, `APP_DEBUG=false`, `DB_HOST=mysql` and
   `LOG_CHANNEL=stderr` over it. The uploaded files live in the `app-storage` volume, the database in
