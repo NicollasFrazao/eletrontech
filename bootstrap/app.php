@@ -19,6 +19,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // In production Caddy is the only thing that reaches the application's port (docker-compose.prod.yml
+        // publishes none), and it replaces the X-Forwarded-For, -Proto and -Host a client sends. Only those
+        // three are trusted: Caddy passes X-Forwarded-Port and -Prefix through from the client, and either
+        // would change every URL the application builds. URLs come out as HTTPS on the public host (ADR 0016).
+        $middleware->trustProxies(
+            at: '*',
+            headers: Request::HEADER_X_FORWARDED_FOR | Request::HEADER_X_FORWARDED_HOST | Request::HEADER_X_FORWARDED_PROTO,
+        );
         // A guest is sent to the sign-in page, a signed-in person away from the guest pages.
         $middleware->redirectGuestsTo(fn (): string => route('login'));
         $middleware->redirectUsersTo(fn (): string => route('profile'));

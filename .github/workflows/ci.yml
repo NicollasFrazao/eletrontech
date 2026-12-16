@@ -188,3 +188,11 @@ jobs:
           --from ${{ github.event.pull_request.base.sha }}
           --to ${{ github.event.pull_request.head.sha }}
           --verbose
+
+  production-image:
+    # An ARM runner, like the demo's instance (ADR 0016); Docker with BuildKit is preinstalled.
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v7
+      - name: Production image builds, ships no dev tool, and its Compose stack is valid
+        run: scripts/production-image

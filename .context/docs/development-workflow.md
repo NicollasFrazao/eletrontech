@@ -53,6 +53,7 @@ write in the working tree stay yours.
 | `make context` | Agent surfaces in sync with the index |
 | `make gate` | All of the above, one at a time: the CI |
 | `make fix` | Apply Pint and Rector fixes |
+| `make prod-image` | Build the production image and check it, as the `production-image` CI job; outside `make gate` (ADR 0016) |
 | `npm run dev` | Vite with hot reload for `resources/` |
 | `npm run build` | Build the Vite assets once, into `public/build/` |
 
