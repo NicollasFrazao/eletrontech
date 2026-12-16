@@ -1,0 +1,56 @@
+#!/bin/sh
+# Builds the production image without pushing it and checks what it must not ship (ADR 0016):
+# it runs as a user other than root, has no pcov, no dev Composer package and has Vite's manifest;
+# then validates docker-compose.prod.yml against .env.production.example.
+# Run by `make prod-image` and by the `production-image` CI job. Needs Docker with BuildKit.
+set -eu
+
+image="${PRODUCTION_IMAGE:-eletrontech:production}"
+
+docker build --file docker/production/Dockerfile --tag "$image" .
+
+uid="$(docker run --rm --entrypoint id "$image" -u)"
+if [ "$uid" = "0" ]; then
+    echo "The image runs as root." >&2
+    exit 1
+fi
+
+if docker run --rm --entrypoint php "$image" -m | grep -qi '^pcov$'; then
+    echo "The image has pcov." >&2
+    exit 1
+fi
+
+# Every package of composer.lock's packages-dev must be absent from vendor/.
+no_dev_packages='
+$lock = json_decode(file_get_contents("composer.lock"), true, flags: JSON_THROW_ON_ERROR);
+$found = array_filter(array_column($lock["packages-dev"], "name"), fn (string $name): bool => is_dir("vendor/".$name));
+if ($found !== []) {
+    fwrite(STDERR, "Dev packages in vendor/: ".implode(", ", $found).PHP_EOL);
+    exit(1);
+}
+'
+docker run --rm --entrypoint php "$image" -r "$no_dev_packages"
+
+if ! docker run --rm --entrypoint test "$image" -f public/build/manifest.json; then
+    echo "The image has no public/build/manifest.json." >&2
+    exit 1
+fi
+
+# docker-compose.prod.yml reads .env through env_file; a fresh checkout has none, so the example stands
+# in for it during the check and is removed afterwards.
+created_env=false
+if [ ! -f .env ]; then
+    cp .env.production.example .env
+    created_env=true
+fi
+status=0
+docker compose -f docker-compose.prod.yml --env-file .env.production.example config -q || status=$?
+if [ "$created_env" = true ]; then
+    rm .env
+fi
+
+if [ "$status" -ne 0 ]; then
+    exit "$status"
+fi
+
+echo "Production image $image: non-root (uid $uid), no pcov, no dev packages, Vite manifest present; compose file valid."

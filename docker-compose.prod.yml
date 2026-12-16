@@ -1,0 +1,88 @@
+# The public demo on one instance (ADR 0016). Copy .env.production.example to .env, fill it, then:
+#   docker compose -f docker-compose.prod.yml up -d --build --wait
+# Only Caddy publishes ports; the app, the workers and MySQL are reached on the Compose network only.
+x-app: &app
+    build:
+        context: .
+        dockerfile: docker/production/Dockerfile
+    image: eletrontech:production
+    restart: unless-stopped
+    env_file: .env
+    # Fixed here, whatever .env says, so the demo never runs with debug on or logs to a file in the image.
+    environment: &app-environment
+        APP_ENV: production
+        APP_DEBUG: "false"
+        DB_HOST: mysql
+        LOG_CHANNEL: stderr
+    volumes:
+        - app-storage:/app/storage/app
+
+services:
+    app:
+        <<: *app
+        environment:
+            <<: *app-environment
+            RUN_MIGRATIONS: "true"
+        depends_on:
+            mysql:
+                condition: service_healthy
+        healthcheck:
+            test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8080/up') === false ? 1 : 0);"]
+            interval: 10s
+            timeout: 5s
+            retries: 30
+            start_period: 20s
+
+    queue:
+        <<: *app
+        command: ["php", "artisan", "queue:work", "--tries=3", "--sleep=1"]
+        depends_on:
+            app:
+                condition: service_healthy
+
+    scheduler:
+        <<: *app
+        command: ["php", "artisan", "schedule:work"]
+        depends_on:
+            app:
+                condition: service_healthy
+
+    mysql:
+        image: mysql:8.4
+        restart: unless-stopped
+        environment:
+            MYSQL_DATABASE: ${DB_DATABASE}
+            MYSQL_USER: ${DB_USERNAME}
+            MYSQL_PASSWORD: ${DB_PASSWORD}
+            # Nothing uses root; a random password, printed once in the first log, keeps it out of .env.
+            MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+        volumes:
+            - mysql-data:/var/lib/mysql
+        healthcheck:
+            test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u\"$$MYSQL_USER\" -p\"$$MYSQL_PASSWORD\""]
+            interval: 5s
+            timeout: 5s
+            retries: 30
+
+    caddy:
+        image: caddy:2-alpine
+        restart: unless-stopped
+        environment:
+            APP_DOMAIN: ${APP_DOMAIN}
+        ports:
+            - "80:80"
+            - "443:443"
+            - "443:443/udp"
+        volumes:
+            - ./docker/production/Caddyfile:/etc/caddy/Caddyfile:ro
+            - caddy-data:/data
+            - caddy-config:/config
+        depends_on:
+            app:
+                condition: service_healthy
+
+volumes:
+    app-storage:
+    mysql-data:
+    caddy-data:
+    caddy-config:

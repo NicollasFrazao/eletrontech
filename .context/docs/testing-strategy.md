@@ -78,6 +78,12 @@ a service. Unit tests never touch the database.
 
 - `tests/Feature/SmokeTest.php` — the home page and `/up` answer 200, and the home page carries its
   phone layout (viewport, the `40rem` breakpoint, 44 px touch targets).
+- `tests/Feature/ProductionErrorPageTest.php` — with `app.debug` off, as in the public demo (ADR 0016), a
+  failed query on a route registered by the test answers a 500 page and a JSON `{"message": "Server Error"}`
+  without the SQL, its bindings, the `SQLSTATE`, a path of the server or a stack trace.
+- `tests/Feature/TrustedProxiesTest.php` — behind Caddy (ADR 0016): with the `X-Forwarded-*` headers, the
+  guest's redirect and the sign-in form's action are HTTPS URLs on the forwarded host; without them, the
+  request's own `http://localhost`.
 - `tests/Feature/PhoneLayoutTest.php` — every page of the user area and the shop (sign-up, sign-in,
   profile and preferences, the shop, a package, the custom package, the licence, the agenda, the file
   manager, the feedback form) carries the phone layout of the shared account layout, and the desktop rules stay as they were.

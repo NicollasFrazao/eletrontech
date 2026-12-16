@@ -8,7 +8,7 @@ export HOST_GID := $(shell id -g)
 PHP := docker compose run --rm --no-deps app
 
 .DEFAULT_GOAL := help
-.PHONY: help setup up down sh test lint analyse audit context gate fix
+.PHONY: help setup up down sh test lint analyse audit context gate fix prod-image
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-8s %s\n", $$1, $$2}'
@@ -56,3 +56,7 @@ gate: lint analyse test audit context ## Every CI check, one at a time
 fix: ## Apply Pint and Rector fixes
 	$(PHP) composer pint:fix
 	$(PHP) vendor/bin/rector process
+
+# Not part of `gate`: it builds a Docker image, which the gate without Docker (`make gate PHP=`) cannot.
+prod-image: ## Build the production image and check it (ADR 0016)
+	scripts/production-image
