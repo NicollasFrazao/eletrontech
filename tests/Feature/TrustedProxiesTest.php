@@ -38,5 +38,10 @@ it('builds the links of a page as HTTPS on the forwarded host', function (): voi
 });
 
 it('keeps the request as it came without a proxy', function (): void {
-    $this->get('/profile')->assertRedirect('http://localhost/login');
+    // The test request is built on APP_URL, which differs between phpunit.xml and the .env CI copies.
+    $appUrl = rtrim((string) config('app.url'), '/');
+
+    expect($appUrl)->toStartWith('http://');
+
+    $this->get('/profile')->assertRedirect($appUrl.'/login');
 });
